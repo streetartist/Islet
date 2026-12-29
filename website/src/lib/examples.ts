@@ -108,6 +108,54 @@ export function exampleList(lang: Lang) {
       ],
     },
     {
+      id: 'lab',
+      icon: 'code',
+      title: 'Islet Lab',
+      area: 'graphics',
+      label: tr('首页演示的原生版', 'Homepage views in Rust'),
+      description: tr(
+        '在一个原生窗口里运行首页展示的三个视图。用滑杆调整太阳位置和文字间距，再跳到第十万行。缩窄窗口，蝴蝶会移到段落右侧。',
+        'Run all three homepage views in one native window. Adjust the sun and the text gap, then jump to row 100,000. Narrow the window and the butterfly moves to the side.',
+      ),
+      source: 'web-demo/examples/lab.rs',
+      guide: 'guide/browser',
+      read: tr('对照网页和原生代码', 'Compare browser and native code'),
+      images: [
+        shot('lab-' + lang + '-flow', 684, 514, '文字环绕玻璃蝴蝶', 'Text wrapping around a glass butterfly'),
+        shot(
+          'lab-' + lang + '-shaders',
+          684,
+          514,
+          '用滑杆调节落日位置',
+          'A slider controls the sun over the lake',
+        ),
+        shot('lab-' + lang + '-rows', 684, 514, '十万组色板的虚拟列表', 'A virtual list of 100,000 palettes'),
+      ],
+    },
+    {
+      id: 'starter',
+      icon: 'window',
+      title: tr('启动工程', 'Starter'),
+      area: 'windows',
+      label: tr('双窗口预览', 'Live title preview'),
+      description: tr(
+        '首次打开仓库可以先跑这个例子。点「打开预览」，回到主窗口编辑标题，观察两个窗口里的文字如何一起变化。',
+        'Start here after cloning the repository. Select 打开预览 (Open preview), then edit the title in the main window and watch both windows update.',
+      ),
+      source: 'starter/src/main.rs',
+      guide: 'guide/start',
+      read: tr('配置开发环境', 'Set up the toolchain'),
+      images: [
+        shot(
+          'starter',
+          690,
+          465,
+          '启动工程的主窗口，可输入标题并打开预览',
+          'The starter window with a title field and preview button',
+        ),
+      ],
+    },
+    {
       id: 'highlight',
       icon: 'pointer',
       title: tr('指针高光', 'Pointer highlight'),
@@ -140,13 +188,20 @@ export function exampleList(lang: Lang) {
       images: [shot('counter', 540, 330, '初始为 0 的计数器', 'A counter starting at zero')],
     },
   ]
-  return entries.map((item) => ({
-    ...item,
-    sourceUrl: github(item.source),
-    command:
-      'cargo run --locked --release -p ' +
-      (item.source.startsWith('starter/') ? 'islet-starter' : 'islet-ui') +
-      ' --example ' +
-      item.id,
-  }))
+  const packages: Record<string, string> = {
+    starter: 'islet-starter',
+    'web-demo': 'islet-web-demo',
+    'islet-ui': 'islet-ui',
+  }
+  return entries.map((item) => {
+    const crate = packages[item.source.split('/')[0]]
+    if (!crate) throw Error('No package for ' + item.source)
+    const example = item.id === 'starter' ? '' : ' --example ' + item.id
+    const flags = item.id === 'lab' && lang === 'zh' ? ' -- --zh' : ''
+    return {
+      ...item,
+      sourceUrl: github(item.source),
+      command: 'cargo run --locked --release -p ' + crate + example + flags,
+    }
+  })
 }

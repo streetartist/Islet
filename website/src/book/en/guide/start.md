@@ -40,6 +40,8 @@ cargo run --locked --release -p islet-starter
 
 The main window shows “海上日出” (Sunrise at sea) and an **打开预览** (Open preview) button. Click it, then type “Forest path” in the main window. The preview updates as you type. Click the button again to bring the same preview to the front.
 
+<figure><img src="../../../examples/starter.webp" width="460" height="310" loading="lazy" alt="The starter window with 海上日出 as the title and an Open preview button" /><figcaption>The starter opens in Chinese. The text field edits the title and the bottom button opens a live preview.</figcaption></figure>
+
 > To explore a larger app, close both windows and run `cargo run --release --locked -p islet-ui --example gallery`. Drag the sun, change the theme, then jump to the end of the palette list.
 
 ## Write your first view

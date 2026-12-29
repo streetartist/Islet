@@ -19,9 +19,15 @@ const tr = t(lang)
       <h1>{tr('用 Rust 构建', 'Build native UI')}<br /><em>{tr('高性能原生 UI', 'with Rust.')}</em></h1>
       <p>
         {
-          tr(
-            'Islet 是面向跨平台应用的 Rust UI 框架。在同一棵组件树里，自由组合交互控件、精细排版和 GPU 材质。',
-            'Islet is a Rust UI framework designed for cross-platform apps. Compose interactive widgets, rich typography and GPU shaders in one tree.',
+          lang === 'zh' ? (
+            <>
+              <span class="zh-line">
+                Islet 是面向跨平台应用的 <span>Rust UI 框架。</span>
+              </span>
+              用同一棵组件树组合<span>交互控件</span>、精细排版和 <span>GPU 材质。</span>
+            </>
+          ) : (
+            'Islet is a Rust UI framework designed for cross-platform apps. Compose interactive widgets, rich typography and GPU shaders in one tree.'
           )
         }
       </p>
@@ -187,6 +193,13 @@ const tr = t(lang)
     max-width: 514px;
     letter-spacing: 0.006em;
     text-wrap: balance;
+  }
+  .pitch p span {
+    white-space: nowrap;
+  }
+  .pitch p .zh-line {
+    display: block;
+    white-space: normal;
   }
   .hero-actions {
     display: flex;

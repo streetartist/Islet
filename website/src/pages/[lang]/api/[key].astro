@@ -4,6 +4,7 @@ import Icon from '../../../components/Icon.astro'
 import { github, locales, link, t, type Lang } from '../../../lib/site'
 import {
   groups,
+  belongsToHost,
   nameOf,
   summary,
   apiUrl,
@@ -14,6 +15,7 @@ import {
   items,
   type Item,
 } from '../../../lib/api'
+import { example } from '../../../lib/usage'
 import { signature } from '../../../lib/signatures'
 import '../../../styles/docs.css'
 import '../../../styles/api.css'
@@ -34,11 +36,15 @@ const source = tr('源码', 'Source')
 const title = label + ' · API'
 const description = summary(item, lang)
 const declaration = await signature(item.code, item, lang)
+const sample = example(lang, item)
+const exampleCode = sample ? await signature(sample.code, item, lang) : undefined
+const seeExample = tr('示例', 'Example')
 const members = await Promise.all(
   item.members.map(async (m) => ({
     ...m,
     html: await signature(m.code, item, lang),
     detail: about(item, m, lang),
+    example: example(lang, item, m.name),
   })),
 )
 const all = groups(lang).flatMap((g) => g.entries)
@@ -47,6 +53,8 @@ const before = all[index - 1]
 const after = all[index + 1]
 const query = tr('筛选关联项', 'Filter associated items')
 const guideLink = to(guide.path)
+const host = tr('原生宿主', 'Native host')
+const hostNote = tr('这个方法由当前原生宿主提供。', 'This method is provided by the current native host.')
 ---
 
 <Base {lang} path={pathOf(item)} {title} {description} minimal>
@@ -69,27 +77,46 @@ const guideLink = to(guide.path)
       <header class="ref-heading">
         <div class="crumb">
           <a href={to('api')}>{tr('API 参考', 'API reference')}</a><span>/</span><a
-            href={to('api') + '#' + guide.slug}>{guide.title}</a>
+            href={to('api') + '#' + guide.slug}>{guide.title}</a
+          >
         </div>
         <h1><small>{item.kind}</small> {label}</h1>
         <p>{description}</p>
       </header>
       <div class="sig-title">
         <code>{qualified(item)}</code><a href={github('islet-ui/src/' + item.src)}
-          ><Icon name="github" size={16} />{source}</a>
+          ><Icon name="github" size={16} />{source}</a
+        >
       </div>
       <Fragment set:html={declaration} />
       <div class="read-along">
         <a href={guideLink}><Icon name="book" size={18} />{guide.title}</a>
         {
-          item.module === 'win' && (
+          belongsToHost(item) && (
             <a href={to('guide/platforms')}>
               <Icon name="window" size={17} />
-              {tr('当前后端', 'Backend support')}
+              {host}
             </a>
           )
         }
       </div>
+      {
+        sample && (
+          <details class="ref-sample" open={!members.length}>
+            <summary>
+              <Icon name="code" size={17} />
+              <span>
+                {seeExample} · {sample.heading}
+              </span>
+              <Icon name="down" size={16} />
+            </summary>
+            <Fragment set:html={exampleCode} />
+            <a class="ink-link" href={sample.href}>
+              {tr('在指南中阅读', 'Read the walkthrough')} · {sample.chapter}
+            </a>
+          </details>
+        )
+      }
       {
         members.length > 0 && (
           <>
@@ -128,10 +155,28 @@ const guideLink = to(guide.path)
                   <h3>
                     <a href={'#method-' + m.name}>{m.name}</a>
                   </h3>
-                  <a href={github('islet-ui/src/' + m.src)}>{source}</a>
+                  {m.example && (
+                    <a
+                      class="ref-usage"
+                      href={m.example.href}
+                      title={m.example.heading}
+                      aria-label={seeExample + ' · ' + m.name}
+                    >
+                      {seeExample}
+                    </a>
+                  )}
+                  <a href={github('islet-ui/src/' + m.src)} aria-label={source + ' · ' + m.name}>
+                    {source}
+                  </a>
                 </div>
                 <Fragment set:html={m.html} />
-                {m.detail && <p>{m.detail}</p>}
+                <p>{m.detail}</p>
+                {!belongsToHost(item) && belongsToHost(item, m) && (
+                  <a class="ref-backend" href={to('guide/platforms')}>
+                    <Icon name="window" size={15} />
+                    {hostNote}
+                  </a>
+                )}
               </section>
             ))}
           </>

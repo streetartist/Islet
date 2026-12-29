@@ -14,6 +14,8 @@ keywords: "platform roadmap windows macOS linux Android wasm 跨平台 兼容 �
 | WebAssembly | 官网将 Islet 的部分核心逻辑编译到浏览器。页面使用浏览器自己的输入和绘制。 |
 | 其他目标 | 尚无发布的原生后端或兼容性承诺。 |
 
+[API 索引](../../api/?scope=core)可以按核心库和[原生宿主](../../api/?scope=host)筛选。同一类型也可能横跨两层。例如，`Image::rgba` 可以直接接收像素，而 [`Image::decode`](../../api/struct-image/#method-decode) 由当前宿主提供。要让同一段界面代码接收多种来源的图片，可把解码留给平台入口，再把 `Image` 传给视图。
+
 窗口、输入和图形设备需要平台适配。能够编译库，只说明对应目标可以检查这些 Rust 类型和实现。原生窗口还需要在真实设备上验证输入法、焦点、字体、无障碍和渲染。
 
 ## 复现核心库检查

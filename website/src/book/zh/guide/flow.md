@@ -6,6 +6,8 @@ keywords: "RichText InlineLayout Exclusion Silhouette page cursor 字形 重排 
 
 ## 在 Studio 里观察
 
+先在[在线示例](../../#tab-flow)里把蝴蝶从中间移到页边，看看文字在什么位置从两边绕排变成单侧绕排。
+
 运行 `cargo run --locked --release -p islet-ui --example studio`，点「轮廓」。拖动蓝闪蝶，或用方向键微调位置。观察靠近翅尖的短行如何变化。
 
 <figure><img src="../../../examples/contour-148.webp" width="1280" height="720" loading="lazy" alt="Studio 双栏文字绕开一只蓝闪蝶的轮廓" /><figcaption>Studio 原生示例，右栏文字绕开蝴蝶形状。</figcaption></figure>

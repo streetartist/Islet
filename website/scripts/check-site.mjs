@@ -132,6 +132,19 @@ const project = resolve(process.env.ISLET_REPO || '..')
 const gitPrefix = 'https://github.com/streetartist/Islet/'
 const sdk = await stat(resolve(project, 'islet-ui/Cargo.toml')).catch(() => null)
 if (sdk) {
+  const normalized = async (file) => (await readFile(file, 'utf8')).replaceAll('\r\n', '\n').trimEnd()
+  for (const [snippet, original] of [
+    ['src/examples/native.rs', 'web-demo/src/native.rs'],
+    ['src/examples/lagoon.hlsl', 'islet-ui/examples/gallery/lagoon.hlsl'],
+    ['public/islet.svg', 'docs/assets/islet.svg'],
+  ]) {
+    assert.equal(
+      await normalized(snippet),
+      await normalized(resolve(project, original)),
+      'Outdated ' + snippet,
+    )
+  }
+  const lines = new Map()
   for (const link of external) {
     if (!link.startsWith(gitPrefix)) continue
     const path = new URL(link).pathname.match(/\/(?:blob|tree)\/main\/(.+)$/)?.[1]
@@ -139,7 +152,16 @@ if (sdk) {
     const website = path.startsWith('website/')
     const folder = website ? process.cwd() : project
     const file = resolve(folder, decodeURIComponent(website ? path.slice(8) : path))
-    if (relative(folder, file).startsWith('..') || !(await stat(file).catch(() => null))) warn('Source', link)
+    if (relative(folder, file).startsWith('..') || !(await stat(file).catch(() => null))) {
+      warn('Source', link)
+      continue
+    }
+    const range = new URL(link).hash.match(/^#L(\d+)(?:-L(\d+))?$/)
+    if (!range) continue
+    if (!lines.has(file)) lines.set(file, (await normalized(file)).split('\n').length)
+    const first = Number(range[1]),
+      last = Number(range[2] ?? range[1])
+    if (first < 1 || last < first || last > lines.get(file)) warn('Source lines', link)
   }
 }
 const wasm = await readFile(resolve(output, 'islet.wasm'))

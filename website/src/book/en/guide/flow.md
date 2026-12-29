@@ -6,6 +6,8 @@ keywords: "RichText InlineLayout Exclusion Silhouette page cursor 字形 重排 
 
 ## Watch the Studio example
 
+In the [live demo](../../#tab-flow), move the butterfly from the center to one edge. Watch for the point where the text switches from two sides to one.
+
 Run `cargo run --locked --release -p islet-ui --example studio` and select **轮廓** (Contour). Drag the butterfly or use the arrow keys. Watch the short lines near the tips of the wings.
 
 <figure><img src="../../../examples/contour-148.webp" width="1280" height="720" loading="lazy" alt="Two columns of Chinese text with a Blue Morpho in the right column" /><figcaption>Native Studio example. The right column follows the wing contour.</figcaption></figure>

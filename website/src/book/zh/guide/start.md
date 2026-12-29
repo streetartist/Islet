@@ -40,6 +40,8 @@ cargo run --locked --release -p islet-starter
 
 主窗口里有「海上日出」和一个「打开预览」按钮。点开预览，再把主窗口的标题改成「山间小径」。两个窗口应同时更新。再次点「打开预览」，已打开的窗口会回到前台。
 
+<figure><img src="../../../examples/starter.webp" width="460" height="310" loading="lazy" alt="启动工程的标题输入框显示海上日出，下面是打开预览按钮" /><figcaption>启动工程的主窗口。在标题栏下面输入文字即可修改这份校样。</figcaption></figure>
+
 > 想先看更完整的应用？关掉两个窗口，再运行 `cargo run --release --locked -p islet-ui --example gallery`。拖动天空，切换主题，然后跳到色板末尾。
 
 ## 写自己的第一个视图

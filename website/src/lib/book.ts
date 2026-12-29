@@ -1,6 +1,6 @@
 import type { MarkdownInstance } from 'astro'
 import type { Lang } from './site'
-import { t } from './site'
+import { locales, t } from './site'
 
 export interface Front {
   title: string
@@ -69,3 +69,32 @@ export function shortText(input: string) {
     .trim()
 }
 export const docGroup = (lang: Lang) => t(lang)('文档', 'Guides')
+
+// Translated subsection links use ordinal position to bridge localized headings.
+const linked = new Set<string>()
+for (const group of sections) {
+  for (const slug of group.slugs) {
+    const path = (group.tutorial ? 'tutorial/' : 'guide/') + slug
+    let sectionsInFirstLanguage: number | undefined
+    let examples: string | undefined
+    for (const lang of locales) {
+      const key = '../book/' + lang + '/' + path + '.md'
+      if (linked.has(key)) throw Error('Duplicate chapter in navigation ' + key)
+      linked.add(key)
+      const page = files[key]
+      if (!page) throw Error('Missing chapter ' + key)
+      const { title, description, keywords } = page.frontmatter
+      if (!title?.trim() || !description?.trim() || !keywords?.trim())
+        throw Error('Missing chapter metadata ' + key)
+      const count = page.getHeadings().filter((h) => h.depth === 2).length
+      const code = [...page.rawContent().matchAll(/`{3}rust\r?\n([\s\S]*?)`{3}/g)]
+        .map((m) => m[1].replaceAll('\r\n', '\n').trim())
+        .join('\n')
+      examples ??= code
+      if (examples !== code) throw Error('Different Rust code in translations of ' + path)
+      sectionsInFirstLanguage ??= count
+      if (count !== sectionsInFirstLanguage) throw Error('Unpaired headings in ' + path)
+    }
+  }
+}
+for (const file in files) if (!linked.has(file)) throw Error('Unlisted chapter ' + file)

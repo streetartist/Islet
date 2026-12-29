@@ -44,7 +44,7 @@ fn browse(cx: &mut Scope<'_>) -> Widget {
 }
 ```
 
-Use `VirtualList::fixed` for direct control over `overscan`. A wider buffer trades extra builds and measurement for less churn at the edges. Try Virtual lists in the [live demos](../../#lab), then measure with representative rows.
+Use `VirtualList::fixed` for direct control over `overscan`. A wider buffer trades extra builds and measurement for less churn at the edges. Try the [live virtual list](../../#tab-rows), then measure with representative rows.
 
 ## Preserve the reading position
 

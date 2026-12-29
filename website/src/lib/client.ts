@@ -93,7 +93,10 @@ function normalized(value: string) {
     .replace(/\(\)$/, '')
 }
 function search() {
-  const q = normalized(input.value.trim()).slice(0, 96)
+  const q = normalized(input.value.trim())
+    .replace(/^(?:islet_ui::)?(?:win::)?(?=[a-z_]\w*)/, '')
+    .replace(/^\.(?=[a-z_])/, '')
+    .slice(0, 96)
   if (!q) {
     info.textContent = pick('常用入口', 'Quick links')
     results.innerHTML = initial
@@ -250,7 +253,11 @@ document.querySelectorAll<HTMLElement>('.article-body pre, .api-content pre').fo
 document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) => {
   let timeout = 0
   button.onclick = async () => {
-    const text = button.closest('.play-code,.snippet')?.querySelector('pre')?.textContent
+    const listing = button.closest('.play-code,.snippet')
+    const raw = listing?.querySelector('pre')?.textContent
+    const text = listing?.classList.contains('play-code')
+      ? raw?.replace(/^\t+/gm, (indent) => '    '.repeat(indent.length))
+      : raw
     if (!text) return
     const result = one('#feedback')
     try {

@@ -76,6 +76,16 @@ cargo run --locked --release -p islet-ui --example studio
 
 Replace `studio` with any example name in the table. The example applications currently use mostly Chinese UI labels.
 
+### Run the homepage examples locally
+
+[Islet Lab](web-demo/examples/lab.rs) puts the three [Rust views](web-demo/src/native.rs) from the homepage in one resizable window. Try [text flow](https://streetartist.github.io/Islet/en/#tab-flow) in the browser, then run the same experiment with native text and change the gap around the butterfly.
+
+```powershell
+cargo run --locked --release -p islet-web-demo --example lab
+```
+
+Append `-- --zh` to open the window in Chinese. The [demo guide](https://streetartist.github.io/Islet/en/guide/browser/) explains how to change the outline and export snapshots.
+
 ## Add Islet to an existing app
 
 Islet ships as source. Place your application next to `islet-ui` and add a local dependency to your application's `Cargo.toml`.

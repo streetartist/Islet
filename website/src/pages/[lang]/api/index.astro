@@ -1,7 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro'
 import Icon from '../../../components/Icon.astro'
-import { groups, nameOf, summary, apiUrl, apiCount, memberCount } from '../../../lib/api'
+import { groups, nameOf, summary, apiUrl, apiCount, memberCount, belongsToHost } from '../../../lib/api'
 import { locales, link, t, version, type Lang } from '../../../lib/site'
 import '../../../styles/api.css'
 export function getStaticPaths() {
@@ -48,6 +48,12 @@ const prompt = tr('筛选名称、方法或用途', 'Filter by name, method or p
           }
         </p>
       </header>
+      <div class="ref-modes" role="group" aria-label={tr('按后端筛选', 'Filter by backend')}>
+        <button type="button" data-scope="all" aria-pressed="true">{tr('全部', 'All')}</button>
+        <button type="button" data-scope="core" aria-pressed="false">{tr('核心库', 'Core')}</button>
+        <button type="button" data-scope="host" aria-pressed="false">{tr('原生宿主', 'Native host')}</button>
+        <a href={to('guide/platforms')}>{tr('平台支持', 'Platforms')}</a>
+      </div>
       <div class="ref-finder">
         <label class="ref-input"
           ><Icon name="search" size={19} /><input
@@ -77,7 +83,18 @@ const prompt = tr('筛选名称、方法或用途', 'Filter by name, method or p
               </>
             </div>
             {entries.map((item) => (
-              <div class="ref-row" data-members={item.members.map((m) => m.name).join(' ')}>
+              <div
+                class="ref-row"
+                data-scope-root={belongsToHost(item) ? 'host' : 'core'}
+                data-core={item.members
+                  .filter((m) => !belongsToHost(item, m))
+                  .map((m) => m.name)
+                  .join(' ')}
+                data-host={item.members
+                  .filter((m) => belongsToHost(item, m))
+                  .map((m) => m.name)
+                  .join(' ')}
+              >
                 <a href={apiUrl(lang, item)}>
                   <span>
                     <b>{nameOf(item)}</b>

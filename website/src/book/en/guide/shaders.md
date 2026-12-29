@@ -6,7 +6,7 @@ keywords: "GPU HLSL shade effect shader fxc runtime precompile D3D11 光效 着�
 
 ## Run the spotlight button
 
-Run from the repository root. The light follows the pointer and disappears on exit. Activate the button with a click or keyboard to change the label and color together. This effect needs input updates but no continuous clock.
+Run from the repository root. The light follows the pointer and disappears on exit. Activate the button with a click or keyboard to change the label and color together. This effect needs input updates but no continuous clock. Compare it with the [live sunset](../../#tab-lagoon), where ripples keep moving after you release the pointer.
 
 ```powershell
 cargo run --locked --release -p islet-starter --example highlight

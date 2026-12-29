@@ -1,6 +1,8 @@
 ---
 import Base from './Base.astro'
 import Icon from '../components/Icon.astro'
+import { apiUrl, nameOf } from '../lib/api'
+import { references } from '../lib/usage'
 import { sidebar, chapters } from '../lib/book'
 import { github, link, t, version, type Lang } from '../lib/site'
 import '../styles/docs.css'
@@ -13,6 +15,7 @@ const contents = sidebar(lang)
 const all = chapters(lang)
 const index = all.findIndex((page) => page.path === path)
 const current = all[index]
+const used = references(lang, current.slug)
 const { Content, getHeadings } = current.page
 const toc = getHeadings().filter((h) => h.depth === 2)
 const tr = t(lang)
@@ -88,9 +91,22 @@ const prev = all[index - 1]
         }
       </header>
       <div class="article-body"><Content /></div>
+      {
+        used.length > 0 && (
+          <nav class="chapter-apis" aria-label={tr('本章 API', 'APIs in this chapter')}>
+            <strong>{tr('本章 API', 'APIs in this chapter')}</strong>
+            <div>
+              {used.map((item) => (
+                <a href={apiUrl(lang, item)}>{nameOf(item)}</a>
+              ))}
+            </div>
+          </nav>
+        )
+      }
       <div class="article-end">
         <a class="edit" href={edit}
-          ><Icon name="github" size={17} />{tr('在 GitHub 上查看本页', 'View this page on GitHub')}</a>
+          ><Icon name="github" size={17} />{tr('在 GitHub 上查看本页', 'View this page on GitHub')}</a
+        >
       </div>
       <nav class="prev-next" aria-label={tr('相邻章节', 'Adjacent chapters')}>
         {

@@ -6,7 +6,7 @@ keywords: "GPU HLSL shade effect shader fxc runtime precompile D3D11 光效 着�
 
 ## 运行高光按钮
 
-从仓库根目录运行。移动指针时光点跟随，指针离开后高光消失。单击或用键盘激活，颜色和文字一起切换。这个效果只在输入更新时重绘，不需要持续计时。
+从仓库根目录运行。移动指针时光点跟随，指针离开后高光消失。单击或用键盘激活，颜色和文字一起切换。这个效果只在输入更新时重绘，不需要持续计时。对比[实时日落](../../#tab-lagoon)，即使指针停住，水波也会随时间变化。
 
 ```powershell
 cargo run --locked --release -p islet-starter --example highlight

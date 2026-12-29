@@ -76,6 +76,16 @@ cargo run --locked --release -p islet-ui --example studio
 
 把 `studio` 替换成表里的任意示例名即可。应用内的示例文案目前主要为中文。
 
+### 在本机运行首页示例
+
+[Islet Lab](web-demo/examples/lab.rs) 把首页的三个 [Rust 视图](web-demo/src/native.rs)放进同一扇可调大小的窗口。可以先在网页上试试[图文绕排](https://streetartist.github.io/Islet/zh/#tab-flow)，再运行原生版本，拖动滑杆改变蝴蝶与文字的间距。
+
+```powershell
+cargo run --locked --release -p islet-web-demo --example lab -- --zh
+```
+
+去掉 `-- --zh` 可以切换到英文。修改绕排轮廓、导出快照的具体步骤见[示例指南](https://streetartist.github.io/Islet/zh/guide/browser/)。
+
 ## 接入已有工程
 
 当前以源码方式分发。让应用目录与 `islet-ui` 目录同级，在应用的 `Cargo.toml` 里加入本地依赖。

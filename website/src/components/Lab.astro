@@ -10,7 +10,15 @@ interface Props {
 const { lang } = Astro.props
 const tr = t(lang)
 const to = link(lang)
-const code = Array.from(native.matchAll(/^pub fn [\s\S]+?^\}/gm), (m) => m[0])
+// Keep the same compilable source while wrapping long parameter lists next to the live view.
+const code = Array.from(native.matchAll(/^pub fn [\s\S]+?^\}/gm), (m) =>
+  m[0]
+    .replace('card().material(sky).radius', 'card().material(sky)\n        .radius')
+    .replace(/^(?: {4})+/gm, (spaces) => '\t'.repeat(spaces.length / 4))
+    .replace(/^(pub fn \w+\()(.+)(\) -> Widget \{)/, (line, head, params, tail) =>
+      line.length <= 64 ? line : head + '\n\t' + params.split(', ').join(',\n\t') + ',\n' + tail,
+    ),
+)
 const panels = [
   {
     key: 'lagoon',
@@ -34,7 +42,7 @@ const panels = [
       'Move the butterfly. Lines reflow around the outline of its wings.',
     ),
     learn: tr('学习排版', 'Explore text flow'),
-    source: 'web-demo/src/lib.rs',
+    source: 'web-demo/src/native.rs',
   },
   {
     key: 'rows',
@@ -46,7 +54,7 @@ const panels = [
       'Scroll 100,000 palettes or jump to the end. Only the viewport and its buffer are built.',
     ),
     learn: tr('构建长列表', 'Build a list'),
-    source: 'islet-ui/examples/gallery/view.rs',
+    source: 'web-demo/src/native.rs',
   },
 ]
 const themes = [
@@ -81,8 +89,8 @@ const reset = tr('恢复默认', 'Reset')
         ))
       }
     </div>
-    <a class="source-link" href={github('web-demo', true)}
-      ><Icon name="code" size={17} />{tr('演示源码', 'Demo source')}</a
+    <a class="source-link" href={to('examples') + '#lab'}
+      ><Icon name="code" size={17} />{tr('在本机运行', 'Run locally')}</a
     >
   </div>
   {
@@ -136,7 +144,7 @@ const reset = tr('恢复默认', 'Reset')
             <div class="magazine">
               <div class="page-title">
                 <span>{tr('蓝闪蝶', 'Blue Morpho')}</span>
-                <i>Morpho</i>
+                {lang === 'zh' && <i>Blue Morpho</i>}
                 <button class="pager" data-flow-next hidden />
                 <button class="icon-btn" data-flow-reset aria-label={reset} title={reset}>
                   <Icon name="reset" size={17} />
@@ -190,7 +198,7 @@ const reset = tr('恢复默认', 'Reset')
             <span>
               <Icon name="code" size={16} /> Rust
             </span>
-            <a href={github(item.source)}>{i === 0 ? 'lagoon.hlsl' : tr('完整示例', 'Full example')}</a>
+            <a href={github(item.source)}>{i === 0 ? 'lagoon.hlsl' : tr('完整代码', 'Full source')}</a>
             <button aria-label={tr('复制代码', 'Copy code')} title={tr('复制代码', 'Copy code')} data-copy>
               <Icon name="copy" size={17} />
             </button>
@@ -216,7 +224,7 @@ const reset = tr('恢复默认', 'Reset')
         )
       }</span
     >
-    <a href={to('guide/browser')}>{tr('实现原理', 'How it works')}</a>
+    <a href={to('guide/browser')}>{tr('本地运行与实现原理', 'Run the examples and see how they work')}</a>
   </aside>
 </section>
 <script>

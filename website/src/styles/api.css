@@ -308,6 +308,61 @@
   padding: 26px 0;
   border-top: 1px solid var(--line);
 }
+.ref-member .sig-title {
+  flex-wrap: wrap;
+  gap: 10px 18px;
+}
+.ref-member .sig-title h3 {
+  min-width: 0;
+  margin-right: auto;
+}
+.ref-member .sig-title .ref-usage {
+  color: var(--blue);
+}
+.ref-sample {
+  margin-top: 24px;
+  border-block: 1px solid var(--line);
+}
+.ref-sample summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 0;
+  font-weight: 580;
+  line-height: 1.55;
+  font-size: 15px;
+}
+.ref-sample summary::-webkit-details-marker {
+  display: none;
+}
+.ref-sample summary svg {
+  flex: none;
+  color: var(--blue);
+}
+.ref-sample summary svg:last-child {
+  margin-left: auto;
+  color: var(--quiet);
+}
+.ref-sample[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+.ref-sample summary:hover {
+  color: var(--blue);
+}
+.ref-sample > .ink-link {
+  margin-bottom: 18px;
+  font-size: 15px;
+}
+.ref-sample pre {
+  max-height: min(65svh, 520px);
+  white-space: pre;
+  overflow: auto;
+}
+.api-content .ref-sample .snippet {
+  margin-top: 0;
+}
 .ref-member h3 {
   font: 700 19px/1.35 var(--mono);
   letter-spacing: -0.045em;
@@ -405,9 +460,60 @@
     padding: 22px 0;
   }
   .ref-member p {
-    font-size: 15px;
+    font-size: 16px;
   }
   .ref-member h3 {
     font-size: 17px;
+  }
+}
+.ref-modes {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0 0 8px;
+  flex-wrap: wrap;
+}
+.ref-modes > * {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  font-size: 14px;
+  border-radius: 8px;
+  font-weight: 540;
+}
+.ref-modes button {
+  color: var(--quiet);
+  padding: 0 14px;
+}
+.ref-modes a {
+  margin-left: auto;
+  color: var(--blue);
+}
+.ref-modes button:hover {
+  background: var(--hover);
+}
+.ref-modes button[aria-pressed='true'] {
+  color: var(--blue);
+  background: var(--accent-bg);
+}
+.ref-backend {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  color: var(--blue);
+  margin-top: 8px;
+}
+.ref-backend:hover,
+.ref-modes a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 470px) {
+  .ref-modes button {
+    padding: 0 9px;
+  }
+  .ref-modes {
+    gap: 3px;
   }
 }

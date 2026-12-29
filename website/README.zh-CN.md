@@ -49,6 +49,15 @@ cargo test --release --locked -p islet-web-demo
 
 [网页代码片段](src/examples/native.rs)应与[测试过的原生视图](../web-demo/src/native.rs)同步。HLSL 示例和 [Gallery](../islet-ui/examples/gallery/lagoon.hlsl) 保持一致。用 `cargo run --locked --release -p islet-web-demo --example render-guides -- target/guide-images` 重新导出教程截图，然后将无损 WebP 文件写入 `public/examples`。
 
+[原生演示程序](../web-demo/examples/lab.rs)直接调用首页展示的三个函数。在支持的原生宿主上，从仓库根目录导出六张截图。
+
+```sh
+cargo run --locked --release -p islet-web-demo --example lab -- --snapshot target/lab-en
+cargo run --locked --release -p islet-web-demo --example lab -- --zh --snapshot target/lab-zh
+```
+
+把它们转成无损 WebP，保存为 `public/examples/lab-{en,zh}-{shaders,flow,rows}.webp`。程序内嵌的 `web-demo/examples/morpho.png` 是首页蝴蝶插画的 PNG 版本。修改 Rust 示例时，记得核对[示例链接](src/lib/usage.ts)。每条记录包含章节名、能唯一定位代码块的一小段代码和涉及的 API。找不到对应代码块时，构建会报错。
+
 公开 API 变化后，在当前支持的原生宿主上运行 rustdoc。提取脚本需要 Python 3.10 以上版本和 `beautifulsoup4`。
 
 ```sh

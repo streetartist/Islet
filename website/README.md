@@ -49,6 +49,15 @@ The first script compiles all Rust examples from both README pairs and both guid
 
 Keep [the displayed Rust views](src/examples/native.rs) synchronized with [the tested views](../web-demo/src/native.rs) and the HLSL example with [Gallery](../islet-ui/examples/gallery/lagoon.hlsl). Recreate the tutorial screenshots with `cargo run --locked --release -p islet-web-demo --example render-guides -- target/guide-images`. Export lossless WebP copies into `public/examples`.
 
+The [native lab](../web-demo/examples/lab.rs) uses the same three functions. From the repository root, export the six example images on the native host.
+
+```sh
+cargo run --locked --release -p islet-web-demo --example lab -- --snapshot target/lab-en
+cargo run --locked --release -p islet-web-demo --example lab -- --zh --snapshot target/lab-zh
+```
+
+Save the lossless WebP files as `public/examples/lab-{en,zh}-{shaders,flow,rows}.webp`. The embedded `web-demo/examples/morpho.png` is a PNG rendition of the homepage butterfly. When editing a Rust listing, also check [example links](src/lib/usage.ts). Each binding uses a chapter name, a unique code fragment and the symbols it demonstrates. A failed match stops the build.
+
 After a public API change, build rustdoc on the supported native host. Use Python 3.10+ and `beautifulsoup4` for extraction.
 
 ```sh

@@ -6,7 +6,25 @@ keywords: "wasm WebAssembly WebGL HLSL demo browser"
 
 ## Follow the data
 
-Open the [homepage demos](../../#lab). The page loads `islet.wasm` when the examples approach the viewport. The module and the page exchange numbers and arrays of floats locally. Interaction needs no remote rendering service.
+Try [live shaders](../../#tab-lagoon), [text flow](../../#tab-flow) or [virtual lists](../../#tab-rows). Copy the URL after switching tabs to share that demo. The page loads `islet.wasm` when the examples approach the viewport. The module and the page exchange numbers and arrays of floats locally. Interaction needs no remote rendering service.
+
+## Run the native views
+
+Follow the [quick start](../start/) to set up the toolchain, then run this command from the repository root.
+
+```powershell
+cargo run --locked --release -p islet-web-demo --example lab
+```
+
+<figure><img src="../../../examples/lab-en-flow.webp" width="684" height="514" alt="Text flowing around the butterfly in Islet Lab with a text gap slider" loading="lazy" /><figcaption>Islet Lab running as a native window. Widen the window or change the gap to see where the lines break on both sides.</figcaption></figure>
+
+The [window entry point](https://github.com/streetartist/Islet/blob/main/web-demo/examples/lab.rs) hosts the three [native view functions](https://github.com/streetartist/Islet/blob/main/web-demo/src/native.rs) shown on the homepage. Change one thing at a time and rerun the same command.
+
+- In `landscape`, replace `radius(18.)` with `radius(0.)`. The landscape has square corners and the slider still moves the sun.
+- In `article`, replace `.path(wing)` with `.ellipse()`. The picture stays the same while the lines follow an ellipse around it.
+- Open **Virtual lists** and choose **Last**. Check that the final row reads `100000`. Reduce `100_000` in `palettes`, restart and inspect the new last row. In a production app, share the count between the button and the list.
+
+To run in Chinese, append `-- --zh`. To export the three views as PNG snapshots in English, append `-- --snapshot target/lab`.
 
 ## Wrap text and turn pages
 

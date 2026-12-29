@@ -92,6 +92,12 @@
 #polish {
   --stage: #e8f1fd;
 }
+#lab {
+  --stage: #e4edff;
+}
+#starter {
+  --stage: #e6f4f2;
+}
 #highlight {
   --stage: #e6ebfa;
 }

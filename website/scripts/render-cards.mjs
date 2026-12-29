@@ -22,6 +22,7 @@ try {
       .hero h1{font-size:69px;line-height:1.12;padding:0}
       html[lang=zh-Hans] .hero-inner h1{font-size:66px;line-height:1.22}
       .hero .pitch p{max-width:488px;font-size:22px!important;line-height:1.68!important}
+      html[lang=zh-Hans] .hero .pitch p{width:496px!important;max-width:none!important;text-wrap:pretty!important}
     `,
     })
     await page.evaluate(async () => {

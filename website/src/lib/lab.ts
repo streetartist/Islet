@@ -25,8 +25,12 @@ let current = 0
 const setups = [sky, article, list]
 const refresh = new Map<number, () => void>()
 let core: Core
-function switchTo(index: number) {
+function switchTo(index: number, share = false) {
   current = index
+  if (share && location.hash !== '#' + tabs[index].id) {
+    // A copied URL should reopen this example without adding a history entry for each arrow key.
+    history.replaceState(history.state, '', '#' + tabs[index].id)
+  }
   tabs.forEach((tab, i) => {
     tab.tabIndex = i === index ? 0 : -1
     tab.setAttribute('aria-selected', String(i === index))
@@ -37,7 +41,7 @@ function switchTo(index: number) {
   refresh.get(index)!()
 }
 tabs.forEach((tab, i) => {
-  tab.onclick = () => switchTo(i)
+  tab.onclick = () => switchTo(i, true)
   tab.onkeydown = (e) => {
     const keys: Record<string, number> = {
       ArrowRight: i + 1,
@@ -48,10 +52,17 @@ tabs.forEach((tab, i) => {
     if (!(e.key in keys)) return
     e.preventDefault()
     const target = (keys[e.key] + tabs.length) % tabs.length
-    switchTo(target)
+    switchTo(target, true)
     tabs[target].focus()
   }
 })
+
+function openLinkedDemo() {
+  const i = tabs.findIndex((tab) => '#' + tab.id === location.hash)
+  if (i !== -1) switchTo(i)
+}
+openLinkedDemo()
+window.addEventListener('hashchange', openLinkedDemo)
 
 function drag(target: HTMLElement, move: (dx: number, dy: number) => void) {
   let x = 0,

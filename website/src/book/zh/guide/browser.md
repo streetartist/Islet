@@ -6,7 +6,25 @@ keywords: "wasm WebAssembly WebGL HLSL demo browser"
 
 ## 数据怎样流动
 
-打开[首页示例](../../#lab)。浏览器只在示例靠近可见区域时加载 `islet.wasm`。模块与页面在本机交换数字和浮点数组。交互不需要远程渲染服务。
+选择[实时材质](../../#tab-lagoon)、[图文绕排](../../#tab-flow)或[虚拟列表](../../#tab-rows)。切换示例后复制地址，可以直接分享当前示例。浏览器只在示例靠近可见区域时加载 `islet.wasm`。模块与页面在本机交换数字和浮点数组。交互不需要远程渲染服务。
+
+## 在原生窗口里运行
+
+按[快速开始](../start/)准备环境，在仓库根目录运行下面的命令。
+
+```powershell
+cargo run --locked --release -p islet-web-demo --example lab -- --zh
+```
+
+<figure><img src="../../../examples/lab-zh-flow.webp" width="684" height="514" alt="Islet Lab 的中文图文绕排页，文字环绕蓝闪蝶，底部有图文间距滑杆" loading="lazy" /><figcaption>Islet Lab 原生示例。拉宽窗口或增加图文间距，观察左右两侧的换行位置。</figcaption></figure>
+
+[窗口入口](https://github.com/streetartist/Islet/blob/main/web-demo/examples/lab.rs)把三个[原生视图函数](https://github.com/streetartist/Islet/blob/main/web-demo/src/native.rs)放进同一个窗口。首页的 Rust 代码就来自这三个函数。试着一次只改一个值，再运行同一条命令看结果。
+
+- 在 `landscape` 里把 `radius(18.)` 改为 `radius(0.)`。湖面的轮廓变成直角，滑杆仍能控制太阳的位置。
+- 在 `article` 里把 `.path(wing)` 改为 `.ellipse()`。插图保持不变，文字从沿翅膀边缘绕排改为沿椭圆绕排。
+- 进入「虚拟列表」并点「末行」。末行编号为 `100000`。在 `palettes` 里改小 `100_000`，再次运行，检查新的末行。实际产品中应让按钮和列表共用行数常量。
+
+切换到英文界面时，去掉命令末尾的 `-- --zh`。要导出三张原生快照，可在中文命令末尾添加 `--snapshot target/lab`。
 
 ## 图文绕排与分页
 

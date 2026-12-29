@@ -16,6 +16,8 @@ keywords: "platform roadmap windows macOS linux Android wasm 跨平台 兼容 �
 
 Windowing, platform input and graphics devices need host integration. A library build verifies Rust types and implementations for that target. Native support also requires testing composition, focus, fonts, accessibility and presentation on real devices.
 
+Filter the API index by [core](../../api/?scope=core) or [native host](../../api/?scope=host). A single type can span both. For example, `Image::rgba` accepts pixels directly, while [`Image::decode`](../../api/struct-image/#method-decode) comes from the current host. Keep decoding at the platform boundary and pass an `Image` to the view to reuse the same UI with different image sources.
+
 ## Reproduce the library checks
 
 Run these commands from the repository root. They target the library only. Building a Linux desktop window or Android package would require a host.

@@ -2,7 +2,7 @@ import data from '../data/api.json'
 import topics from '../data/guide-map.json'
 import annotations from '../data/member-notes.json'
 import { chapters } from './book'
-import { url, type Lang } from './site'
+import { locales, url, type Lang } from './site'
 
 type Labels = Record<Lang, string>
 const purpose: Record<string, Labels & { guide: string }> = topics
@@ -23,6 +23,8 @@ export interface Item {
   members: Member[]
 }
 export const items: Item[] = data
+export const belongsToHost = (p: Item, member?: Member) =>
+  p.module === 'win' || (member?.src.startsWith('win/') ?? false)
 export const nameOf = (p: Item) => p.name + (p.kind === 'macro' ? '!' : '')
 export const pathOf = (p: Item) => 'api/' + p.key
 export const apiUrl = (lang: Lang, p: Item, member?: string) =>
@@ -30,8 +32,7 @@ export const apiUrl = (lang: Lang, p: Item, member?: string) =>
 export const qualified = (p: Item) => 'islet_ui::' + (p.module ? p.module + '::' : '') + nameOf(p)
 export const guideFor = (p: Item) => purpose[p.key].guide
 export const summary = (p: Item, lang: Lang) => purpose[p.key][lang]
-export const about = (p: Item, m: Member, lang: Lang) =>
-  notes[p.key + '.' + m.name]?.[lang] || (lang === 'en' ? m.note : '') || ''
+export const about = (p: Item, m: Member, lang: Lang) => notes[p.key + '.' + m.name][lang]
 export const apiCount = items.length
 export const memberCount = items.reduce((total, p) => total + p.members.length, 0)
 
@@ -65,13 +66,26 @@ export function groups(lang: Lang) {
   return cache.get(lang)!
 }
 
-for (const p of items) if (!purpose[p.key]) throw Error('Missing API description for ' + p.key)
-for (const key of Object.keys(notes)) {
-  const [page, method] = key.split('.')
-  if (!items.find((p) => p.key === page)?.members.some((m) => m.name === method))
-    throw Error('Orphan API note ' + key)
+function validate(records: Record<string, Labels>, expected: string[]) {
+  const missing = new Set(expected)
+  if (missing.size !== expected.length) throw Error('Duplicate API identifier')
+  for (const [key, labels] of Object.entries(records)) {
+    if (!missing.delete(key)) throw Error('Orphan API note ' + key)
+    for (const lang of locales) {
+      if (!labels[lang]?.trim()) throw Error('Missing ' + lang + ' usage note for ' + key)
+    }
+  }
+  if (missing.size > 0) throw Error('Missing API notes for ' + [...missing].join(', '))
 }
-for (const lang of ['en', 'zh'] as const) {
+validate(
+  purpose,
+  items.map((p) => p.key),
+)
+validate(
+  notes,
+  items.flatMap((p) => p.members.map((m) => p.key + '.' + m.name)),
+)
+for (const lang of locales) {
   if (groups(lang).flatMap((g) => g.entries).length !== items.length)
     throw Error('Incomplete API index in ' + lang)
 }
