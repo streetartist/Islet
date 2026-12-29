@@ -6,13 +6,15 @@
   <p><a href="islet-ui/README.md">Guide</a> · <a href="islet-ui/examples">Examples</a> · <a href="starter/src/main.rs">Starter</a> · <a href="LICENSE">MIT</a></p>
 </div>
 
-Islet is a Rust UI framework for Windows 10 and 11 on x64. Start with a button. Give it a highlight that follows the pointer while keeping its keyboard focus and click handler. In the same window, text can flow around a curved path and a long list can build just the rows near the viewport.
+Islet is a native UI framework for Rust, designed for cross-platform applications. Start with a button. Give it a highlight that follows the pointer while keeping its keyboard focus and click handler. In the same window, text can flow around a curved path and a long list can build just the rows near the viewport.
 
 ![Gallery showing a sunset shader next to its theme controls](docs/assets/gallery.png)
 
 *An actual Gallery window. Drag the sun, change the theme or jump to the 100,000th palette to see the preview respond.*
 
 ## Run your first window
+
+**Platform support in 1.0.** The first native backend runs on Windows 10 and 11 (x64). Further platforms are on the roadmap.
 
 Install [stable Rust for MSVC](https://rustup.rs/), the [Visual Studio Desktop development with C++ tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) and a Windows SDK. Run these commands in PowerShell.
 
@@ -87,7 +89,7 @@ cargo doc --locked --no-deps -p islet-ui --open
 
 ## Scope and contributions
 
-The native window backend targets Windows 10 and 11 on x64. Other platforms do not yet have equivalent backends. The rich text engine provides display and layout. Applications own document editing, persistence and undo history.
+Keep your application state, layout and view functions separate from the window entry point. Platform integration currently lives in `islet_ui::win`. The rich text engine provides display and layout. Applications own document editing, persistence and undo history.
 
 Issues and focused changes are welcome. Include a minimal example, OS version, scaling and expected behavior. For rendering issues, include a screenshot and hardware acceleration setting. See [Contributing](CONTRIBUTING.md).
 

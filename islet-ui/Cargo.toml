@@ -5,7 +5,7 @@ edition = "2021"
 license = "MIT"
 repository = "https://github.com/streetartist/Islet"
 readme = "README.md"
-description = "Retained Rust UI for Windows, with native text, composable widgets and DirectComposition"
+description = "A native Rust UI framework with composable widgets, advanced typography and programmable materials"
 
 [dependencies]
 taffy = { version = "0.17", default-features = false, features = ["std", "taffy_tree", "flexbox", "grid", "content_size"] }

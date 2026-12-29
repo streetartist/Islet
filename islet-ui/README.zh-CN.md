@@ -2,11 +2,11 @@
 
 [English](README.md) · 简体中文 · [仓库首页](../README.zh-CN.md)
 
-用 Rust 写 Windows 桌面应用。可以从一棵组件树开始，在同一棵树里放原生输入、虚拟列表、自绘图形和 HLSL 材质。Windows 后端使用 DirectWrite、Direct2D 和 DirectComposition。没有 WebView 依赖。
+用 Rust 构建原生应用。可以从一棵组件树开始，在同一棵树里放原生输入、虚拟列表、自绘图形和 HLSL 材质。Windows 后端使用 DirectWrite、Direct2D 和 DirectComposition。没有 WebView 依赖。
 
 ## 先跑一个窗口
 
-本版针对 Windows 10 / 11 x64。开发环境使用 Rust stable MSVC、Visual Studio 的 C++ 桌面开发工具与 Windows SDK。在 Islet 仓库或独立 SDK 的根目录运行下面的命令。
+本版的原生后端支持 Windows 10 / 11 x64。开发环境使用 Rust stable MSVC、Visual Studio 的 C++ 桌面开发工具与 Windows SDK。在 Islet 仓库或独立 SDK 的根目录运行下面的命令。
 
 ```powershell
 cargo run --locked --release -p islet-ui --example counter

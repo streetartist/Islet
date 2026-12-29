@@ -6,13 +6,15 @@
   <p><a href="islet-ui/README.zh-CN.md">框架指南</a> · <a href="islet-ui/examples">示例</a> · <a href="starter/src/main.rs">启动工程</a> · <a href="LICENSE">MIT</a></p>
 </div>
 
-Islet 是一个面向 Windows 10 / 11 x64 的 Rust UI 框架。你可以先放一个普通按钮，再让光线跟着指针移动。按钮依然保留键盘焦点和点击行为。在同一个窗口里，段落能绕着曲线路径重新排版，列表也可以只构建目前看得见的部分。
+Islet 是一套为跨平台应用设计的 Rust 原生 UI 框架。你可以先放一个普通按钮，再让光线跟着指针移动。按钮依然保留键盘焦点和点击行为。在同一个窗口里，段落能绕着曲线路径重新排版，列表也可以只构建目前看得见的部分。
 
 ![Gallery 的日落场景和实时主题控件](docs/assets/gallery.png)
 
 *Gallery 实际窗口。拖动太阳、切换主题或跳到第十万组色板，观察预览和控件如何一起变化。*
 
 ## 运行第一个窗口
+
+**1.0 的平台支持**　首个原生后端支持 Windows 10 / 11 x64，其他平台已列入路线图。
 
 安装 [Rust stable MSVC](https://rustup.rs/)、[Visual Studio C++ 桌面开发工具](https://visualstudio.microsoft.com/visual-cpp-build-tools/) 和 Windows SDK。在 PowerShell 中运行
 
@@ -87,7 +89,7 @@ cargo doc --locked --no-deps -p islet-ui --open
 
 ## 支持范围与贡献
 
-当前原生窗口后端支持 Windows 10 / 11 x64。其他平台缺少同等后端。富文本引擎提供显示与布局，完整的文档编辑、持久化和撤销历史由应用负责。
+建议将状态、布局和视图函数与窗口入口分开。当前平台的窗口接口集中在 `islet_ui::win`。富文本引擎提供显示与布局，完整的文档编辑、持久化和撤销历史由应用负责。
 
 欢迎提交问题和小范围改动。请附最小示例、系统版本、显示缩放和预期结果。渲染问题请附截图并标明是否启用硬件加速。详见[贡献指南](CONTRIBUTING.zh-CN.md)。
 
