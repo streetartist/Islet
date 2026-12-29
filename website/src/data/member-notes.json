@@ -1,7 +1,7 @@
 {
   "struct-signal.new": {
-    "zh": "创建一个带初始值的信号。在视图内要跨帧保留状态时，用 Scope::state 管理它。",
-    "en": "Create a signal with an initial value. Inside a view, let Scope::state retain it across builds."
+    "zh": "创建一个带初始值的信号。在视图内要跨帧保留状态时，用 `Scope::state` 管理它。",
+    "en": "Create a signal with an initial value. Inside a view, let `Scope::state` retain it across builds."
   },
   "struct-signal.track": {
     "zh": "不读取数据，只把当前版本和指定的失效阶段登记到观察者。",
@@ -32,12 +32,12 @@
     "en": "Mutate in place, advance the revision and return the closure result. Avoid reading the same signal while it is mutably borrowed."
   },
   "struct-signal.get": {
-    "zh": "克隆当前值并记录布局依赖。只需借用时可以改用 with。",
-    "en": "Clone the value and subscribe at the layout phase. Use with if a borrow is enough."
+    "zh": "克隆当前值并记录布局依赖。只需借用时可以改用 `Signal::with`。",
+    "en": "Clone the current value and track it as a layout dependency. To borrow the value without cloning, use `Signal::with`."
   },
   "struct-signal.read": {
-    "zh": "克隆数值并指定失效阶段。只有布局不受影响时，才在绘制回调里选择 Phase::Paint。",
-    "en": "Clone the value and choose the invalidation phase. Use Phase::Paint inside a paint callback only when geometry stays unchanged."
+    "zh": "克隆数值并指定失效阶段。只有布局不受影响时，才在绘制回调里选择 `Phase::Paint`。",
+    "en": "Clone the value and choose the invalidation phase. Use `Phase::Paint` inside a paint callback only when geometry stays unchanged."
   },
   "struct-signal.set": {
     "zh": "仅在新旧值不相等时写入和通知。返回值说明这次写入是否生效。",
@@ -60,8 +60,8 @@
     "en": "Drop the cached value so the next read recomputes it, for example after replacing untracked external input."
   },
   "struct-memo.get": {
-    "zh": "返回派生结果的副本。若返回值很大，可以用 with 在闭包内读取。",
-    "en": "Clone the derived result. Use with to access a large result inside a closure."
+    "zh": "返回派生结果的副本。若返回值很大，可以用 `Memo::with` 在闭包内读取。",
+    "en": "Clone the cached result. Read a large result inside a closure with `Memo::with` to avoid the copy."
   },
   "struct-observer.observe": {
     "zh": "以本次闭包读取的信号替换旧依赖，返回闭包的结果。",
@@ -72,8 +72,8 @@
     "en": "Add another computation to this observation without discarding previously recorded reads."
   },
   "struct-observer.dirty": {
-    "zh": "比较已记录的版本，返回需要更新的阶段。没有变化时为 Phase::Clean。",
-    "en": "Compare recorded revisions and return the phase that needs work, or Phase::Clean if unchanged."
+    "zh": "比较已记录的版本，返回需要更新的阶段。没有变化时为 `Phase::Clean`。",
+    "en": "Compare recorded revisions and return the phase that needs work, or `Phase::Clean` if unchanged."
   },
   "struct-observer.dependencies": {
     "zh": "检查本次观察保留的依赖数量，便于排查订阅范围。",
@@ -100,8 +100,8 @@
     "en": "Read the bounds from the previous completed layout. Handle the absence of a first measurement."
   },
   "struct-scope.first_mount": {
-    "zh": "识别组件首次挂载的那次构建。需要清理的订阅交给 effect 管理。",
-    "en": "Identify the initial build of this component. Use effect for subscriptions that need cleanup."
+    "zh": "识别组件首次挂载的那次构建。需要清理的订阅交给 `Scope::effect` 管理。",
+    "en": "Identify the initial build of this component. Use `Scope::effect` for subscriptions that need cleanup."
   },
   "struct-scope.remember": {
     "zh": "在当前组件的键下保留一个普通值并可变借用。修改它本身不会请求刷新。",
@@ -124,12 +124,12 @@
     "en": "Start background work and restart it when dependencies change. The subscribed component updates on completion."
   },
   "struct-scope.handler": {
-    "zh": "创建有稳定键的处理器，接收点击、拖动等完整的 Interaction 事件。",
-    "en": "Create a keyed handler that receives the full Interaction value, including clicks and drags."
+    "zh": "创建有稳定键的处理器，接收点击、拖动等完整的 `Interaction` 事件。",
+    "en": "Create a keyed handler that receives the full `Interaction` value, including clicks and drags."
   },
   "struct-scope.button": {
-    "zh": "从调用位置生成动作身份。一个调用位置在循环中生成多个按钮时请使用 action。",
-    "en": "Derive the action identity from the call site. Use action when one call site emits multiple buttons in a loop."
+    "zh": "用按钮在源码里的调用位置标识动作。循环里创建多个按钮时，改用 `Scope::action` 为每个按钮指定不同的标识。",
+    "en": "Identify the button by its call site. In a loop, use `Scope::action` to give each button a distinct key."
   },
   "struct-scope.action": {
     "zh": "为带标签的按钮指定显式动作键，让排序前后的同一条记录拥有相同身份。",
@@ -160,8 +160,8 @@
     "en": "Use a separate signal for a virtual list’s scroll offset, useful for jump-to-start and jump-to-end actions."
   },
   "struct-scope.scroll": {
-    "zh": "为一个已有子树添加滚动容器。数据量很大时用 list 限制构建的行数。",
-    "en": "Wrap an existing subtree in a scroll container. For large data sets, use list to bound row construction."
+    "zh": "给现有的组件树加上滚动容器。数据量大时可以改用 `Scope::list`，只构建视口和缓冲区内的行。",
+    "en": "Wrap an existing subtree in a scroll container. For large data sets, `Scope::list` limits construction to visible rows and a buffer."
   },
   "struct-scope.slider": {
     "zh": "把滑杆绑定到浮点信号，用闭区间和步长限定可选数值。",
@@ -188,8 +188,8 @@
     "en": "Capture a handle to the current window for preview, title and close actions in callbacks."
   },
   "struct-shader.new": {
-    "zh": "从程序内的着色器源码创建材质。若已通过构建脚本预编译，优先用 material!。",
-    "en": "Create a material from embedded shader source. Use material! if a build script already compiled it."
+    "zh": "从程序内的着色器源码创建材质。若已通过构建脚本预编译，优先用 `material!`。",
+    "en": "Create a material from embedded shader source. Use `material!` if a build script already compiled it."
   },
   "struct-shader.baked": {
     "zh": "把预编译字节码和对应源码放在一起。保留源码，便于设备无法使用字节码时重新编译。",
@@ -200,8 +200,8 @@
     "en": "Check whether bytecode is present. Use the frame counters to confirm that a draw succeeded."
   },
   "struct-shader.live": {
-    "zh": "请求按指定频率刷新动态材质。仅需指针跟随的高光可以用 interactive。",
-    "en": "Request periodic refreshes at the given rate. A pointer-only highlight can use interactive instead."
+    "zh": "请求按指定频率刷新动态材质。仅需指针跟随的高光可以用 `Shader::interactive`。",
+    "en": "Request periodic refreshes at the given rate. A pointer-only highlight can use `Shader::interactive` instead."
   },
   "struct-shader.interactive": {
     "zh": "让框架在指针移动时更新材质的指针参数。",
@@ -244,8 +244,8 @@
     "en": "Start with the dark defaults. Read the same palette when painting custom content."
   },
   "struct-theme.colors": {
-    "zh": "复制当前色板，便于调整其中几项再交给 palette。",
-    "en": "Get a copy of the current colors to customize before passing them to palette."
+    "zh": "复制当前色板，便于调整其中几项再交给 `Theme::palette`。",
+    "en": "Get a copy of the current colors to customize before passing them to `Theme::palette`."
   },
   "struct-theme.palette": {
     "zh": "替换整套颜色，同时保留主题中的排版和样式规则。",
@@ -280,28 +280,28 @@
     "en": "Read the current type scale. The default is 1."
   },
   "struct-theme.style": {
-    "zh": "按控件种类或自定义类名添加规则。给元素设置同名 class 即可应用类规则。",
-    "en": "Add a rule for a kind or custom class. Apply class rules with the matching element class."
+    "zh": "按控件种类或自定义类名添加规则。给元素设置同名 `Element::class` 即可应用类规则。",
+    "en": "Add a style rule for a widget kind or a custom class. Assign the same class name with `Element::class`."
   },
   "struct-theme.rule": {
     "zh": "合并指定控件种类与可选类名的规则，供自定义控件使用。",
     "en": "Resolve a kind and optional class into a combined rule for custom controls."
   },
   "struct-theme.provide": {
-    "zh": "按类型保存自定义设计值。例如定义一个 ChartColors 供子树里的图表共享。",
-    "en": "Store a typed design value, such as a ChartColors struct shared by chart components in a subtree."
+    "zh": "按类型保存自定义设计值。例如定义一个 `ChartColors` 供子树里的图表共享。",
+    "en": "Store a typed design value, such as a `ChartColors` struct shared by chart components in a subtree."
   },
   "struct-theme.get": {
-    "zh": "按 Rust 类型借用自定义值。没有提供该类型时返回 None。",
-    "en": "Borrow a provided value by Rust type. A missing value returns None."
+    "zh": "按 Rust 类型借用自定义值。没有提供该类型时返回 `None`。",
+    "en": "Borrow a provided value by Rust type. A missing value returns `None`."
   },
   "win-struct-window.on_frame": {
     "zh": "每次窗口提交时取得帧统计。注册回调不会额外请求刷新。",
     "en": "Inspect real frame submissions. Attaching the callback does not schedule extra frames."
   },
   "win-struct-window.on_close_requested": {
-    "zh": "返回 false 可以推迟关闭，例如等待用户决定是否保存。显式退出应用仍会执行关闭清理。",
-    "en": "Return false to defer closing while the user decides whether to save. Explicit application exit still runs cleanup."
+    "zh": "返回 `false` 可以推迟关闭，例如等待用户决定是否保存。显式退出应用仍会执行关闭清理。",
+    "en": "Return `false` to defer closing while the user decides whether to save. Explicit application exit still runs cleanup."
   },
   "win-struct-window.close_on_escape": {
     "zh": "选择是否按 Esc 关闭窗口。菜单、对话框和编辑状态优先处理该按键。",
@@ -328,8 +328,8 @@
     "en": "Enable edge and corner resizing and set the minimum logical dimensions."
   },
   "win-struct-window.theme": {
-    "zh": "指定窗口启动时采用的主题。要随信号更新时使用 bind_theme。",
-    "en": "Set the window’s theme. Use bind_theme to follow changes to a signal."
+    "zh": "指定窗口启动时采用的主题。要随信号更新时使用 `Window::bind_theme`。",
+    "en": "Set the window’s theme. Use `Window::bind_theme` to follow changes to a signal."
   },
   "win-struct-window.bind_theme": {
     "zh": "订阅主题信号。把同一句柄交给多个窗口可同步外观。",
@@ -344,16 +344,16 @@
     "en": "Show or hide the built-in title bar. A custom frame should still offer ways to move and close the window."
   },
   "win-struct-window.hardware": {
-    "zh": "在根窗口选择渲染设备。传入 false 可用软件设备对照检查绘制问题。",
-    "en": "Select the root rendering device. Pass false to compare a rendering issue against software output."
+    "zh": "在根窗口选择渲染设备。传入 `false` 可用软件设备对照检查绘制问题。",
+    "en": "Select the root rendering device. Pass `false` to compare a rendering issue against software output."
   },
   "win-struct-window.snapshot": {
     "zh": "用同一套视图和外框离屏渲染 PNG。传入缩放系数，并在调用前准备好资源。",
     "en": "Render the same view and frame into a PNG offscreen. Choose a scale and supply loaded resources before the call."
   },
   "win-struct-window.run": {
-    "zh": "挂载根视图并运行原生事件循环。已有窗口中新建预览时使用 WindowHandle。",
-    "en": "Mount the root view and run the native event loop. Use WindowHandle to open a preview from an existing window."
+    "zh": "挂载根视图并运行原生事件循环。已有窗口中新建预览时使用 `WindowHandle`。",
+    "en": "Mount the root view and run the native event loop. Use `WindowHandle` to open a preview from an existing window."
   },
   "win-struct-windowhandle.id": {
     "zh": "返回句柄所指窗口的标识，用来区分同一应用里的多个窗口。",
@@ -396,8 +396,8 @@
     "en": "Minimize the window addressed by the handle."
   },
   "win-struct-windowhandle.quit": {
-    "zh": "请求退出整个应用。若只需关掉一个预览窗口，使用 close。",
-    "en": "Request application exit. To dismiss a single preview, use close."
+    "zh": "请求退出整个应用。若只需关掉一个预览窗口，使用 `WindowHandle::close`。",
+    "en": "Request application exit. To dismiss a single preview, use `WindowHandle::close`."
   },
   "struct-rowheights.new": {
     "zh": "按稳定键创建行高索引。还没有测量的行使用统一的估计高度。",
@@ -412,8 +412,8 @@
     "en": "Check whether there are any rows. An empty list has no scroll anchor."
   },
   "struct-rowheights.key": {
-    "zh": "从行号找出稳定键。行号超出范围时返回 None。",
-    "en": "Look up the stable key for an index, returning None beyond the end."
+    "zh": "从行号找出稳定键。行号超出范围时返回 `None`。",
+    "en": "Look up the stable key for an index, returning `None` beyond the end."
   },
   "struct-rowheights.height": {
     "zh": "读取某一行当前采用的高度。新行首先使用预估值。",
@@ -424,8 +424,8 @@
     "en": "Replace the ordering and reuse measurements for surviving keys. Only the first occurrence of each key is retained."
   },
   "struct-rowheights.measure": {
-    "zh": "更新一行的实际高度与后续累计偏移。只有高度发生变化时才返回 true。",
-    "en": "Update a measured height and the cumulative offsets that follow. Return true only for a change."
+    "zh": "更新一行的实际高度与后续累计偏移。只有高度发生变化时才返回 `true`。",
+    "en": "Update a measured height and the cumulative offsets that follow. Return `true` only for a change."
   },
   "struct-rowheights.top": {
     "zh": "把行号映射到它的顶部位置。传入行数可以取得内容末端。",
@@ -436,16 +436,16 @@
     "en": "Sum known and estimated heights to determine the scroll range."
   },
   "struct-rowheights.at": {
-    "zh": "查找覆盖给定纵坐标的行。坐标达到或超过内容末端时返回 len()。",
-    "en": "Find the row covering a vertical position. At or beyond the end, return len()."
+    "zh": "查找覆盖给定纵坐标的行。坐标达到或超过内容末端时返回 `len()`。",
+    "en": "Find the row covering a vertical position. At or beyond the end, return `len()`."
   },
   "struct-rowheights.visible": {
-    "zh": "返回覆盖视口的半开行号范围，并向两端各扩展至多 overscan 行。",
-    "en": "Return a half-open range covering the viewport, extended by up to the requested overscan on either side."
+    "zh": "返回覆盖视口的半开行号范围，并向两端各扩展至多 `overscan` 行。",
+    "en": "Return a half-open range covering the viewport, extended by up to the requested `overscan` on either side."
   },
   "struct-rowheights.anchor": {
-    "zh": "记录滚动起点所在行的键和行内偏移。空列表返回 None。",
-    "en": "Capture the key and in-row offset at the scroll origin. An empty list returns None."
+    "zh": "记录滚动起点所在行的键和行内偏移。空列表返回 `None`。",
+    "en": "Capture the key and in-row offset at the scroll origin. An empty list returns `None`."
   },
   "struct-rowheights.restore": {
     "zh": "根据锚点重新计算滚动偏移。若该键已删除，退回原来位置附近的行，并限制在可滚动范围内。",
@@ -564,8 +564,8 @@
     "en": "Check whether there is anything to repaint."
   },
   "struct-damage.bounds": {
-    "zh": "返回覆盖全部重绘区域的最小矩形。没有区域时返回 None。",
-    "en": "Get the bounding rectangle of all repaint regions, or None when there are none."
+    "zh": "返回覆盖全部重绘区域的最小矩形。没有区域时返回 `None`。",
+    "en": "Get the bounding rectangle of all repaint regions, or `None` when there are none."
   },
   "struct-damage.area": {
     "zh": "统计重绘区域的面积，用于比较不同更新方式的成本。",
@@ -592,8 +592,8 @@
     "en": "Visit cached shaping units in logical order, with grapheme boundaries, advances and break opportunities."
   },
   "struct-paragraph.display_line": {
-    "zh": "取得实际绘制的行文本，处理只在断行时显示的标记。复制原文请用 materialize。",
-    "en": "Get display-ready text with discretionary marks handled for the line break. Use materialize to copy the original."
+    "zh": "取得实际绘制的行文本，处理只在断行时显示的标记。复制原文请用 `Paragraph::materialize`。",
+    "en": "Get display-ready text with discretionary marks handled for the line break. Use `Paragraph::materialize` to copy the original."
   },
   "struct-paragraph.native_metrics": {
     "zh": "判断测量结果是否来自原生文字后端，便于记录不同运行环境的差异。",
@@ -616,12 +616,12 @@
     "en": "Set a logical height for each line. Check the spacing again when type size increases."
   },
   "struct-paragraph.max_lines": {
-    "zh": "限制最多显示的行数。下限为一行，可通过末行的 truncated 标记判断是否截断。",
-    "en": "Limit output to at least one line. Inspect the last line’s truncated flag when content may be clipped."
+    "zh": "限制最多显示的行数。下限为一行，可通过末行的 `truncated` 标记判断是否截断。",
+    "en": "Limit output to at least one line. Inspect the last line’s `truncated` flag when content may be clipped."
   },
   "struct-paragraph.measure": {
-    "zh": "只获取给定宽度下的尺寸和行数。需要命中测试时选用 layout。",
-    "en": "Measure width, height and line count for a width constraint. Choose layout when you also need hit testing."
+    "zh": "只获取给定宽度下的尺寸和行数。需要命中测试时选用 `Paragraph::layout`。",
+    "en": "Measure width, height and line count for a width constraint. Choose `Paragraph::layout` when you also need hit testing."
   },
   "struct-paragraph.flow": {
     "zh": "为每行返回左边界和可用宽度。访问回调接收按原生断行机会排出的行和矩形。",
@@ -832,8 +832,8 @@
     "en": "Borrow the prepared layout for measuring, trying column arrangements or inspecting fragments."
   },
   "struct-preparedrich.figure_mut": {
-    "zh": "按添加顺序修改某个浮动图的绕排区域。序号越界时返回 None。",
-    "en": "Edit a figure’s exclusion by insertion index. An out-of-range index returns None."
+    "zh": "按添加顺序修改某个浮动图的绕排区域。序号越界时返回 `None`。",
+    "en": "Edit a figure’s exclusion by insertion index. An out-of-range index returns `None`."
   },
   "struct-preparedrich.into_element": {
     "zh": "将已准备的段落交给布局树，复用已有的文字测量结果。",
@@ -884,8 +884,8 @@
     "en": "Flow through a page’s regions in order. Columns use page coordinates while figures are relative to the frame."
   },
   "struct-inlinelayout.balance_columns": {
-    "zh": "试算能容纳余文的最短公共栏高。若原来的高度上限不够，返回 false 并保留原栏框。",
-    "en": "Find the shortest common column height that fits the rest of the text. On overflow, return false and leave the columns unchanged."
+    "zh": "试算能容纳余文的最短公共栏高。若原来的高度上限不够，返回 `false` 并保留原栏框。",
+    "en": "Find the shortest common column height that fits the rest of the text. On overflow, return `false` and leave the columns unchanged."
   },
   "struct-inlinelayout.measure": {
     "zh": "只需要尺寸时调用。传入与实际绘制相同的宽度，换行结果才一致。",
@@ -936,12 +936,12 @@
     "en": "Resolve the figure rectangle for the column width, progress and alignment, before adding clearance."
   },
   "struct-silhouette.from_path": {
-    "zh": "把有效路径的外边界预处理为水平切片。没有可用宽高时返回 None。",
-    "en": "Sample the outline into horizontal bands for reuse. Missing or nonfinite dimensions return None."
+    "zh": "把有效路径的外边界预处理为水平切片。没有可用宽高时返回 `None`。",
+    "en": "Sample the outline into horizontal bands for reuse. Missing or nonfinite dimensions return `None`."
   },
   "struct-silhouette.interval": {
-    "zh": "在给定矩形内查询某一行高范围需要避让的水平区间，算入留白，未相交时返回 None。",
-    "en": "Find the horizontal interval to avoid over a line’s vertical band, including clearance. No intersection returns None."
+    "zh": "在给定矩形内查询某一行高范围需要避让的水平区间，算入留白，未相交时返回 `None`。",
+    "en": "Find the horizontal interval to avoid over a line’s vertical band, including clearance. No intersection returns `None`."
   },
   "enum-ease.sample": {
     "zh": "把归一化时间映射为缓动进度。输入超出 0 到 1 时按端点取值。",
@@ -952,8 +952,8 @@
     "en": "Sample a timed interval. With a nonpositive duration, the value switches at the start instant."
   },
   "enum-imagefit.placement": {
-    "zh": "根据适配模式与对齐位置计算图片的绘制区域。图片或容器没有可用尺寸时返回 None。",
-    "en": "Resolve image placement from the fit mode and alignment. An empty image or unusable area yields None."
+    "zh": "根据适配模式与对齐位置计算图片的绘制区域。图片或容器没有可用尺寸时返回 `None`。",
+    "en": "Resolve image placement from the fit mode and alignment. An empty image or unusable area yields `None`."
   },
   "enum-resizeedge.apply": {
     "zh": "按拖动增量调整边或角。即使达到最小或最大尺寸，对边仍固定在原处。",
@@ -976,8 +976,8 @@
     "en": "Snap a resize to device pixels so a subpixel remainder cannot keep an already settled surface rendering."
   },
   "struct-boundsmotion.active": {
-    "zh": "任一位置或尺寸仍在过渡时返回 true，可据此请求下一帧。",
-    "en": "Check whether any coordinate or dimension is still moving before requesting another frame."
+    "zh": "任一位置或尺寸仍在过渡时返回 `true`，可据此请求下一帧。",
+    "en": "Return `true` while any coordinate or dimension is changing. Use this to decide when to request another frame."
   },
   "struct-buttonstyle.pill": {
     "zh": "以指定底色和文字色创建胶囊按钮样式，默认文字居中。",
@@ -988,8 +988,8 @@
     "en": "Aim at a point in the scene with unit zoom and no roll."
   },
   "struct-camera.matrix": {
-    "zh": "计算指定深度平面到视口的变换。缩放无效或平面太靠近镜头时返回 None。",
-    "en": "Resolve the transform from one depth plane to the viewport. Invalid zoom or a plane too close to the camera yields None."
+    "zh": "计算指定深度平面到视口的变换。缩放无效或平面太靠近镜头时返回 `None`。",
+    "en": "Resolve the transform from one depth plane to the viewport. Invalid zoom or a plane too close to the camera yields `None`."
   },
   "struct-camera.project": {
     "zh": "把一个三维位置投到屏幕上。用返回的坐标对齐浮动标签或标注。",
@@ -1024,8 +1024,8 @@
     "en": "Repeat the clip. Enable alternation to play every other pass in reverse."
   },
   "struct-color.hex": {
-    "zh": "解析六位十六进制 RGB 颜色，开头的 # 可省略。解析失败时返回 None。",
-    "en": "Parse six hexadecimal RGB digits with an optional leading #. Invalid input returns None."
+    "zh": "解析六位十六进制 RGB 颜色，开头的 # 可省略。解析失败时返回 `None`。",
+    "en": "Parse six hexadecimal RGB digits with an optional leading #. Invalid input returns `None`."
   },
   "struct-color.alpha": {
     "zh": "用 0 到 1 的不透明度替换原透明通道，保留三个颜色分量。",
@@ -1068,16 +1068,16 @@
     "en": "Build a smooth fade-in, hold and fade-out envelope for an accent or opacity."
   },
   "struct-element.child": {
-    "zh": "在末尾加入一个子元素。Stack 的子元素放在同一格，按添加顺序叠放。",
-    "en": "Append one child. A Stack puts its children in the same grid cell in insertion order."
+    "zh": "在末尾加入一个子元素。在 `stack!` 中，子元素会放在同一格，按添加顺序叠放。",
+    "en": "Append one child. In a `stack!` container, children share a grid cell and overlap in insertion order."
   },
   "struct-element.children": {
     "zh": "按迭代顺序加入多个子元素，可直接接收数据映射出的组件。",
     "en": "Append children in iteration order, for example from a collection mapped to views."
   },
   "struct-element.maybe": {
-    "zh": "仅在值为 Some 时加入子元素，适合可选的提示或状态标记。",
-    "en": "Append the child only when present. Useful for optional hints or status badges."
+    "zh": "仅在值为 `Some` 时加入子元素，适合可选的提示或状态标记。",
+    "en": "Append the child only for `Some`. Useful for optional hints or status badges."
   },
   "struct-element.when": {
     "zh": "条件成立时才执行对当前元素的修改，适合在一条构建链中处理选中样式。",
@@ -1156,8 +1156,8 @@
     "en": "Set the same horizontal and vertical spacing between neighboring children."
   },
   "struct-element.gaps": {
-    "zh": "分别指定列间距和行间距，外圈留白另用 padding。",
-    "en": "Set column and row gaps independently. Use padding for space around the outside of the group."
+    "zh": "分别指定列间距和行间距，外圈留白另用 `Element::padding`。",
+    "en": "Set the horizontal and vertical gaps independently. Use `Element::padding` to add space between the group and its border."
   },
   "struct-element.align": {
     "zh": "统一设置子元素在交叉轴上的对齐方式。行布局的交叉轴是竖直方向。",
@@ -1180,8 +1180,8 @@
     "en": "Set the space inside the box around its content. An explicit inset takes precedence over the theme default."
   },
   "struct-element.margin": {
-    "zh": "设置元素外侧留白。要让整排项目等距，可在父容器上设置 gap。",
-    "en": "Add space outside the element. For equal spacing throughout a row, try gap on the parent."
+    "zh": "设置元素外侧留白。要让整排项目等距，可在父容器上设置 `Element::gap`。",
+    "en": "Add space outside the element. For equal spacing throughout a row, try `Element::gap` on the parent."
   },
   "struct-element.pin": {
     "zh": "切换到绝对定位并设定左边和顶部的偏移，适合叠放角标。",
@@ -1276,8 +1276,8 @@
     "en": "Place a shader between the background and the children while retaining the control’s corners, focus and interactions."
   },
   "struct-element.gradient": {
-    "zh": "用两种颜色为背景建立渐变。需要明确指定方向时可通过 background 传入 Fill::Linear。",
-    "en": "Use a two-color gradient as the background. To specify a direction, pass Fill::Linear to background."
+    "zh": "用两种颜色为背景建立渐变。需要明确指定方向时可通过 `Element::background` 传入 `Fill::Linear`。",
+    "en": "Set a two-color background gradient. To control the direction, pass `Fill::Linear` to `Element::background`."
   },
   "struct-element.border": {
     "zh": "指定边框颜色和线宽，适合在相近的背景色之间分出边界。",
@@ -1304,8 +1304,8 @@
     "en": "Compose a local transform with the current one. The order changes the final placement."
   },
   "struct-element.rotate": {
-    "zh": "叠加一个以弧度表示的旋转，角度值可先用 to_radians 转换。",
-    "en": "Append a rotation in radians. Convert degrees with to_radians first."
+    "zh": "叠加一个以弧度表示的旋转，角度值可先用 `to_radians` 转换。",
+    "en": "Append a rotation in radians. Convert degrees with `to_radians` first."
   },
   "struct-element.popup": {
     "zh": "把弹层锚定到该元素，在窗口坐标里显示，可跨出父容器的裁剪边界。下次构建省略它即可关闭。",
@@ -1336,8 +1336,8 @@
     "en": "Reserve a vertical scrollbar lane so the thumb stays clear of text and trailing controls."
   },
   "struct-element.thumb": {
-    "zh": "设置滚动滑块的颜色。请先调用 scroll，建立滚动区域。",
-    "en": "Color the scrollbar thumb. Call scroll first to establish the scrolling region."
+    "zh": "设置滚动滑块的颜色。请先调用 `Element::scroll`，建立滚动区域。",
+    "en": "Set the scrollbar thumb color. Call `Element::scroll` first to define the scrollable area."
   },
   "struct-element.action": {
     "zh": "给元素绑定动作标识、交互角色和可读名称，供输入与辅助功能识别。",
@@ -1404,8 +1404,8 @@
     "en": "Borrow the direct children in insertion order."
   },
   "struct-element.view_port": {
-    "zh": "读取滚动区域的边界、偏移和内容高度。普通元素返回 None。",
-    "en": "Read bounds, offset and content height for a scroll region. Other elements return None."
+    "zh": "读取滚动区域的边界、偏移和内容高度。普通元素返回 `None`。",
+    "en": "Read bounds, offset and content height for a scroll region. Other elements return `None`."
   },
   "struct-element.by_key": {
     "zh": "从当前节点开始查找首个匹配键的布局矩形。请给需要查询的节点分配唯一键。",
@@ -1436,8 +1436,8 @@
     "en": "Test a point in scene coordinates, respecting clips, transforms and the custom hit shape."
   },
   "struct-image.rgba": {
-    "zh": "传入未预乘的 RGBA 字节，每像素四字节。内部会转换一次，尺寸为零或长度不符时返回 None。",
-    "en": "Supply straight RGBA with four bytes per pixel. Conversion happens once. Zero dimensions or a mismatched length return None."
+    "zh": "传入未预乘的 RGBA 字节，每像素四字节。内部会转换一次，尺寸为零或长度不符时返回 `None`。",
+    "en": "Supply straight RGBA with four bytes per pixel. Conversion happens once. Zero dimensions or a mismatched length return `None`."
   },
   "struct-image.source_rect": {
     "zh": "取得当前裁剪范围。没有裁剪时返回整张源图的像素矩形。",
@@ -1460,8 +1460,8 @@
     "en": "Decode a proportional thumbnail from bytes, bounded by the longest edge in pixels. Suitable for a background resource task."
   },
   "struct-image.load": {
-    "zh": "从本地路径读取图片并解码第一帧。预览列表可以改用 load_thumbnail 控制尺寸。",
-    "en": "Read a local image and decode its first frame. Use load_thumbnail to bound dimensions for a list of previews."
+    "zh": "从本地路径读取图片并解码第一帧。预览列表可以改用 `Image::load_thumbnail` 控制尺寸。",
+    "en": "Read a local image and decode its first frame. Use `Image::load_thumbnail` to bound dimensions for a list of previews."
   },
   "struct-image.load_thumbnail": {
     "zh": "从文件生成限制长边的缩略图，传入大于零的像素上限。",
@@ -1472,8 +1472,8 @@
     "en": "Clear the press. Return the action only if press and release hit the same target."
   },
   "struct-input.select_at": {
-    "zh": "将场景坐标映射到命中文字的位置。开启 extend 可保留原锚点并扩展选区。",
-    "en": "Map a scene point to a text position. Enabling extend keeps the anchor while moving the other end."
+    "zh": "将场景坐标映射到命中文字的位置。开启 `extend` 可保留原锚点并扩展选区。",
+    "en": "Map a scene point to a text position. Enabling `extend` keeps the anchor while moving the other end."
   },
   "struct-input.select_all": {
     "zh": "选中当前命中文本的全部内容，其他类型的目标会被忽略。",
@@ -1484,8 +1484,8 @@
     "en": "Borrow a nonempty selection only from the matching current document so a recycled row cannot supply stale text."
   },
   "struct-input.move_selection": {
-    "zh": "按指定的键盘移动方式调整选区。开启 extend 时固定原锚点。",
-    "en": "Move the selection using a text navigation command. Enable extend to retain the original anchor."
+    "zh": "按指定的键盘移动方式调整选区。开启 `extend` 时固定原锚点。",
+    "en": "Move the selection using a text navigation command. Enable `extend` to retain the original anchor."
   },
   "struct-insets.inside": {
     "zh": "扣除四边内边距后返回内容矩形，剩余宽高至少为零。",
@@ -1508,8 +1508,8 @@
     "en": "Sample a point by fraction of total arc length. Advance the fraction uniformly for constant-speed motion."
   },
   "struct-measuredpath.pose": {
-    "zh": "在同一弧长位置取得坐标和切线角度，角度单位为弧度。空路径返回 None。",
-    "en": "Sample position and tangent angle in radians at the same fraction of arc length. An empty path returns None."
+    "zh": "在同一弧长位置取得坐标和切线角度，角度单位为弧度。空路径返回 `None`。",
+    "en": "Sample position and tangent angle in radians at the same fraction of arc length. An empty path returns `None`."
   },
   "struct-measuredpath.nearest": {
     "zh": "查找离目标点最近的位置，返回弧长比例和实际距离。",
@@ -1544,8 +1544,8 @@
     "en": "Parse the d attribute of an SVG path. Supply only the path data."
   },
   "struct-path.from_kurbo": {
-    "zh": "把 kurbo 的 BezPath 转成可在 Islet 场景中绘制的路径。",
-    "en": "Convert a kurbo BezPath into a path that an Islet scene can draw."
+    "zh": "把 kurbo 的 `BezPath` 转成可在 Islet 场景中绘制的路径。",
+    "en": "Convert a kurbo `BezPath` into a path that an Islet scene can draw."
   },
   "struct-path.transformed": {
     "zh": "对路径各点应用变换，返回新路径，保留原几何。",
@@ -1560,8 +1560,8 @@
     "en": "Turn a stroke, including caps and joins, into a fillable outline. Tolerance controls curve approximation."
   },
   "struct-path.to_kurbo": {
-    "zh": "将路径转换成 kurbo 的 BezPath，供更细致的几何处理使用。",
-    "en": "Convert to a kurbo BezPath for further geometry operations."
+    "zh": "将路径转换成 kurbo 的 `BezPath`，供更细致的几何处理使用。",
+    "en": "Convert to a kurbo `BezPath` for further geometry operations."
   },
   "struct-path.bounds": {
     "zh": "计算包含曲线的紧包围框，不计描边宽度。",
@@ -1576,8 +1576,8 @@
     "en": "Prepare arc lengths for repeated positioning, trimming or snapping along the path."
   },
   "struct-path.morph": {
-    "zh": "在两条操作类型和顺序匹配的路径间插值。拓扑不一致时返回 None。",
-    "en": "Interpolate between paths with matching operations in matching order. Incompatible topology returns None."
+    "zh": "在两条操作类型和顺序匹配的路径间插值。拓扑不一致时返回 `None`。",
+    "en": "Interpolate between paths with matching operations in matching order. Incompatible topology returns `None`."
   },
   "struct-playhead.new": {
     "zh": "建立停止在起点的播放时钟，时长单位为秒，最小为 0.001 秒。",
@@ -1592,8 +1592,8 @@
     "en": "Read the position at this instant. A paused clock holds its saved position."
   },
   "struct-playhead.playing": {
-    "zh": "检查时钟是否正在推进，非循环播放到达终点后会返回 false。",
-    "en": "Check whether time is advancing. A nonrepeating clock stops reporting playback at its endpoint."
+    "zh": "检查时钟是否正在推进，非循环播放到达终点后会返回 `false`。",
+    "en": "Check whether time is advancing. A nonrepeating clock returns `false` when it reaches the end."
   },
   "struct-playhead.seek": {
     "zh": "跳到指定秒数，自动限制在片段范围内并更新计时起点。",
@@ -1612,8 +1612,8 @@
     "en": "Change speed without jumping. A negative value reverses playback and zero pauses it."
   },
   "struct-playhead.next_frame": {
-    "zh": "按播放起点对齐下次唤醒时间，跳过已错过的帧。帧率限于 1 到 240，暂停时返回 None。",
-    "en": "Compute the next wake time aligned to playback start, skipping missed frames. Frequency is clamped to 1–240 Hz. A paused clock returns None."
+    "zh": "按播放起点对齐下次唤醒时间，跳过已错过的帧。帧率限于 1 到 240，暂停时返回 `None`。",
+    "en": "Compute the next wake time aligned to playback start, skipping missed frames. Frequency is clamped to 1–240 Hz. A paused clock returns `None`."
   },
   "struct-popup.menu": {
     "zh": "将菜单内容与关闭动作配对。收到关闭动作时，更新打开菜单的状态。",
@@ -1656,8 +1656,8 @@
     "en": "Read the vertical center coordinate."
   },
   "struct-rect.empty": {
-    "zh": "宽或高不是正数时返回 true。",
-    "en": "Return true unless both dimensions are positive."
+    "zh": "宽或高不是正数时返回 `true`。",
+    "en": "Return `true` unless both dimensions are positive."
   },
   "struct-rect.contains": {
     "zh": "测试点是否落在矩形内。左边和上边计入，右边和下边不计入，邻接区域不会重复命中。",
@@ -1708,8 +1708,8 @@
     "en": "Register edge and corner handles after the content. Give each direction an action so the host can apply drag deltas."
   },
   "struct-scene.image_fit": {
-    "zh": "按适配策略把图片居中放入区域。需要指定裁剪焦点时用 image_at。",
-    "en": "Center an image in its box with a fit mode. Use image_at for an off-center crop."
+    "zh": "按适配策略把图片居中放入区域。需要指定裁剪焦点时用 `Scene::image_at`。",
+    "en": "Center an image in its box with a fit mode. Use `Scene::image_at` for an off-center crop."
   },
   "struct-scene.image_at": {
     "zh": "同时指定适配方式、相对对齐点和圆角半径，适合绘制头像或缩略图。",
@@ -1744,8 +1744,8 @@
     "en": "Read the active foreground color so canvas labels match the surrounding text."
   },
   "struct-scene.pointer": {
-    "zh": "请求跟踪指针并取得当前局部坐标。指针不可用或变换不可逆时返回 None。",
-    "en": "Request pointer tracking and read the local position. An absent pointer or singular transform gives None."
+    "zh": "请求跟踪指针并取得当前局部坐标。指针不可用或变换不可逆时返回 `None`。",
+    "en": "Request pointer tracking and read the local position. An absent pointer or singular transform gives `None`."
   },
   "struct-scene.clipped": {
     "zh": "将区域与现有裁剪区相交，只在交集非空时运行回调，结束后恢复裁剪范围。",
@@ -1796,8 +1796,8 @@
     "en": "Fade a radial glow to transparency inside the supplied area to accent a local detail."
   },
   "struct-scene.image": {
-    "zh": "直接把图片绘制到目标矩形。需要保留纵横比时使用 image_fit。",
-    "en": "Draw an image directly into the destination rectangle. Choose image_fit when aspect ratio matters."
+    "zh": "直接把图片绘制到目标矩形。需要保留纵横比时使用 `Scene::image_fit`。",
+    "en": "Draw an image directly into the destination rectangle. Choose `Scene::image_fit` when aspect ratio matters."
   },
   "struct-scene.interact": {
     "zh": "登记动作、命中形状和语义标签，立即读取悬停、按下和聚焦状态以绘制反馈。",
@@ -1812,8 +1812,8 @@
     "en": "Find an interaction record by action ID, preferring the control over an overlay barrier."
   },
   "struct-scene.focus_next": {
-    "zh": "按当前焦点顺序查找下一个动作。reverse 为 true 时反向遍历。",
-    "en": "Find the next action in focus order. Set reverse to walk backward."
+    "zh": "按当前焦点顺序查找下一个动作。`reverse` 为 `true` 时反向遍历。",
+    "en": "Find the next action in focus order. Set `reverse` to `true` to move backward."
   },
   "struct-scene.finish": {
     "zh": "完成弹层和键盘焦点等最后一轮绘制。自定义宿主应在提交场景前调用。",
@@ -1848,8 +1848,8 @@
     "en": "Compare against the prior frame, including old and new extents for insertions, moves and removals."
   },
   "struct-scene.damage": {
-    "zh": "将本帧所有变化合并为一个包围框。没有可见变化时返回 None。",
-    "en": "Enclose the changed regions in one rectangle. No visible change returns None."
+    "zh": "将本帧所有变化合并为一个包围框。没有可见变化时返回 `None`。",
+    "en": "Enclose the changed regions in one rectangle. No visible change returns `None`."
   },
   "struct-scene.selectable": {
     "zh": "绘制预排版的段落，同时登记选择、命中与语义信息。",
@@ -1876,8 +1876,8 @@
     "en": "Check whether the active overlay is a menu to choose suitable keyboard handling."
   },
   "struct-scene.retain_popups": {
-    "zh": "自定义宿主可在 finish 之前从上一帧沿用弹层状态。",
-    "en": "In a custom host, carry overlay state over from the prior scene before calling finish."
+    "zh": "自定义宿主可在 `Scene::finish` 之前从上一帧沿用弹层状态。",
+    "en": "In a custom host, carry overlay state over from the prior scene before calling `Scene::finish`."
   },
   "struct-scene.tab_step": {
     "zh": "计算一次 Tab 导航需要的焦点或滚动动作。虚拟列表可先滚动，再将焦点移到新显示的行。",
@@ -1896,8 +1896,8 @@
     "en": "Place decorative type along a measured path. Offset uses logical distance along the guide and alignment uses its full length."
   },
   "struct-scene.kinetic_text": {
-    "zh": "为单行装饰文字中的每个字形指定姿态。需要保持连写时，改用 transform 整体变换已成形的段落。",
-    "en": "Return a pose for each glyph of a decorative line. For joining scripts, use transform on the entire shaped paragraph to preserve connections."
+    "zh": "为单行装饰文字中的每个字形指定姿态。需要保持连写时，改用 `Scene::transform` 整体变换已成形的段落。",
+    "en": "Return a pose for each glyph of a decorative line. For joining scripts, use `Scene::transform` on the entire shaped paragraph to preserve connections."
   },
   "struct-slider.new": {
     "zh": "根据闭区间和步长建立滑块，自动整理端点顺序并将初始值吸附到刻度。",
@@ -1932,8 +1932,8 @@
     "en": "Move directly to the destination and clear velocity when resetting or disabling motion."
   },
   "struct-spring.active": {
-    "zh": "当前值仍偏离目标，或仍有速度时返回 true。",
-    "en": "Check for a remaining displacement or nonzero velocity."
+    "zh": "当前值仍偏离目标，或仍有速度时返回 `true`。",
+    "en": "Return `true` if the value differs from the target or the velocity is nonzero."
   },
   "struct-spring.advance": {
     "zh": "按本帧实际经过的秒数推进弹簧，并返回更新后的值。",
@@ -2024,8 +2024,8 @@
     "en": "Keep independent playback time under a stable key. Speed zero holds position and a negative speed plays backward."
   },
   "struct-timeline.next_wakeup": {
-    "zh": "计算下一次应唤醒界面的时刻，动画已停止时返回 None。",
-    "en": "Return the next time the UI should wake, or None when no animation is active."
+    "zh": "计算下一次应唤醒界面的时刻，动画已停止时返回 `None`。",
+    "en": "Return the next time the UI should wake, or `None` when no animation is active."
   },
   "struct-timeline.spring": {
     "zh": "通过稳定标识复用弹簧，传入最新目标即可取得本帧标量值。",
@@ -2048,8 +2048,8 @@
     "en": "Scale each axis independently. Negative factors mirror the content."
   },
   "struct-transform.rotate": {
-    "zh": "围绕原点旋转指定弧度。需要其他支点时接着调用 around。",
-    "en": "Rotate around the origin by a value in radians. Chain around to choose a different pivot."
+    "zh": "围绕原点旋转指定弧度。需要其他支点时接着调用 `Transform::around`。",
+    "en": "Rotate around the origin by a value in radians. Chain `Transform::around` to choose a different pivot."
   },
   "struct-transform.around": {
     "zh": "将已有变换改为围绕指定点应用，例如绕控件中心旋转。",
@@ -2060,8 +2060,8 @@
     "en": "Compose a child coordinate space. Points pass through the child transform first, then the current transform."
   },
   "struct-transform.inverse": {
-    "zh": "求逆变换以把场景坐标还原到局部坐标。矩阵接近奇异时返回 None。",
-    "en": "Map scene coordinates back into local space with the inverse. A nearly singular matrix returns None."
+    "zh": "求逆变换以把场景坐标还原到局部坐标。矩阵接近奇异时返回 `None`。",
+    "en": "Map scene coordinates back into local space with the inverse. A nearly singular matrix returns `None`."
   },
   "struct-transform.point": {
     "zh": "把一个点从局部坐标变换到目标坐标系。",
@@ -2088,8 +2088,8 @@
     "en": "Read the stable identity of a targeted event’s owner. Global events may have no window."
   },
   "win-struct-commands.pointer": {
-    "zh": "读取点击在窗口内的位置。键盘或辅助功能触发时为 None，应保留无坐标的操作路径。",
-    "en": "Read the click position within the window. Keyboard and assistive activation return None, so keep a coordinate-free path."
+    "zh": "读取点击在窗口内的位置。键盘或辅助功能触发时为 `None`，应保留无坐标的操作路径。",
+    "en": "Read the click position within the window. Keyboard and assistive activation return `None`, so keep a coordinate-free path."
   },
   "win-struct-commands.tracked": {
     "zh": "启用按依赖重绘，只更新收到输入、尺寸或动画变化、信号通知或显式请求的窗口。",
@@ -2104,12 +2104,12 @@
     "en": "Reserve a unique window ID now and create the window after the event. You can store its state under the ID immediately."
   },
   "win-struct-commands.close_window": {
-    "zh": "销毁窗口及其交互状态。关闭最后一个窗口会结束事件循环。临时隐藏时让 view 返回 None。",
-    "en": "Destroy the window and its interaction state. Closing the last window ends the event loop. Return None from view to hide one temporarily."
+    "zh": "销毁窗口及其交互状态。关闭最后一个窗口会结束事件循环。临时隐藏时让 `Application::view` 返回 `None`。",
+    "en": "Destroy the window and its interaction state. Closing the last window ends the event loop. Return `None` from `Application::view` to hide one temporarily."
   },
   "win-struct-commands.activate": {
-    "zh": "请求激活指定窗口。若要聚焦窗口里的控件，可继续调用 focus。",
-    "en": "Request activation of a window. Use focus to target a particular control inside it."
+    "zh": "请求激活指定窗口。若要聚焦窗口里的控件，可继续调用 `Commands::focus`。",
+    "en": "Request activation of a window. Use `Commands::focus` to target a particular control inside it."
   },
   "win-struct-commands.minimize": {
     "zh": "请求将指定窗口最小化，保留窗口标识和应用状态。",
@@ -2148,12 +2148,12 @@
     "en": "Create a proxy and receiver for consuming messages directly in an offscreen test."
   },
   "win-struct-proxy.send": {
-    "zh": "从工作线程发送消息，连接原生宿主时也会唤醒界面线程。接收端已关闭则返回 false。",
-    "en": "Send a message from a worker and wake the UI thread when attached to a native host. A closed receiver returns false."
+    "zh": "从工作线程发送消息，连接原生宿主时也会唤醒界面线程。接收端已关闭则返回 `false`。",
+    "en": "Send a message from a worker and wake the UI thread when attached to a native host. A closed receiver returns `false`."
   },
   "win-struct-renderer.new": {
-    "zh": "创建渲染器。传 true 会尝试启用硬件加速，创建后可用 accelerated 查询实际结果。",
-    "en": "Create a renderer. Pass true to request hardware acceleration and check the actual result with accelerated."
+    "zh": "创建渲染器。传 `true` 会尝试启用硬件加速，创建后可用 `Renderer::accelerated` 查询实际结果。",
+    "en": "Create a renderer. Pass `true` to request hardware acceleration and check the actual result with `Renderer::accelerated`."
   },
   "win-struct-renderer.accelerated": {
     "zh": "检查渲染器是否成功获得硬件设备。",
@@ -2204,16 +2204,16 @@
     "en": "Choose a clonable, comparable action type for controls. An enum can identify click, selection and editing targets."
   },
   "win-trait-application.Message": {
-    "zh": "定义能从工作线程传递给界面的消息类型，数据需要满足 Send 和静态生命周期约束。",
-    "en": "Define the messages sent from workers to the UI. Payloads must be Send and satisfy the static lifetime bound."
+    "zh": "定义能从工作线程传递给界面的消息类型，数据需要满足 `Send` 和静态生命周期约束。",
+    "en": "Define the messages sent from workers to the UI. Payloads must be `Send` and satisfy the static lifetime bound."
   },
   "win-trait-application.event": {
-    "zh": "集中处理输入和后台消息，在这里更新模型，并通过 commands 安排窗口操作。",
-    "en": "Handle input and background messages, update the model and request window operations through commands."
+    "zh": "在这里处理输入事件和后台消息，更新应用数据，再通过 `Commands` 请求窗口操作。",
+    "en": "Handle input and background messages, update the model and request window operations through `Commands`."
   },
   "win-trait-application.view": {
-    "zh": "按窗口、显示区域和当前输入构建本帧视图。返回 None 会暂时隐藏该窗口。",
-    "en": "Build this frame’s view for the given window, display and input. Return None to hide that window for reuse."
+    "zh": "按窗口、显示区域和当前输入构建本帧视图。返回 `None` 会暂时隐藏该窗口。",
+    "en": "Build this frame’s view for the given window, display and input. Return `None` to hide that window for reuse."
   },
   "win-trait-application.preload_shaders": {
     "zh": "提供可信的着色器源代码，在动画计时开始前完成耗时的编译。",
@@ -2236,12 +2236,12 @@
     "en": "Receive frame information after presentation to collect rendering measurements."
   },
   "win-trait-application.finish_view": {
-    "zh": "宿主恢复上一帧弹层后完成本帧绘制。覆盖此方法时必须恰好调用一次 scene.finish()。",
-    "en": "Complete the view after overlay state is restored. An override must call scene.finish() exactly once."
+    "zh": "宿主恢复上一帧弹层后完成本帧绘制。覆盖此方法时必须恰好调用一次 `scene.finish()`。",
+    "en": "Complete the view after overlay state is restored. An override must call `scene.finish()` exactly once."
   },
   "win-trait-application.next_wakeup": {
-    "zh": "返回下次需要唤醒的时刻。无定时工作时返回 None，让事件循环等待输入。",
-    "en": "Return the next required wake time. With no timed work, return None and let the event loop wait for input."
+    "zh": "返回下次需要唤醒的时刻。无定时工作时返回 `None`，让事件循环等待输入。",
+    "en": "Return the next required wake time. With no timed work, return `None` and let the event loop wait for input."
   },
   "win-trait-application.closing": {
     "zh": "应用关闭时执行收尾工作，例如保存偏好或通知后台任务停止。",

@@ -14,6 +14,7 @@ const base = home.match(/href="([^"]*\/)islet\.svg"/)?.[1]
 assert(base, 'Missing base path')
 const local = 'https://preview.invalid'
 const pages = new Map()
+const codeLinks = new Map()
 const references = []
 const external = new Set()
 const errors = []
@@ -59,6 +60,10 @@ for (const file of files) {
     }
     if (tag === 'html') lang = attrs.lang
     if (tag === 'h1') headings++
+    if (tag === 'a' && attrs.href?.startsWith('../../api/')) {
+      if (!codeLinks.has(file)) codeLinks.set(file, new Set())
+      codeLinks.get(file).add(attrs.href)
+    }
     if (tag === 'title') title = true
     if (tag === 'meta' && attrs.name === 'description' && attrs.content) description = true
     if (tag === 'link' && attrs.rel === 'canonical') canonical = attrs.href
@@ -80,6 +85,13 @@ for (const file of files) {
     if (!files.has((locale === 'en' ? 'zh' : 'en') + file.slice(2))) warn(file, 'missing translation')
     if (!siteMap.includes('<loc>' + canonical + '</loc>')) warn(file, 'missing from sitemap')
     if (new URL(canonical).pathname !== slug(file)) warn(file, 'canonical has wrong base')
+  }
+}
+// Check destinations, not sentence order or how often a translated chapter names a type.
+for (const [file, links] of codeLinks) {
+  const alternate = (file.startsWith('en/') ? 'zh' : 'en') + file.slice(2)
+  for (const link of links) {
+    if (!codeLinks.get(alternate)?.has(link)) warn(alternate, 'missing reference ' + link)
   }
 }
 for (const locale of ['en', 'zh']) {

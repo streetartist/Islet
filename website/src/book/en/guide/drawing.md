@@ -42,7 +42,7 @@ fn diamond(action: Handler) -> Widget {
 }
 ```
 
-The example unwraps a fixed, embedded path. For imported user data, handle the parse error. When applying `Scene::transform`, call `interact_path` inside the same callback. Add a [focus indication](../access/) for keyboard users.
+The example unwraps a fixed, embedded path. When importing user files, return a `Result` so the caller can report a parse error. When applying `Scene::transform`, call `interact_path` inside the same callback. Add a [focus indication](../access/) for keyboard users.
 
 ## Sample by arc length
 

@@ -517,3 +517,13 @@
     gap: 3px;
   }
 }
+.api-content .ref-detail-note a code {
+  color: var(--blue);
+  background: var(--accent-bg);
+  border-color: transparent;
+  overflow-wrap: anywhere;
+}
+.ref-detail-note a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

@@ -124,6 +124,8 @@ async function run(page, lang, width) {
   await click('#method-get [data-copy]')
   await loc('#method-get [data-done]').waitFor()
   assert.match(await clipboard(), /fn get\(/)
+  await click('#method-get .ref-detail-note a')
+  await page.waitForURL('**/api/struct-signal/#method-with')
   await loc('#member-query').fill('islet_ui::Signal::toggle()')
   assert.equal(await loc('.ref-member:visible').count(), 1)
   await loc('#member-query').fill('no_such_method')
@@ -151,6 +153,7 @@ async function run(page, lang, width) {
   await page.waitForURL('**/api/struct-rowheights/#method-visible')
   assert.ok((await loc('.api-content pre a').count()) > 0)
   await visit(page, path('guide/start/'))
+  await loc('.article-body a[href$="struct-scope/#method-state"] code').first().waitFor()
   if (side) {
     await click('[data-doc-open]')
     await loc('.book-nav.open').waitFor()
@@ -210,9 +213,16 @@ async function run(page, lang, width) {
     'guide/',
     'api/struct-element/',
     'guide/shaders/',
+    'guide/controls/',
     'guide/performance/',
   ]) {
     await visit(page, path(route))
+    if (['guide/performance/', 'guide/controls/'].includes(route)) {
+      const table = loc('.table-scroll').first()
+      assert.ok(await table.evaluate((el) => el.scrollWidth <= el.clientWidth + 1))
+      assert.equal(await table.locator('.cell-label').first().isVisible(), width < 600)
+      await audit(page, badge + route)
+    }
     if (['tutorial/', 'api/struct-element/', 'guide/'].includes(route)) await audit(page, badge + route)
   }
   console.log(badge + 'interaction checks passed')
@@ -254,6 +264,7 @@ try {
       'api/',
       'api/struct-element/',
       'guide/performance/',
+      'guide/controls/',
       'guide/typography/',
     ]) {
       await visit(page, lang + '/' + path)

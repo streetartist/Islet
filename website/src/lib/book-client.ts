@@ -86,11 +86,4 @@ for (const heading of all) {
   a.setAttribute('aria-label', heading.textContent || '')
   heading.append(a)
 }
-document.querySelectorAll('.article-body table').forEach((table) => {
-  const box = document.createElement('div')
-  box.className = 'table-scroll'
-  box.tabIndex = 0
-  table.parentNode!.insertBefore(box, table)
-  box.append(table)
-})
 export {}

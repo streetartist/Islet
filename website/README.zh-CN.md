@@ -67,6 +67,8 @@ python scripts/api-index.py
 
 检查 `src/data/api.json` 的差异。在同目录的 `guide-map.json` 和 `member-notes.json` 同步更新双语说明。本站索引列出库根和 `win` 的声明、固有方法及 trait 声明项。完整实现列表可通过 `cargo doc --open` 查看。
 
+在指南中用行内代码写出 `cx.state` 或 `Image::decode`，每节首次提及时会自动链接到对应的参考页。手写的 Markdown 链接优先。在 `member-notes.json` 里也可以用反引号标出 `Signal::with` 等名字。构建时会对照 API 索引检查带类型名的引用。
+
 ## 自行部署
 
 构建时通过 `SITE_ORIGIN` 指定 HTTPS 源站，`BASE_PATH` 指定路径前缀。例如项目主页使用 `https://streetartist.github.io` 和 `/Islet`。默认部署到根目录。只需发布 `dist/` 下的文件。用 GitHub Pages 分支部署时保留 `.nojekyll`。为 WebAssembly 设置 `application/wasm`，并允许目录索引。

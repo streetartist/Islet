@@ -87,7 +87,9 @@ export const GET: APIRoute = ({ params }) => {
         group: 'API',
         title,
         url: apiUrl(lang, item, method.name),
-        text: [about(item, method, lang), method.code.replace(/\s+/g, ' ')].filter(Boolean).join(' '),
+        text: [about(item, method, lang).replaceAll('`', ''), method.code.replace(/\s+/g, ' ')]
+          .filter(Boolean)
+          .join(' '),
       })
     }
   }

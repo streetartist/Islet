@@ -38,7 +38,7 @@ This preview reads at most 4 KiB. A partial final character may appear as a repl
 
 ## Understand cancellation
 
-Inputs and outputs cross a thread boundary. Pass owned paths or query values to workers. Keep `Scope` and `Signal` on the UI thread.
+Inputs and outputs cross a thread boundary. Pass owned values such as a `PathBuf` or a query to workers. Keep `Scope` and `Signal` on the UI thread.
 
 - Unchanged dependencies allow a rebuilt view to reuse the result.
 - After a dependency change or unmount, a late result from the previous job is discarded.

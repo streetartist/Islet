@@ -291,6 +291,7 @@
   color: inherit;
 }
 .table-scroll {
+  container-type: inline-size;
   margin: 22px 0;
   overflow: auto;
   border-radius: 12px;
@@ -534,9 +535,7 @@
   .article-body th {
     padding: 10px 12px;
   }
-  .article-body td:not(:first-child) {
-    min-width: 148px;
-  }
+
   .article-body td:first-child {
     min-width: 96px;
   }
@@ -588,4 +587,79 @@
 .chapter-apis a:hover {
   background: var(--accent-bg);
   border-color: var(--blue);
+}
+.table-scroll .cell-label {
+  display: none;
+}
+.table-scroll td {
+  overflow-wrap: anywhere;
+}
+@container (max-width: 565px) {
+  .table-scroll table {
+    table-layout: fixed;
+  }
+  .table-scroll td,
+  .table-scroll th {
+    min-width: 0;
+    padding: 10px 12px;
+    white-space: normal;
+  }
+  .table-scroll[data-columns='2'] th:first-child {
+    width: 38%;
+  }
+  .table-scroll:not([data-columns='2']) thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .table-scroll:not([data-columns='2']) :is(table, tbody) {
+    display: block;
+  }
+  .table-scroll:not([data-columns='2']) tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding-bottom: 8px;
+  }
+  .table-scroll:not([data-columns='2']) tr + tr {
+    border-top: 1px solid var(--line);
+  }
+  .table-scroll:not([data-columns='2']) td {
+    border: 0;
+    min-width: 0;
+    text-align: left;
+    display: grid;
+    align-items: baseline;
+    gap: 12px;
+    grid-template-columns: minmax(0, 31%) minmax(0, 1fr);
+    padding: 5px 14px;
+  }
+  .table-scroll:not([data-columns='2']) td:first-child {
+    display: block;
+    grid-column: 1 / -1;
+    padding-block: 10px;
+    margin-bottom: 4px;
+    background: var(--canvas);
+    color: var(--ink);
+    font-weight: 620;
+  }
+  .table-scroll .cell-label {
+    display: block;
+    color: var(--quiet);
+    font-size: 13px;
+    font-weight: 530;
+  }
+  .table-scroll[data-columns='4'] tr {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .table-scroll[data-columns='4'] td:not(:first-child) {
+    display: block;
+    text-align: center;
+    padding-inline: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+  .table-scroll[data-columns='4'] .cell-label {
+    margin-bottom: 2px;
+  }
 }

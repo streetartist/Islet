@@ -15,6 +15,7 @@ import {
   items,
   type Item,
 } from '../../../lib/api'
+import { explain } from '../../../lib/api-links'
 import { example } from '../../../lib/usage'
 import { signature } from '../../../lib/signatures'
 import '../../../styles/docs.css'
@@ -43,7 +44,15 @@ const members = await Promise.all(
   item.members.map(async (m) => ({
     ...m,
     html: await signature(m.code, item, lang),
-    detail: about(item, m, lang),
+    detail: explain(about(item, m, lang), item).map(({ value, code, target }) => ({
+      value,
+      code,
+      href: !target
+        ? undefined
+        : target.item.key === item.key && target.member
+          ? '#method-' + target.member
+          : apiUrl(lang, target.item, target.member),
+    })),
     example: example(lang, item, m.name),
   })),
 )
@@ -170,7 +179,19 @@ const hostNote = tr('这个方法由当前原生宿主提供。', 'This method i
                   </a>
                 </div>
                 <Fragment set:html={m.html} />
-                <p>{m.detail}</p>
+                <p class="ref-detail-note">
+                  {m.detail.map(({ value, code, href }) =>
+                    href ? (
+                      <a href={href}>
+                        <code>{value}</code>
+                      </a>
+                    ) : code ? (
+                      <code>{value}</code>
+                    ) : (
+                      value
+                    ),
+                  )}
+                </p>
                 {!belongsToHost(item) && belongsToHost(item, m) && (
                   <a class="ref-backend" href={to('guide/platforms')}>
                     <Icon name="window" size={15} />

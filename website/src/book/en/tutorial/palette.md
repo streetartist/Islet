@@ -55,7 +55,7 @@ Put that program in `starter/src/main.rs`. Use the following command for your ow
 cargo run --locked --release -p islet-starter
 ```
 
-Window creation and the event loop live in `main`. The `view` function returns a tree of widgets. We call its context `_cx` because this version has no state or input yet.
+Window creation and the event loop live in `main`. The `view` function returns a `Widget` tree. We call its context `_cx` because this version has no state or input yet.
 
 ## Check the layout
 

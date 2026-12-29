@@ -48,7 +48,7 @@ impl Mixer {
 }
 ```
 
-You can call `bind` each time the main view runs. The same three keys retrieve the stored signals. Cloning `Mixer` clones the `Signal` handles. Both windows read the current value by calling `color()`.
+You can call `bind` each time the main view runs. `cx.state` retrieves the stored signals from the main window’s component scope using the same three keys. Cloning `Mixer` clones the `Signal` handles. Both windows read the current value by calling `color()`.
 
 > Capture `let value = mixer.color();` on click and the preview will show a snapshot. Pass `mixer.clone()` into the view and call `live.color()` there to subscribe to changes.
 

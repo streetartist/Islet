@@ -51,7 +51,7 @@ fn sample_frame(index: usize, fps: f32) -> Point {
 }
 ```
 
-This clip lasts one second. At 60 frames per second, frame 24 lands inside the hold at `(126, 60)`. Use `looped(time, true)` for alternating directions. Retain the clip in a model or `remember` if its keyframes are unchanged.
+This clip lasts one second. At 60 frames per second, frame 24 lands inside the hold at `(126, 60)`. Use `looped(time, true)` for alternating directions. If the keyframes stay the same, store the `Clip` in your model or retain it with `cx.remember`.
 
 ## Stagger a title
 

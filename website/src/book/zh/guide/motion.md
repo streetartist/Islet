@@ -51,7 +51,7 @@ fn sample_frame(index: usize, fps: f32) -> Point {
 }
 ```
 
-这段运动共 1 秒。60 帧每秒时，第 24 帧落在停留段，位置应为 `(126, 60)`。`looped(time, true)` 可以往返播放。若关键帧在多帧间不变，将 `Clip` 存到模型或 `remember`。
+这段运动共 1 秒。60 帧每秒时，第 24 帧落在停留段，位置应为 `(126, 60)`。`looped(time, true)` 可以往返播放。若关键帧在多帧间不变，将 `Clip` 存入模型或用 `cx.remember` 保留。
 
 ## 让一行标题依次出现
 

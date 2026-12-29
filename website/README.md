@@ -67,6 +67,8 @@ python scripts/api-index.py
 
 Review `src/data/api.json`. Update the paired descriptions in `guide-map.json` and `member-notes.json` in the same folder. The index covers crate-root and `win` declarations, inherent items and declared trait items. Use `cargo doc --open` for the full implementation lists.
 
+In a guide, an inline code span such as `cx.state` or `Image::decode` links to its reference on first use in a section. Explicit Markdown links take precedence. In `member-notes.json` use backticks for names such as `Signal::with`. The build checks qualified references against the generated API index.
+
 ## Host a static copy
 
 Set `SITE_ORIGIN` to the HTTPS origin and `BASE_PATH` to the mount point when building. For example, the project site uses `https://streetartist.github.io` and `/Islet`. The default mount is `/`. Upload only the contents of `dist/`. Keep `.nojekyll` for branch-based GitHub Pages. Serve WebAssembly as `application/wasm` and preserve directory indexes.
