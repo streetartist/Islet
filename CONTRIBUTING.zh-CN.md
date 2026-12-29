@@ -2,11 +2,11 @@
 
 [English](CONTRIBUTING.md) · 简体中文
 
-从最接近问题的示例开始。尽量让每次改动都能独立复现、验证和评审。按 [README](README.zh-CN.md) 配好 Windows x64 MSVC 工具链。
+从最接近问题的示例开始。尽量让每次改动都能独立复现、验证和评审。运行原生示例前，按 [README](README.zh-CN.md) 准备当前后端的工具链。修改官网只需 Node.js 和 npm，步骤见[站点指南](website/README.zh-CN.md)。
 
 ## 反馈问题
 
-1. 提供 Islet 提交号、`rustc -Vv` 的输出、Windows 版本、显示缩放和能复现问题的最小程序。
+1. 提供 Islet 提交号、`rustc -Vv` 的输出、操作系统与版本、显示缩放和能复现问题的最小程序。
 2. 写清操作步骤、预期结果和实际结果。文字问题请附可公开的短样本与字体。渲染问题请附驱动版本、截图和根窗口使用 `.hardware(false)` 后的现象。
 3. 上传前请移除私人路径、对话、用户数据、密钥和无关的桌面内容。
 
@@ -16,7 +16,8 @@
 
 ```powershell
 cargo build --locked --release --workspace --all-targets
-cargo test --locked --release -p islet-ui --all-targets
+cargo test --locked --release --workspace --all-targets
+node scripts/check-snippets.mjs
 cargo doc --locked --no-deps -p islet-ui
 ```
 

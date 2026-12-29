@@ -1,9 +1,9 @@
 <div align="center">
   <img src="docs/assets/islet.svg" width="108" alt="" />
   <h1>Islet</h1>
-  <p><strong>Native desktop UI in Rust. Widgets, typography and shaders in one tree.</strong></p>
+  <p><strong>A native UI framework for Rust. Widgets, typography and shaders in one tree.</strong></p>
   <p>English · <a href="README.zh-CN.md">简体中文</a></p>
-  <p><a href="islet-ui/README.md">Guide</a> · <a href="islet-ui/examples">Examples</a> · <a href="starter/src/main.rs">Starter</a> · <a href="LICENSE">MIT</a></p>
+  <p><a href="https://streetartist.github.io/Islet/en/">Website</a> · <a href="https://streetartist.github.io/Islet/en/guide/">Documentation</a> · <a href="https://streetartist.github.io/Islet/en/tutorial/">Tutorial</a> · <a href="https://streetartist.github.io/Islet/en/examples/">Examples</a> · <a href="https://streetartist.github.io/Islet/en/api/">API</a></p>
 </div>
 
 Islet is a native UI framework for Rust, designed for cross-platform applications. Start with a button. Give it a highlight that follows the pointer while keeping its keyboard focus and click handler. In the same window, text can flow around a curved path and a long list can build just the rows near the viewport.
@@ -12,9 +12,11 @@ Islet is a native UI framework for Rust, designed for cross-platform application
 
 *An actual Gallery window. Drag the sun, change the theme or jump to the 100,000th palette to see the preview respond.*
 
+Try the [live demos](https://streetartist.github.io/Islet/en/#lab) before installing anything. Drag the sun, flow text around a butterfly or jump to palette 100,000. The demos use selected Islet core algorithms compiled to WebAssembly, with the browser drawing the results. Read [how it works](https://streetartist.github.io/Islet/en/guide/browser/).
+
 ## Run your first window
 
-**Platform support in 1.0.** The first native backend runs on Windows 10 and 11 (x64). Further platforms are on the roadmap.
+**Platform support in 1.0.** The first native backend runs on Windows 10 and 11 (x64). See the [platform matrix](https://streetartist.github.io/Islet/en/guide/platforms/) for core portability checks and plans for more native backends.
 
 Install [stable Rust for MSVC](https://rustup.rs/), the [Visual Studio Desktop development with C++ tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) and a Windows SDK. Run these commands in PowerShell.
 
@@ -44,6 +46,17 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 ```
 
 `cx.state` keeps the value under a key local to the component. `get` subscribes the view to changes. The button calls `update` to change the value and request a refresh. Give repeated rows stable `.key(id)` values when they can move.
+
+## Build a palette editor
+
+Follow the [four lessons](https://streetartist.github.io/Islet/en/tutorial/) from the first color swatch to an RGB mixer with a live second window. Each step is an independent program. Start with the first one or run the finished editor.
+
+```sh
+cargo run --locked --release -p islet-starter --example palette
+cargo run --locked --release -p islet-starter --example polish
+```
+
+[First swatch](starter/examples/palette.rs) · [Sliders](starter/examples/mix.rs) · [Preview](starter/examples/preview.rs) · [Copy and reset](starter/examples/polish.rs)
 
 ## Explore by task
 
@@ -86,6 +99,8 @@ cargo run --locked --release -p islet-ui --example performance
 cargo test --locked --release -p islet-ui --all-targets
 cargo doc --locked --no-deps -p islet-ui --open
 ```
+
+See the [framework guide](islet-ui/README.md), [benchmark method](https://streetartist.github.io/Islet/en/guide/performance/) and [website source](website/README.md). The [searchable API](https://streetartist.github.io/Islet/en/api/) links each declaration to the code that implements it.
 
 ## Scope and contributions
 
