@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-151 -97 302 201" role="img" aria-label="Islet">
+  <defs>
+    <linearGradient id="rear" gradientUnits="userSpaceOnUse" x1="0" y1="48" x2="-37" y2="104">
+      <stop stop-color="#4d19ea"/><stop offset="1" stop-color="#2371ff"/>
+    </linearGradient>
+    <linearGradient id="fore" gradientUnits="userSpaceOnUse" x1="0" y1="42" x2="-55" y2="-64">
+      <stop stop-color="#1140fb"/><stop offset="1" stop-color="#27d4ff"/>
+    </linearGradient>
+    <linearGradient id="inner" gradientUnits="userSpaceOnUse" x1="-110" y1="0" x2="-10" y2="52">
+      <stop stop-color="#2261ff"/><stop offset="1" stop-color="#2523ef"/>
+    </linearGradient>
+    <g id="wing">
+      <path d="M-6 20 C-35 36 -76 73 -74 90 Q-74 107 -49 99 Q-17 89 -6 65 Q-2 51 -6 20Z" fill="url(#rear)"/>
+      <path d="M-7 61 Q-7 -12 -35 -38 C-70 -71 -121 -99 -142 -95 C-156 -92 -146 -63 -136 -35 C-119 9 -82 30 -7 61Z" fill="url(#fore)"/>
+      <path d="M-7 60 Q-10 13 -42 -3 Q-63 -14 -119 -2 Q-87 35 -7 60Z" fill="url(#inner)"/>
+    </g>
+  </defs>
+  <use xlink:href="#wing"/><use xlink:href="#wing" transform="scale(-1 1)"/>
+</svg>
