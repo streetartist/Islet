@@ -141,6 +141,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "islet-web-demo"
+version = "1.0.0"
+dependencies = [
+ "islet-ui",
+]
+
+[[package]]
 name = "kurbo"
 version = "0.13.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"

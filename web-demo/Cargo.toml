@@ -1,0 +1,12 @@
+[package]
+name = "islet-web-demo"
+version = "1.0.0"
+edition = "2021"
+publish = false
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+islet-ui = { path = "../islet-ui" }

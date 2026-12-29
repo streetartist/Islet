@@ -20,7 +20,7 @@ function markdown(dir) {
 }
 try {
   const pages = ['README.md', 'README.zh-CN.md', 'islet-ui/README.md', 'islet-ui/README.zh-CN.md',
-    ...markdown(process.env.ISLET_CONTENT || 'website/src/content')]
+    ...markdown(process.env.ISLET_CONTENT || 'website/src/book')]
   const artifacts = run('cargo', ['build', '--release', '--locked', '-p', 'islet-ui', '--lib', '--message-format=json-render-diagnostics'], true)
     .trim().split('\n').map(line => JSON.parse(line))
     .filter(item => item.reason === 'compiler-artifact')
