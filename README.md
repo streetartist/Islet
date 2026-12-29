@@ -3,7 +3,7 @@
   <h1>Islet</h1>
   <p><strong>A native UI framework for Rust. Widgets, typography and shaders in one tree.</strong></p>
   <p>English · <a href="README.zh-CN.md">简体中文</a></p>
-  <p><a href="https://streetartist.github.io/Islet/en/">Website</a> · <a href="https://streetartist.github.io/Islet/en/guide/">Documentation</a> · <a href="https://streetartist.github.io/Islet/en/tutorial/">Tutorial</a> · <a href="https://streetartist.github.io/Islet/en/examples/">Examples</a> · <a href="https://streetartist.github.io/Islet/en/api/">API</a></p>
+  <p><a href="https://islet.streetartist.top/en/">Website</a> · <a href="https://islet.streetartist.top/en/guide/">Documentation</a> · <a href="https://islet.streetartist.top/en/tutorial/">Tutorial</a> · <a href="https://islet.streetartist.top/en/examples/">Examples</a> · <a href="https://islet.streetartist.top/en/api/">API</a></p>
 </div>
 
 Islet is a native UI framework for Rust, designed for cross-platform applications. Start with a button. Give it a highlight that follows the pointer while keeping its keyboard focus and click handler. In the same window, text can flow around a curved path and a long list can build just the rows near the viewport.
@@ -12,11 +12,11 @@ Islet is a native UI framework for Rust, designed for cross-platform application
 
 *An actual Gallery window. Drag the sun, change the theme or jump to the 100,000th palette to see the preview respond.*
 
-Try the [live demos](https://streetartist.github.io/Islet/en/#lab) before installing anything. Drag the sun, flow text around a butterfly or jump to palette 100,000. The demos use selected Islet core algorithms compiled to WebAssembly, with the browser drawing the results. Read [how it works](https://streetartist.github.io/Islet/en/guide/browser/).
+Try the [live demos](https://islet.streetartist.top/en/#lab) before installing anything. Drag the sun, flow text around a butterfly or jump to palette 100,000. The demos use selected Islet core algorithms compiled to WebAssembly, with the browser drawing the results. Read [how it works](https://islet.streetartist.top/en/guide/browser/).
 
 ## Run your first window
 
-**Platform support in 1.0.** The first native backend runs on Windows 10 and 11 (x64). See the [platform matrix](https://streetartist.github.io/Islet/en/guide/platforms/) for core portability checks and plans for more native backends.
+**Platform support in 1.0.** The first native backend runs on Windows 10 and 11 (x64). See the [platform matrix](https://islet.streetartist.top/en/guide/platforms/) for core portability checks and plans for more native backends.
 
 Install [stable Rust for MSVC](https://rustup.rs/), the [Visual Studio Desktop development with C++ tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) and a Windows SDK. Run these commands in PowerShell.
 
@@ -49,7 +49,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 ## Build a palette editor
 
-Follow the [four lessons](https://streetartist.github.io/Islet/en/tutorial/) from the first color swatch to an RGB mixer with a live second window. Each step is an independent program. Start with the first one or run the finished editor.
+Follow the [four lessons](https://islet.streetartist.top/en/tutorial/) from the first color swatch to an RGB mixer with a live second window. Each step is an independent program. Start with the first one or run the finished editor.
 
 ```sh
 cargo run --locked --release -p islet-starter --example palette
@@ -78,13 +78,13 @@ Replace `studio` with any example name in the table. The example applications cu
 
 ### Run the homepage examples locally
 
-[Islet Lab](web-demo/examples/lab.rs) puts the three [Rust views](web-demo/src/native.rs) from the homepage in one resizable window. Try [text flow](https://streetartist.github.io/Islet/en/#tab-flow) in the browser, then run the same experiment with native text and change the gap around the butterfly.
+[Islet Lab](web-demo/examples/lab.rs) puts the three [Rust views](web-demo/src/native.rs) from the homepage in one resizable window. Try [text flow](https://islet.streetartist.top/en/#tab-flow) in the browser, then run the same experiment with native text and change the gap around the butterfly.
 
 ```powershell
 cargo run --locked --release -p islet-web-demo --example lab
 ```
 
-Append `-- --zh` to open the window in Chinese. The [demo guide](https://streetartist.github.io/Islet/en/guide/browser/) explains how to change the outline and export snapshots.
+Append `-- --zh` to open the window in Chinese. The [demo guide](https://islet.streetartist.top/en/guide/browser/) explains how to change the outline and export snapshots.
 
 ## Add Islet to an existing app
 
@@ -110,7 +110,7 @@ cargo test --locked --release -p islet-ui --all-targets
 cargo doc --locked --no-deps -p islet-ui --open
 ```
 
-See the [framework guide](islet-ui/README.md), [benchmark method](https://streetartist.github.io/Islet/en/guide/performance/) and [website source](website/README.md). The [searchable API](https://streetartist.github.io/Islet/en/api/) links each declaration to the code that implements it.
+See the [framework guide](islet-ui/README.md), [benchmark method](https://islet.streetartist.top/en/guide/performance/) and [website source](website/README.md). The [searchable API](https://islet.streetartist.top/en/api/) links each declaration to the code that implements it.
 
 ## Scope and contributions
 

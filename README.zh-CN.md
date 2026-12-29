@@ -3,7 +3,7 @@
   <h1>Islet</h1>
   <p><strong>用 Rust 构建原生界面。控件、排版和着色器共用一棵组件树。</strong></p>
   <p><a href="README.md">English</a> · 简体中文</p>
-  <p><a href="https://streetartist.github.io/Islet/zh/">官网</a> · <a href="https://streetartist.github.io/Islet/zh/guide/">文档</a> · <a href="https://streetartist.github.io/Islet/zh/tutorial/">动手教程</a> · <a href="https://streetartist.github.io/Islet/zh/examples/">示例库</a> · <a href="https://streetartist.github.io/Islet/zh/api/">API 参考</a></p>
+  <p><a href="https://islet.streetartist.top/zh/">官网</a> · <a href="https://islet.streetartist.top/zh/guide/">文档</a> · <a href="https://islet.streetartist.top/zh/tutorial/">动手教程</a> · <a href="https://islet.streetartist.top/zh/examples/">示例库</a> · <a href="https://islet.streetartist.top/zh/api/">API 参考</a></p>
 </div>
 
 Islet 是一套为跨平台应用设计的 Rust 原生 UI 框架。你可以先放一个普通按钮，再让光线跟着指针移动。按钮依然保留键盘焦点和点击行为。在同一个窗口里，段落能绕着曲线路径重新排版，列表也可以只构建目前看得见的部分。
@@ -12,11 +12,11 @@ Islet 是一套为跨平台应用设计的 Rust 原生 UI 框架。你可以先�
 
 *Gallery 实际窗口。拖动太阳、切换主题或跳到第十万组色板，观察预览和控件如何一起变化。*
 
-可以先试[在线示例](https://streetartist.github.io/Islet/zh/#lab)。拖动太阳，让文字沿蝶翼的轮廓排版，或跳到第十万组色板。示例把 Islet 核心中的部分算法编译成 WebAssembly，由浏览器绘制。详见[实现原理](https://streetartist.github.io/Islet/zh/guide/browser/)。
+可以先试[在线示例](https://islet.streetartist.top/zh/#lab)。拖动太阳，让文字沿蝶翼的轮廓排版，或跳到第十万组色板。示例把 Islet 核心中的部分算法编译成 WebAssembly，由浏览器绘制。详见[实现原理](https://islet.streetartist.top/zh/guide/browser/)。
 
 ## 运行第一个窗口
 
-**1.0 的平台支持**　首个原生后端支持 Windows 10 / 11 x64。核心库的跨平台检查结果和后续方向见[平台支持](https://streetartist.github.io/Islet/zh/guide/platforms/)。
+**1.0 的平台支持**　首个原生后端支持 Windows 10 / 11 x64。核心库的跨平台检查结果和后续方向见[平台支持](https://islet.streetartist.top/zh/guide/platforms/)。
 
 安装 [Rust stable MSVC](https://rustup.rs/)、[Visual Studio C++ 桌面开发工具](https://visualstudio.microsoft.com/visual-cpp-build-tools/) 和 Windows SDK。在 PowerShell 中运行
 
@@ -49,7 +49,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 ## 做一个调色台
 
-[四节动手课](https://streetartist.github.io/Islet/zh/tutorial/)从一个色块开始，逐步做出带实时预览窗口的 RGB 调色台。每一步都可以独立运行。下面两条命令分别打开第一课和最终版本。
+[四节动手课](https://islet.streetartist.top/zh/tutorial/)从一个色块开始，逐步做出带实时预览窗口的 RGB 调色台。每一步都可以独立运行。下面两条命令分别打开第一课和最终版本。
 
 ```sh
 cargo run --locked --release -p islet-starter --example palette
@@ -78,13 +78,13 @@ cargo run --locked --release -p islet-ui --example studio
 
 ### 在本机运行首页示例
 
-[Islet Lab](web-demo/examples/lab.rs) 把首页的三个 [Rust 视图](web-demo/src/native.rs)放进同一扇可调大小的窗口。可以先在网页上试试[图文绕排](https://streetartist.github.io/Islet/zh/#tab-flow)，再运行原生版本，拖动滑杆改变蝴蝶与文字的间距。
+[Islet Lab](web-demo/examples/lab.rs) 把首页的三个 [Rust 视图](web-demo/src/native.rs)放进同一扇可调大小的窗口。可以先在网页上试试[图文绕排](https://islet.streetartist.top/zh/#tab-flow)，再运行原生版本，拖动滑杆改变蝴蝶与文字的间距。
 
 ```powershell
 cargo run --locked --release -p islet-web-demo --example lab -- --zh
 ```
 
-去掉 `-- --zh` 可以切换到英文。修改绕排轮廓、导出快照的具体步骤见[示例指南](https://streetartist.github.io/Islet/zh/guide/browser/)。
+去掉 `-- --zh` 可以切换到英文。修改绕排轮廓、导出快照的具体步骤见[示例指南](https://islet.streetartist.top/zh/guide/browser/)。
 
 ## 接入已有工程
 
@@ -110,7 +110,7 @@ cargo test --locked --release -p islet-ui --all-targets
 cargo doc --locked --no-deps -p islet-ui --open
 ```
 
-继续阅读[框架指南](islet-ui/README.zh-CN.md)、[性能测量方法](https://streetartist.github.io/Islet/zh/guide/performance/)和[官网源码](website/README.zh-CN.md)。在[可搜索的 API 参考](https://streetartist.github.io/Islet/zh/api/)里，每个声明都可以跳到实现它的代码。
+继续阅读[框架指南](islet-ui/README.zh-CN.md)、[性能测量方法](https://islet.streetartist.top/zh/guide/performance/)和[官网源码](website/README.zh-CN.md)。在[可搜索的 API 参考](https://islet.streetartist.top/zh/api/)里，每个声明都可以跳到实现它的代码。
 
 ## 支持范围与贡献
 
