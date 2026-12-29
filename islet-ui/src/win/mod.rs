@@ -1,0 +1,22 @@
+//! Windows 10+ backend. Thread-affine drawing, no browser runtime.
+mod cache;
+mod decode;
+pub use cache::ResourceStats;
+mod paint;
+mod shaders;
+pub use shaders::validate_shader;
+mod shape;
+pub(crate) use shape::shape;
+mod surface;
+pub use surface::Renderer;
+mod access;
+mod api;
+mod host;
+mod launcher;
+mod windows;
+pub use launcher::{window, Window};
+pub use windows::WindowHandle;
+mod platform;
+pub use api::*;
+pub use host::run;
+pub use platform::{alert, copy_text, screen_sample};

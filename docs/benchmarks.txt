@@ -1,0 +1,14 @@
+Islet 1.0.0 / windows x86_64 / CPU only
+Prepared 2072 Unicode scalars in 6.095 ms, native metrics = true
+One prepared paragraph / width         n=2000   p50=    5.500 us   p95=    7.000 us   p99=    8.000 us
+Additional shaping passes during reflow = 0
+Animated ellipse / rich text           n=1000   p50=    4.400 us   p95=    5.500 us   p99=    6.200 us
+Additional shaping passes around figure = 0
+100,000 rows / build, layout and draw  n=1300   p50=   43.300 us   p95=   93.400 us   p99=  162.200 us
+Viewport 672 DIP, row 48 DIP, overscan 2 per side, last built = 19, shapes while scrolling = 461
+100,000 mixed heights / update + seek  n=10000  p50=    0.200 us   p95=    0.300 us   p99=    0.400 us
+Theme switch / 15 controls             n=1000   p50=   20.300 us   p95=   24.000 us   p99=   26.500 us
+Theme switch: 46 nodes, 0 created, 0 measured.
+Pointer move / rebuild 15 controls     n=2000   p50=   20.800 us   p95=   28.300 us   p99=   40.300 us
+Pointer move / retained 15 controls    n=2000   p50=    7.200 us   p95=   11.100 us   p99=   31.500 us
+Retained layout passes for 2000 pointer moves = 1

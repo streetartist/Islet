@@ -1,0 +1,7 @@
+[workspace]
+resolver = "2"
+members = ["starter", "islet-ui"]
+default-members = ["starter"]
+
+[profile.release]
+strip = true
