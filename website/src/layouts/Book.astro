@@ -1,0 +1,121 @@
+---
+import Base from './Base.astro'
+import Icon from '../components/Icon.astro'
+import { sidebar, chapters } from '../lib/book'
+import { github, link, t, version, type Lang } from '../lib/site'
+import '../styles/docs.css'
+interface Props {
+  lang: Lang
+  path: string
+}
+const { lang, path } = Astro.props
+const contents = sidebar(lang)
+const all = chapters(lang)
+const index = all.findIndex((page) => page.path === path)
+const current = all[index]
+const { Content, getHeadings } = current.page
+const toc = getHeadings().filter((h) => h.depth === 2)
+const tr = t(lang)
+const to = link(lang)
+const edit = github(`website/src/book/${lang}/${path}.md`)
+const tutorial = all.filter((x) => x.tutorial)
+const step = tutorial.findIndex((x) => x.path === path) + 1
+const next = all[index + 1]
+const prev = all[index - 1]
+---
+
+<Base {lang} {path} title={current.title} description={current.description} wide minimal>
+  <div class="book wrap">
+    <div class="mobile-nav">
+      <button type="button" data-doc-open aria-expanded="false" aria-controls="book-nav"
+        ><Icon name="list" size={18} />{tr('目录', 'Contents')}</button
+      >
+      <button type="button" data-toc-open aria-expanded="false" aria-controls="book-toc"
+        >{tr('本页内容', 'On this page')}<Icon name="down" size={15} /></button
+      >
+    </div>
+    <div class="mobile-shade" hidden></div>
+    <aside class="book-nav" id="book-nav">
+      <nav aria-label={tr('文档目录', 'Documentation')}>
+        {
+          contents.map((group) => (
+            <section>
+              <h2>
+                <Icon name={group.icon} size={16} />
+                {group.title}
+              </h2>
+              {group.items.map((item) => (
+                <a aria-current={path === item.path ? 'page' : undefined} href={to(item.path)}>
+                  {item.title}
+                </a>
+              ))}
+            </section>
+          ))
+        }
+        <a class="nav-api" href={to('api')}
+          ><Icon name="outline" size={16} />{tr('API 参考', 'API reference')}</a
+        >
+      </nav>
+    </aside>
+    <article class="reading">
+      <header class="book-heading">
+        <div class="crumb">
+          <a
+            href={current.tutorial
+              ? to('tutorial')
+              : to('guide') + '#' + contents.find((g) => g.title === current.category)?.items[0].slug}
+            >{current.category}</a
+          >
+          <span>/</span>
+          <span
+            >{
+              current.tutorial
+                ? tr(`第 ${step} 课，共 ${tutorial.length} 课`, `Lesson ${step} of ${tutorial.length}`)
+                : 'Islet ' + version
+            }</span
+          >
+        </div>
+        <h1>{current.title}</h1>
+        <p>{current.description}</p>
+        {
+          current.tutorial && (
+            <div class="progress">
+              {tutorial.map((x, i) => (
+                <a href={to(x.path)} aria-label={x.title} title={x.title} class:list={{ filled: i < step }} />
+              ))}
+            </div>
+          )
+        }
+      </header>
+      <div class="article-body"><Content /></div>
+      <div class="article-end">
+        <a class="edit" href={edit}
+          ><Icon name="github" size={17} />{tr('在 GitHub 上查看本页', 'View this page on GitHub')}</a>
+      </div>
+      <nav class="prev-next" aria-label={tr('相邻章节', 'Adjacent chapters')}>
+        {
+          prev ? (
+            <a href={to(prev.path)}>
+              <small>{tr('上一页', 'Previous')}</small>
+              {prev.title}
+            </a>
+          ) : (
+            <span />
+          )
+        }
+        <a href={to(next?.path || 'api')}
+          ><small>{tr('下一页', 'Next')}</small>{next?.title || tr('API 参考', 'API reference')}</a
+        >
+      </nav>
+    </article>
+    <aside class="book-toc" id="book-toc">
+      <nav aria-label={tr('本页内容', 'On this page')}>
+        <strong>{tr('本页内容', 'On this page')}</strong>
+        {toc.map((h) => <a href={'#' + h.slug}>{h.text}</a>)}
+      </nav>
+    </aside>
+  </div>
+  <script>
+    import '../lib/book-client'
+  </script>
+</Base>

@@ -1,0 +1,82 @@
+---
+import '../styles/base.css'
+import Header from '../components/Header.astro'
+import Footer from '../components/Footer.astro'
+import { asset, languages, locales, t, url, type Lang } from '../lib/site'
+interface Props {
+  lang: Lang
+  path?: string
+  title: string
+  description: string
+  entry?: boolean
+  wide?: boolean
+  minimal?: boolean
+  noindex?: boolean
+}
+const { lang, path = '', title, description, entry, wide = false, minimal, noindex } = Astro.props
+const tr = t(lang)
+const canonical = (path: string) => new URL(path, Astro.site || Astro.url)
+const name = title.includes('Islet') ? title : title + ' · Islet'
+const font = (name: string, family: string, weights: string) =>
+  `@font-face{font-family:"${family}";font-style:normal;font-weight:${weights};font-display:swap;src:url("${asset('fonts/' + name + '.woff2')}") format("woff2")}`
+---
+
+<!doctype html>
+<html lang={languages[lang].tag} data-lang={lang} data-page={path.split('/')[0] || 'home'}>
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline define:vars={{ entry: Boolean(entry), localPath: asset('') }}>
+      try {
+        const saved = localStorage.getItem('islet.theme')
+        if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved
+        if (entry) {
+          const preferred = localStorage.getItem('islet.locale')
+          if (preferred === 'en' || (!preferred && !navigator.language.toLowerCase().startsWith('zh'))) {
+            location.replace(localPath + 'en/' + location.search + location.hash)
+          }
+        }
+      } catch {}
+    </script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>{name}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#2458ff" />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" type="image/svg+xml" href={asset('islet.svg')} />
+    <link rel="apple-touch-icon" href={asset('touch-icon.png')} />
+    <link
+      rel="preload"
+      href={asset('fonts/inter.woff2')}
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+    <style
+      is:inline
+      set:html={font('inter', 'Inter', '100 900') +
+        font('manrope', 'Manrope', '200 800') +
+        font('jetbrains-mono', 'JetBrains Mono', '100 800')}
+    ></style>
+    <link rel="canonical" href={canonical(url(lang, path))} />
+    {locales.map((l) => <link rel="alternate" hreflang={languages[l].tag} href={canonical(url(l, path))} />)}
+    <link rel="alternate" hreflang="x-default" href={canonical(path ? url('en', path) : asset(''))} />
+    <meta property="og:site_name" content="Islet" />
+    <meta property="og:title" content={name} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical(url(lang, path))} />
+    <meta property="og:image" content={canonical(asset('share-' + lang + '.png'))} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <slot name="head" />
+  </head>
+  <body class:list={{ wide }}>
+    <a class="skip" href="#main">{tr('跳到正文', 'Skip to content')}</a>
+    <Header {lang} {path} />
+    <main id="main" tabindex="-1"><slot /></main>
+    {!minimal && <Footer {lang} />}
+    <div class="visually-hidden" role="status" id="feedback" aria-live="polite"></div>
+    <script>
+      import '../lib/client'
+    </script>
+  </body>
+</html>

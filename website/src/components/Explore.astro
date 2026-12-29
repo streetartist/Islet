@@ -1,0 +1,231 @@
+---
+import Icon from './Icon.astro'
+import { asset, github, link, t, type Lang } from '../lib/site'
+import '../styles/explore.css'
+interface Props {
+  lang: Lang
+}
+const { lang } = Astro.props
+const tr = t(lang)
+const to = link(lang)
+const features = [
+  {
+    icon: 'layers',
+    title: tr('状态跟着组件走', 'State with a lifetime'),
+    page: 'guide/state',
+    text: tr(
+      '用一个键保留本地状态。依赖改变时重新计算，组件移除时释放订阅。',
+      'Keep local state under a key. Recompute when dependencies change and release subscriptions when a component leaves.',
+    ),
+  },
+  {
+    icon: 'layout',
+    title: tr('按空间安排内容', 'Layout that adapts'),
+    page: 'guide/layout',
+    text: tr(
+      '组合 Flex 和 Grid。窗口变窄时，根据可用空间把双栏切换成单栏，保留正在编辑的内容。',
+      'Compose Flex and Grid. Switch from two columns to one when space gets tight, keeping drafts in place.',
+    ),
+  },
+  {
+    icon: 'path',
+    title: tr('形状决定点击范围', 'Hit what you draw'),
+    page: 'guide/drawing',
+    text: tr(
+      '用同一条路径绘制和检测点击。给自绘控件加上焦点、动作和读屏名称。',
+      'Draw and hit-test the same path. Add focus, actions and an accessible name to the control you just designed.',
+    ),
+  },
+]
+const measurements = [
+  {
+    number: '5.5',
+    unit: 'µs',
+    title: tr('段落重排中位数', 'Median reflow'),
+    text: tr(
+      '预处理 2,072 个 Unicode 标量值后，改变宽度 2,000 次，未增加塑形次数。',
+      'One prepared paragraph, 2,072 Unicode scalars and 2,000 width changes without another shaping pass.',
+    ),
+  },
+  {
+    number: '19',
+    unit: tr('行', 'rows'),
+    title: tr('最后一帧构建量', 'Rows built on the last pass'),
+    text: tr(
+      '十万行列表，视口高 672 逻辑像素，行高 48。上下各预留两行。',
+      'A 100,000-row list with a 672-pixel viewport, 48-pixel rows and two extra rows per side.',
+    ),
+  },
+  {
+    number: '1',
+    unit: tr('次', 'pass'),
+    title: tr('复用期间的布局次数', 'Layout work with reuse'),
+    text: tr(
+      '在 15 个位置固定的控件上移动指针 2,000 次，复用首次布局。',
+      'Across 2,000 pointer movements over 15 controls with stable geometry, the initial layout was reused.',
+    ),
+  },
+]
+const lessons = [
+  ['palette', tr('第一块色板', 'Your first swatch')],
+  ['mix', tr('连接 RGB 滑杆', 'Wire up RGB sliders')],
+  ['preview', tr('打开实时预览', 'Open a live preview')],
+  ['polish', tr('复制与键盘操作', 'Copy and keyboard use')],
+]
+---
+
+<section class="home-split wrap" aria-labelledby="desk-title">
+  <div class="desk-demo" id="desk-demo" data-corners="round">
+    <div class="desk-previews">
+      {
+        ['round', 'square'].map((mode, i) => (
+          <div class="desk-pair" data-variant={mode} aria-hidden={i !== 0}>
+            <img
+              class="desk-page"
+              src={asset('examples/desk-' + mode + '.webp')}
+              width="1037"
+              height="675"
+              loading="lazy"
+              alt={tr('Desk 主窗口与共享的标题', 'Desk editor showing the shared title')}
+            />
+            <img
+              class="desk-settings"
+              src={asset('examples/desk-' + mode + '-settings.webp')}
+              width="564"
+              height="709"
+              loading="lazy"
+              alt={tr('独立的字号和字形设置窗口', 'The same type in a separate inspector')}
+            />
+          </div>
+        ))
+      }
+    </div>
+    <div class="desk-switch" role="group" aria-label={tr('对比原生窗口截图', 'Compare native screenshots')}>
+      <button type="button" data-style="round" aria-pressed="true"
+        ><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"
+          ><path d="M2 14V8a6 6 0 0 1 6-6h6" stroke="currentColor" stroke-width="2"></path></svg
+        >{tr('圆角', 'Rounded')}</button
+      >
+      <button type="button" data-style="square" aria-pressed="false"
+        ><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"
+          ><path d="M2 14V2h12" stroke="currentColor" stroke-width="2"></path></svg
+        >{tr('直角', 'Square')}</button
+      >
+    </div>
+  </div>
+  <div class="home-words">
+    <a class="category-link" href={to('examples') + '#desk'}><Icon name="window" size={19} />Islet Desk</a>
+    <h2 id="desk-title">{tr('多扇窗口，共享一份状态', 'One model, many windows')}</h2>
+    <p>
+      {
+        tr(
+          '在主窗口里改标题，在独立面板里调字号，每份校样会一起更新。把同一个 Signal 交给各个视图，每扇窗口仍有自己的焦点和布局。',
+          'Edit a title in one window and adjust its type in another. Every proof follows the same Signal while keeping its own focus and layout.',
+        )
+      }
+    </p>
+    <p>
+      {
+        tr(
+          '切换圆角和直角，看看一套主题如何同时改变窗口、色卡和按钮。',
+          'Compare the rounded and square versions. One theme changes the frame, cards and buttons together.',
+        )
+      }
+    </p>
+    <div class="feature-actions">
+      <a href={to('guide/windows')} class="ink-link">{tr('构建多窗口应用', 'Build a multi-window app')}</a>
+      <a class="ink-link" href={to('guide/themes')}>{tr('定制主题', 'Customize themes')}</a>
+    </div>
+  </div>
+</section>
+<div class="home-features wrap">
+  {
+    features.map((feature) => (
+      <a href={to(feature.page)}>
+        <Icon name={feature.icon} size={27} stroke={1.65} />
+        <>
+          <h3>{feature.title}</h3>
+          <p>{feature.text}</p>
+        </>
+      </a>
+    ))
+  }
+</div>
+<section class="timings">
+  <div class="wrap">
+    <header>
+      <h2>{tr('每一帧，做了多少工作？', 'What goes into a frame?')}</h2>
+      <a href={to('guide/performance')} class="ink-link"
+        ><Icon name="terminal" size={18} />{tr('复现测试', 'Run the benchmarks')}</a
+      >
+    </header>
+    <dl class="bench-row">
+      {
+        measurements.map((row) => (
+          <div>
+            <dt>{row.title}</dt>
+            <dd class="bench-value">
+              {row.number} <small>{row.unit}</small>
+            </dd>
+            <dd>{row.text}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <p class="bench-context">
+      {
+        tr(
+          'Islet 1.0 · Core Ultra 9 285H · Release 构建。仅测量 CPU 工作，未计入 GPU 执行和屏幕呈现。',
+          'Islet 1.0 on a Core Ultra 9 285H, release build. CPU measurements exclude GPU execution and display presentation.',
+        )
+      }
+      <a href={github('docs/benchmarks.txt')}>{tr('原始记录', 'Raw results')}</a>
+    </p>
+  </div>
+</section>
+<section class="learn wrap">
+  <div class="home-words">
+    <a class="category-link" href={to('tutorial/palette')}
+      ><Icon name="book" size={19} />{tr('动手教程', 'Hands-on tutorial')}</a
+    >
+    <h2>{tr('做一个自己的调色台', 'Build a palette editor')}</h2>
+    <p>
+      {
+        tr(
+          '从一个色块写起，接上滑杆，开一扇实时预览窗口，最后把颜色复制到剪贴板。每一课都有完整程序。',
+          'Begin with a swatch, connect the sliders, open a live preview and copy the color to your clipboard. Each lesson comes with a complete program.',
+        )
+      }
+    </p>
+    <div class="hero-actions">
+      <a class="btn primary" href={to('tutorial/palette')}>{tr('从第一课开始', 'Start the tutorial')}</a>
+      <a href={to('examples')} class="ink-link">{tr('浏览全部示例', 'All examples')}</a>
+    </div>
+  </div>
+  <nav aria-label={tr('调色台教程', 'Palette editor lessons')} class="lessons">
+    {
+      lessons.map(([slug, title], index) => (
+        <a href={to('tutorial/' + slug)}>
+          <span class="lesson-mark">
+            <Icon name={['layers', 'control', 'window', 'copy'][index]} size={18} />
+          </span>
+          <span>{title}</span>
+          <code>{slug}.rs</code>
+        </a>
+      ))
+    }
+  </nav>
+</section>
+<script>
+  const desk = document.querySelector<HTMLElement>('#desk-demo')!
+  const variants = desk.querySelectorAll<HTMLElement>('[data-variant]')
+  const options = desk.querySelectorAll<HTMLButtonElement>('[data-style]')
+  for (const button of options) {
+    button.addEventListener('click', () => {
+      const corners = button.dataset.style!
+      desk.dataset.corners = corners
+      options.forEach((opt) => opt.setAttribute('aria-pressed', String(opt === button)))
+      variants.forEach((el) => el.setAttribute('aria-hidden', String(el.dataset.variant !== corners)))
+    })
+  }
+</script>

@@ -1,0 +1,156 @@
+---
+import Base from '../../../layouts/Base.astro'
+import Icon from '../../../components/Icon.astro'
+import { locales, t, link, type Lang } from '../../../lib/site'
+import { sidebar } from '../../../lib/book'
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang }, props: { lang } }))
+}
+interface Props {
+  lang: Lang
+}
+const { lang } = Astro.props
+const tr = t(lang)
+const to = link(lang)
+const title = tr('Islet 文档', 'Islet documentation')
+const description = tr(
+  '第一次使用 Islet？先运行一个原生窗口。想做一个完整应用，可以从调色台教程开始。',
+  'New to Islet? Get a native window running. For a complete project, follow the palette editor tutorial.',
+)
+const sections = sidebar(lang)
+---
+
+<Base {lang} path="guide" {title} {description}>
+  <div class="wrap contents">
+    <header>
+      <h1>{title}</h1>
+      <p>{description}</p>
+      <div>
+        <a href={to('guide/start')} class="btn primary">{tr('快速开始', 'Quick start')}</a>
+        <a href={to('tutorial')} class="btn">{tr('动手教程', 'Tutorial')}</a>
+        <a href={to('api')} class="ink-link">{tr('API 参考', 'API reference')}</a>
+      </div>
+    </header>
+    {
+      sections.map((group) => (
+        <section id={group.items[0].slug}>
+          <h2>
+            <Icon name={group.icon} size={21} />
+            {group.title}
+          </h2>
+          <div>
+            {group.items.map((article) => (
+              <a href={to(article.path)}>
+                <h3>{article.title}</h3>
+                <p>{article.description}</p>
+              </a>
+            ))}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+</Base>
+<style>
+  .contents {
+    padding-block: 68px 82px;
+  }
+  header {
+    padding-bottom: 56px;
+  }
+  h1 {
+    font-size: clamp(38px, 5vw, 60px);
+  }
+  header p {
+    margin-top: 18px;
+    font-size: 18px;
+    color: var(--quiet);
+    max-width: 700px;
+    line-height: 1.8;
+  }
+  header > div {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 27px;
+  }
+  header .ink-link {
+    margin: 0 10px;
+  }
+  section {
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 23% 1fr;
+    gap: 4%;
+    padding: 44px 0 50px;
+  }
+  section > div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 38px 48px;
+  }
+  section h2 {
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+    font-size: 23px;
+  }
+  section h2 svg {
+    color: var(--blue);
+    position: relative;
+    top: 3px;
+  }
+  section h3 {
+    font-size: 19px;
+    color: var(--blue);
+  }
+  section p {
+    margin-top: 8px;
+    color: var(--quiet);
+    font-size: 16px;
+    line-height: 1.8;
+  }
+  section a:hover h3 {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  @media (max-width: 900px) {
+    section {
+      grid-template-columns: 1fr;
+      gap: 27px;
+    }
+  }
+  @media (max-width: 640px) {
+    .contents {
+      padding-block: 40px;
+    }
+    header {
+      padding-bottom: 34px;
+    }
+    header p {
+      font-size: 16px;
+    }
+    header > div {
+      gap: 14px;
+    }
+    header .btn {
+      min-height: 42px;
+      padding: 10px 14px;
+    }
+    header .ink-link {
+      margin: 0;
+      font-size: 15px;
+    }
+    section {
+      padding: 34px 0;
+    }
+    section > div {
+      grid-template-columns: 1fr;
+      gap: 25px;
+    }
+    section h3 {
+      font-size: 18px;
+    }
+  }
+</style>

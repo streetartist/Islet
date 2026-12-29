@@ -1,0 +1,101 @@
+---
+import Base from '../../../layouts/Base.astro'
+import Icon from '../../../components/Icon.astro'
+import { groups, nameOf, summary, apiUrl, apiCount, memberCount } from '../../../lib/api'
+import { locales, link, t, version, type Lang } from '../../../lib/site'
+import '../../../styles/api.css'
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang }, props: { lang } }))
+}
+interface Props {
+  lang: Lang
+}
+const { lang } = Astro.props
+const tr = t(lang)
+const to = link(lang)
+const catalogue = groups(lang)
+const title = tr('API 参考', 'API reference')
+const description = tr(
+  '按使用场景查找 Islet 的类型、函数、宏和方法。每个条目都附有 Rust 签名、相关指南和源码。',
+  'Look up Islet types, functions, macros and methods. Follow Rust signatures to related guides and source files.',
+)
+const prompt = tr('筛选名称、方法或用途', 'Filter by name, method or purpose')
+---
+
+<Base {lang} path="api" {title} {description}>
+  <div class="wrap ref-shell ref-index">
+    <aside>
+      <nav class="ref-side" aria-label={tr('API 分类', 'API topics')}>
+        <a class="ref-title" href="#main">islet_ui <small>{version}</small></a>
+        {
+          catalogue.map(({ guide }) => (
+            <a data-cat={guide.slug} href={'#' + guide.slug}>
+              {guide.title}
+            </a>
+          ))
+        }
+      </nav>
+    </aside>
+    <article>
+      <header class="ref-heading">
+        <h1>{title}</h1>
+        <p>
+          {
+            tr(
+              `按使用场景查阅 ${apiCount} 个公开条目和 ${memberCount} 个关联项。点击签名里的类型名，可以继续查看它的定义。`,
+              `Browse ${apiCount} public items and ${memberCount} associated items by task. Select a type in a signature to open its definition.`,
+            )
+          }
+        </p>
+      </header>
+      <div class="ref-finder">
+        <label class="ref-input"
+          ><Icon name="search" size={19} /><input
+            type="search"
+            aria-label={prompt}
+            placeholder={prompt}
+            spellcheck="false"
+            autocomplete="off"
+            id="api-query"
+          /><output for="api-query" id="api-matches" aria-live="polite"></output></label
+        >
+      </div>
+      <div class="ref-message" hidden>
+        {tr('没有匹配的 API。试试输入 Signal 或「布局」。', 'No matching APIs. Try Signal or layout.')}
+        <button type="button" data-clear>{tr('清除筛选', 'Clear filter')}</button>
+      </div>
+      {
+        catalogue.map(({ guide, entries }) => (
+          <section id={guide.slug} class="ref-group">
+            <div class="ref-caption">
+              <>
+                <h2>{guide.title}</h2>
+                <a href={to(guide.path)}>
+                  <Icon name="book" size={15} />
+                  {tr('指南', 'Guide')}
+                </a>
+              </>
+            </div>
+            {entries.map((item) => (
+              <div class="ref-row" data-members={item.members.map((m) => m.name).join(' ')}>
+                <a href={apiUrl(lang, item)}>
+                  <span>
+                    <b>{nameOf(item)}</b>
+                    <small>
+                      {item.module ? item.module + ' · ' : ''}
+                      {item.kind}
+                    </small>
+                  </span>
+                  <span>{summary(item, lang)}</span>
+                </a>
+              </div>
+            ))}
+          </section>
+        ))
+      }
+    </article>
+  </div>
+  <script>
+    import '../../../lib/api-filter'
+  </script>
+</Base>

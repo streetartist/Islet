@@ -1,0 +1,153 @@
+---
+import Base from '../../../layouts/Base.astro'
+import Icon from '../../../components/Icon.astro'
+import { github, locales, link, t, type Lang } from '../../../lib/site'
+import {
+  groups,
+  nameOf,
+  summary,
+  apiUrl,
+  qualified,
+  pathOf,
+  guideFor,
+  about,
+  items,
+  type Item,
+} from '../../../lib/api'
+import { signature } from '../../../lib/signatures'
+import '../../../styles/docs.css'
+import '../../../styles/api.css'
+export const getStaticPaths = () =>
+  locales.flatMap((lang) => items.map((item) => ({ params: { lang, key: item.key }, props: { lang, item } })))
+interface Props {
+  lang: Lang
+  item: Item
+}
+const { lang, item } = Astro.props
+const tr = t(lang)
+const to = link(lang)
+const current = groups(lang).find((g) => g.guide.slug === guideFor(item))!
+const { guide, entries } = current
+const label = nameOf(item)
+const memberTitle = tr('关联项', 'Associated items')
+const source = tr('源码', 'Source')
+const title = label + ' · API'
+const description = summary(item, lang)
+const declaration = await signature(item.code, item, lang)
+const members = await Promise.all(
+  item.members.map(async (m) => ({
+    ...m,
+    html: await signature(m.code, item, lang),
+    detail: about(item, m, lang),
+  })),
+)
+const all = groups(lang).flatMap((g) => g.entries)
+const index = all.findIndex((p) => p.key === item.key)
+const before = all[index - 1]
+const after = all[index + 1]
+const query = tr('筛选关联项', 'Filter associated items')
+const guideLink = to(guide.path)
+---
+
+<Base {lang} path={pathOf(item)} {title} {description} minimal>
+  <div class="wrap ref-shell ref-detail">
+    <aside>
+      <nav class="ref-side" aria-label={tr('相关 API', 'Related APIs')}>
+        <a class="ref-title" href={to('api')}><Icon name="outline" size={16} />{tr('全部 API', 'All APIs')}</a
+        >
+        <strong>{guide.title}</strong>
+        {
+          entries.map((entry) => (
+            <a aria-current={entry.key === item.key ? 'page' : undefined} href={apiUrl(lang, entry)}>
+              {nameOf(entry)}
+            </a>
+          ))
+        }
+      </nav>
+    </aside>
+    <article class="api-content">
+      <header class="ref-heading">
+        <div class="crumb">
+          <a href={to('api')}>{tr('API 参考', 'API reference')}</a><span>/</span><a
+            href={to('api') + '#' + guide.slug}>{guide.title}</a>
+        </div>
+        <h1><small>{item.kind}</small> {label}</h1>
+        <p>{description}</p>
+      </header>
+      <div class="sig-title">
+        <code>{qualified(item)}</code><a href={github('islet-ui/src/' + item.src)}
+          ><Icon name="github" size={16} />{source}</a>
+      </div>
+      <Fragment set:html={declaration} />
+      <div class="read-along">
+        <a href={guideLink}><Icon name="book" size={18} />{guide.title}</a>
+        {
+          item.module === 'win' && (
+            <a href={to('guide/platforms')}>
+              <Icon name="window" size={17} />
+              {tr('当前后端', 'Backend support')}
+            </a>
+          )
+        }
+      </div>
+      {
+        members.length > 0 && (
+          <>
+            <div class="ref-member-title">
+              <h2>
+                {memberTitle} <span>{members.length}</span>
+              </h2>
+              {members.length >= 6 && (
+                <label class="ref-input">
+                  <Icon name="search" size={17} />
+                  <input
+                    type="search"
+                    placeholder={query}
+                    aria-label={query}
+                    id="member-query"
+                    spellcheck="false"
+                    autocomplete="off"
+                  />
+                </label>
+              )}
+            </div>
+            <div class="ref-message" hidden>
+              {tr('没有匹配的关联项。', 'No matching items.')}{' '}
+              <button type="button" data-clear>
+                {tr('清除筛选', 'Clear filter')}
+              </button>
+            </div>
+            <nav class="ref-anchors" aria-label={memberTitle}>
+              {members.map((m) => (
+                <a href={'#method-' + m.name}>{m.name}</a>
+              ))}
+            </nav>
+            {members.map((m) => (
+              <section class="ref-member" id={'method-' + m.name}>
+                <div class="sig-title">
+                  <h3>
+                    <a href={'#method-' + m.name}>{m.name}</a>
+                  </h3>
+                  <a href={github('islet-ui/src/' + m.src)}>{source}</a>
+                </div>
+                <Fragment set:html={m.html} />
+                {m.detail && <p>{m.detail}</p>}
+              </section>
+            ))}
+          </>
+        )
+      }
+      <nav class="prev-next" aria-label={tr('相邻条目', 'Adjacent entries')}>
+        <a href={before ? apiUrl(lang, before) : to('api')}
+          ><small>{tr('上一项', 'Previous')}</small>{before ? nameOf(before) : 'API'}</a
+        >
+        <a href={after ? apiUrl(lang, after) : to('api')}
+          ><small>{tr('下一项', 'Next')}</small>{after ? nameOf(after) : 'API'}</a
+        >
+      </nav>
+    </article>
+  </div>
+  <script>
+    import '../../../lib/api-filter'
+  </script>
+</Base>

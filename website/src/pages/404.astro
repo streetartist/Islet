@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro'
+import { url } from '../lib/site'
+---
+
+<Base lang="en" title="Page not found" description="This page could not be found." noindex minimal>
+  <div class="empty wrap">
+    <span>404</span>
+    <h1>Page not found</h1>
+    <p lang="zh-Hans">找不到这个页面。你可以返回首页或搜索文档。</p>
+    <div>
+      <a class="btn primary" lang="zh-Hans" href={url('zh')}>中文首页</a>
+      <a class="btn" href={url('en')}>English home</a>
+      <button type="button" data-search class="ink-link">Search docs</button>
+    </div>
+  </div>
+</Base>
+<style>
+  .empty {
+    max-width: 770px;
+    padding: 14vh 0;
+  }
+  span {
+    font-weight: 650;
+    color: var(--blue);
+  }
+  h1 {
+    font-size: clamp(42px, 6vw, 66px);
+    margin: 10px 0 20px;
+  }
+  p {
+    color: var(--quiet);
+    line-height: 1.9;
+  }
+  .empty div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 20px;
+    margin-top: 28px;
+  }
+</style>

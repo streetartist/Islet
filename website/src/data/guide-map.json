@@ -1,0 +1,757 @@
+{
+  "type-widget": {
+    "guide": "model",
+    "zh": "带有事件处理器的独立控件。适合作为视图函数的返回值。",
+    "en": "A self-contained element with an event handler type. Use it as the return type of a view."
+  },
+  "struct-element": {
+    "guide": "model",
+    "zh": "界面树中的一个节点。把布局、外观、事件和子节点组合在同一个值上。",
+    "en": "A node in the UI tree. Compose layout, appearance, input and children on a single value."
+  },
+  "struct-scope": {
+    "guide": "model",
+    "zh": "构建组件时的上下文。用它读取约束、声明状态并连接事件。",
+    "en": "The context passed to a component. Read constraints, retain state and attach actions here."
+  },
+  "fn-component": {
+    "guide": "model",
+    "zh": "为子树建立独立的状态和清理范围。重复使用时给每个实例一个稳定的键。",
+    "en": "Give a subtree its own state and cleanup lifetime. Key each instance when repeating it."
+  },
+  "enum-phase": {
+    "guide": "model",
+    "zh": "标记一次更新需要重新执行的工作，从仅合成到重新布局。",
+    "en": "The amount of work an update invalidates, from composition through layout."
+  },
+  "macro-ui": {
+    "guide": "model",
+    "zh": "用嵌套的 Rust 宏描述容器和控件。可以插入已有的元素表达式。",
+    "en": "Build a nested tree of containers and controls with a Rust macro. Existing element expressions can be inserted."
+  },
+  "struct-signal": {
+    "guide": "state",
+    "zh": "可观察的共享值。克隆句柄后，多个视图和回调仍能读写同一份状态。",
+    "en": "An observable value. Clone its handle to share state between views and callbacks."
+  },
+  "struct-memo": {
+    "guide": "state",
+    "zh": "缓存一次计算和它读到的信号。依赖失效后，再次读取时重新计算。",
+    "en": "Cache a derived value and the signals it read. Recompute on the next read after dependencies change."
+  },
+  "struct-observer": {
+    "guide": "state",
+    "zh": "记录闭包中读取的信号，并报告后续更新影响的阶段。",
+    "en": "Track signals read by a closure and report which phase later updates invalidate."
+  },
+  "struct-cancellation": {
+    "guide": "jobs",
+    "zh": "在长任务的处理批次之间检查取消信号，避免继续无用的计算。",
+    "en": "Check for cancellation between batches of a long job to avoid doing unnecessary work."
+  },
+  "enum-resource": {
+    "guide": "jobs",
+    "zh": "异步请求的状态。分别处理空闲、等待、成功与失败，给用户保留重试入口。",
+    "en": "The state of a request. Handle idle, pending, ready and failed states and offer a retry path."
+  },
+  "struct-taskhub": {
+    "guide": "jobs",
+    "zh": "管理后台任务和结果回收。自建宿主时在构建期间进入队列，处理完成通知。",
+    "en": "A task queue and completion channel for custom hosts. Enter it during builds and drain completed work."
+  },
+  "struct-image": {
+    "guide": "jobs",
+    "zh": "可共享的图片数据。支持从 RGBA、编码字节或文件创建，适合解码后重复绘制。",
+    "en": "A shareable image created from RGBA pixels, encoded bytes or a file. Decode it once and reuse it."
+  },
+  "enum-imagefit": {
+    "guide": "jobs",
+    "zh": "决定源图怎样填入目标区域。可保留比例、裁切、缩小或拉伸。",
+    "en": "Choose how an image maps to its destination. Preserve aspect, crop, shrink or stretch."
+  },
+  "struct-imageplacement": {
+    "guide": "jobs",
+    "zh": "图片适配后使用的源区域和目标区域，可用于自定义裁切。",
+    "en": "The source crop and destination rectangle computed by image fitting."
+  },
+  "fn-picture": {
+    "guide": "jobs",
+    "zh": "把已加载的图片加入控件树。通过元素的适配方式和焦点位置控制裁切。",
+    "en": "Add a loaded image to the tree. Control cropping with the element’s fit and image position."
+  },
+  "struct-constraints": {
+    "guide": "layout",
+    "zh": "父级传给组件的可用宽度和高度。未限制的轴用 None 表示。",
+    "en": "The available width and height supplied to a component. Unbounded axes use None."
+  },
+  "struct-layouttree": {
+    "guide": "layout",
+    "zh": "跨多次布局保留节点。支持测量、按宽度布局、挂载和检查复用情况。",
+    "en": "Retain nodes across layout passes. Measure, constrain to a width, mount and inspect reuse."
+  },
+  "enum-cross": {
+    "guide": "layout",
+    "zh": "控制子元素在交叉轴上的对齐方式，包括拉伸和按基线对齐。",
+    "en": "Align children on the cross axis, including stretch and baseline alignment."
+  },
+  "enum-pack": {
+    "guide": "layout",
+    "zh": "分配主轴上的剩余空间，控制一组子元素的位置与间距。",
+    "en": "Distribute spare space along the main axis to position and space children."
+  },
+  "enum-track": {
+    "guide": "layout",
+    "zh": "指定一条网格轨道的固定逻辑尺寸或剩余空间权重。",
+    "en": "Size one grid track in logical pixels or as a share of remaining space."
+  },
+  "struct-insets": {
+    "guide": "layout",
+    "zh": "描述四边留白，并求出扣除留白后的内容区域。",
+    "en": "Insets on four sides. Use them to derive the inner content bounds."
+  },
+  "fn-row": {
+    "guide": "layout",
+    "zh": "创建水平容器，适合动态追加子节点或从迭代器生成工具栏。",
+    "en": "Start a horizontal container. Append children or build a toolbar from an iterator."
+  },
+  "macro-row": {
+    "guide": "layout",
+    "zh": "把一组元素表达式从左到右排列。返回值仍可以设置间距和对齐。",
+    "en": "Arrange element expressions in a row. Chain spacing and alignment on the result."
+  },
+  "fn-column": {
+    "guide": "layout",
+    "zh": "创建垂直容器，用于标题、表单和按数据生成的内容。",
+    "en": "Start a vertical container for headings, forms or a sequence of data-driven children."
+  },
+  "macro-col": {
+    "guide": "layout",
+    "zh": "按书写顺序垂直排列一组元素表达式。",
+    "en": "Stack a set of element expressions vertically in source order."
+  },
+  "fn-grid": {
+    "guide": "layout",
+    "zh": "按给定列数创建网格。通过轨道定义和跨列设置调整各块宽度。",
+    "en": "Start a grid with a column count. Refine the layout with track sizes and spans."
+  },
+  "fn-stack": {
+    "guide": "layout",
+    "zh": "在同一片区域叠放多个子节点，例如图片和悬浮工具条。",
+    "en": "Layer children over the same area, such as an image and a floating toolbar."
+  },
+  "macro-stack": {
+    "guide": "layout",
+    "zh": "以宏的形式创建叠放容器。把需要覆盖在上面的元素放到后面。",
+    "en": "Construct overlapping layers with a macro. Put foreground elements later in the list."
+  },
+  "fn-card": {
+    "guide": "layout",
+    "zh": "创建带卡片外观的内容容器，适合把相关控件组织在一起。",
+    "en": "Group related controls inside a container with a card surface."
+  },
+  "fn-space": {
+    "guide": "layout",
+    "zh": "创建一个空白元素，配合显式宽高预留固定间隔。",
+    "en": "An empty element. Give it an explicit width or height to reserve a gap."
+  },
+  "fn-spacer": {
+    "guide": "layout",
+    "zh": "在弹性布局中占用剩余空间，常用于把操作按钮推到末端。",
+    "en": "Consume free space in a flex container, for example to push actions to the trailing edge."
+  },
+  "struct-anchorrow": {
+    "guide": "lists",
+    "zh": "记录当前可见行的键和行内偏移，以便数据更新后恢复阅读位置。",
+    "en": "Store the key and in-row offset of a visible row so the reader can keep their place after an update."
+  },
+  "struct-rowheights": {
+    "guide": "lists",
+    "zh": "维护变高行的索引。在滚动偏移、可见范围和稳定键之间转换。",
+    "en": "Index variable-height rows. Translate between scroll offsets, visible ranges and stable keys."
+  },
+  "struct-virtuallist": {
+    "guide": "lists",
+    "zh": "按需构建视口附近的行，支持固定高度和独立的行高索引。",
+    "en": "Build rows near the viewport on demand, using a fixed height or a separate height index."
+  },
+  "struct-viewport": {
+    "guide": "lists",
+    "zh": "把滚动偏移与视口大小换算成行范围、滚动条位置或显示目标所需的偏移。",
+    "en": "Translate scroll state into a row range, thumb position or offset needed to reveal an item."
+  },
+  "fn-button": {
+    "guide": "controls",
+    "zh": "用动作标识和标签创建按钮。希望直接传入闭包时使用 Scope::button。",
+    "en": "Create a labeled button with an action ID. For a closure, use Scope::button."
+  },
+  "fn-checkbox": {
+    "guide": "controls",
+    "zh": "显示带文字的复选框，调用方提供当前选中状态和动作。",
+    "en": "A labeled checkbox driven by the current checked state and an action."
+  },
+  "fn-toggle": {
+    "guide": "controls",
+    "zh": "显示开关，适合切换一个立即生效的布尔选项。",
+    "en": "A switch for a Boolean option that takes effect immediately."
+  },
+  "fn-slider": {
+    "guide": "controls",
+    "zh": "把一个数值模型和标签呈现为可拖动的滑杆。",
+    "en": "Present a numeric model as a draggable slider with a label."
+  },
+  "struct-slider": {
+    "guide": "controls",
+    "zh": "描述滑杆范围、当前数值和步长，在数值与轨道比例之间转换。",
+    "en": "A slider’s range, value and step. Map a value to a track fraction or back."
+  },
+  "fn-progress": {
+    "guide": "controls",
+    "zh": "根据完成比例绘制进度。用文字同时说明当前任务。",
+    "en": "Display a completion fraction. Add a text label to identify the task."
+  },
+  "fn-segments": {
+    "guide": "controls",
+    "zh": "从动作和标签构建分段选择器，按索引标示当前选项。",
+    "en": "Build a segmented control from actions and labels. The selected index marks the active item."
+  },
+  "fn-input": {
+    "guide": "controls",
+    "zh": "用默认样式显示单行文本框。传入当前内容与空值提示。",
+    "en": "A single-line text field using default styling. Supply the current text and a placeholder."
+  },
+  "fn-field": {
+    "guide": "controls",
+    "zh": "创建样式可定制的输入框，分别设置背景、文字、边框和提示色。",
+    "en": "A text field with explicit styling for its background, text, border and hint."
+  },
+  "fn-validation": {
+    "guide": "controls",
+    "zh": "在表单项旁显示可选的错误说明。没有错误时保留原控件。",
+    "en": "Associate an optional error message with a field. Keep the original control when valid."
+  },
+  "fn-text": {
+    "guide": "controls",
+    "zh": "把一段文字加入界面。通过元素方法设置文本角色、行数和换行。",
+    "en": "Add a text label. Chain element methods to select its typography, wrapping and line limit."
+  },
+  "struct-popup": {
+    "guide": "controls",
+    "zh": "设置菜单、对话框或提示层的定位方式与宽度。",
+    "en": "Configure the placement and width of a menu, dialog or hint."
+  },
+  "enum-interaction": {
+    "guide": "controls",
+    "zh": "控件发给应用的操作，例如单击、编辑、滚动、拖动或提交。",
+    "en": "An input action delivered to application code, including click, edit, scroll, drag or submit."
+  },
+  "struct-handler": {
+    "guide": "controls",
+    "zh": "把动作身份和处理闭包放在一起。可处理单击或完整的交互消息。",
+    "en": "Pair an action identity with a callback for a click or a full interaction message."
+  },
+  "struct-input": {
+    "guide": "controls",
+    "zh": "保存指针、焦点、编辑、选择和动画状态。底层宿主把它交给场景。",
+    "en": "Pointer, focus, editing, selection and animation state supplied to a scene by its host."
+  },
+  "struct-response": {
+    "guide": "controls",
+    "zh": "记录控件是否悬停、按下或获得焦点，用于选择当前帧的绘制方式。",
+    "en": "Hover, press and focus flags used to paint a control in its current state."
+  },
+  "struct-selection": {
+    "guide": "controls",
+    "zh": "原生文本框的选区端点和光标可见性。",
+    "en": "Selection endpoints and caret visibility for a native text field."
+  },
+  "enum-role": {
+    "guide": "access",
+    "zh": "告诉输入系统和辅助技术一个区域的用途，必要时附上开关或数值状态。",
+    "en": "Describe a region to the input and accessibility systems, including checked or numeric state when applicable."
+  },
+  "enum-tabstep": {
+    "guide": "access",
+    "zh": "焦点遍历的下一步，可能直接聚焦、先滚动显示目标或继续搜索。",
+    "en": "The next step in keyboard traversal. Focus an item, reveal it by scrolling or continue the search."
+  },
+  "struct-hit": {
+    "guide": "access",
+    "zh": "交互区域与动作的关联。用包含测试判断指针能否命中。",
+    "en": "A target region paired with its action. Test whether a pointer lands inside it."
+  },
+  "struct-theme": {
+    "guide": "themes",
+    "zh": "集中管理配色、圆角、排版、动效和控件规则。可以只覆盖局部子树。",
+    "en": "Combine colors, radii, typography, motion and control rules. Apply overrides to a subtree."
+  },
+  "struct-style": {
+    "guide": "themes",
+    "zh": "给一类控件指定可选的外观、间距和交互状态，再与其他样式合并。",
+    "en": "Optional appearance, spacing and interaction styles that can be overlaid on other rules."
+  },
+  "struct-palette": {
+    "guide": "themes",
+    "zh": "一组按界面用途命名的颜色，包含表面、文字、强调色及其前景色。",
+    "en": "Semantic colors for surfaces, text, accents and their contrasting foregrounds."
+  },
+  "struct-typography": {
+    "guide": "themes",
+    "zh": "按文字角色选择字体，统一正文、标题、说明和代码的样式。",
+    "en": "Choose fonts by role to keep body, heading, caption and code text consistent."
+  },
+  "enum-textrole": {
+    "guide": "themes",
+    "zh": "正文、标题、说明或代码。配合主题选择相应的字体配置。",
+    "en": "A body, heading, caption or code role used to look up the corresponding font."
+  },
+  "struct-buttonstyle": {
+    "guide": "themes",
+    "zh": "为场景层的按钮指定几何和配色参数，支持胶囊形预设。",
+    "en": "Geometry and colors for a scene-level button, including a pill preset."
+  },
+  "struct-fieldstyle": {
+    "guide": "themes",
+    "zh": "单行输入框的背景、文本、占位符、边框、字体与圆角配置。",
+    "en": "Background, text, placeholder, border, font and radius for a single-line field."
+  },
+  "struct-color": {
+    "guide": "themes",
+    "zh": "颜色值。可调整透明度、混合两色，或检查亮度和对比度。",
+    "en": "A color with operations for alpha, blending, luminance and contrast."
+  },
+  "fn-rgb": {
+    "guide": "themes",
+    "zh": "从十六进制 RGB 整数创建不透明颜色，例如 0x2458FF。",
+    "en": "Construct an opaque color from a hexadecimal RGB integer such as 0x2458FF."
+  },
+  "fn-canvas": {
+    "guide": "drawing",
+    "zh": "在布局分配的区域里绘制自定义内容。闭包会收到场景、边界和交互状态。",
+    "en": "Draw custom content inside assigned layout bounds. The callback receives the scene, bounds and input response."
+  },
+  "struct-scene": {
+    "guide": "drawing",
+    "zh": "按顺序记录绘制图层和交互区域。让自绘内容与内置控件共享输入、主题和裁剪。",
+    "en": "Record paint layers and interactive regions in order. Custom drawing shares input, theming and clipping with controls."
+  },
+  "struct-layer": {
+    "guide": "drawing",
+    "zh": "一次绘制及其边界、裁剪、变换和透明度。",
+    "en": "A paint operation with bounds, clipping, transform and opacity."
+  },
+  "enum-fill": {
+    "guide": "drawing",
+    "zh": "用纯色、线性渐变或径向渐变为几何图形着色。",
+    "en": "Color a shape with a solid, linear gradient or radial gradient."
+  },
+  "enum-paint": {
+    "guide": "drawing",
+    "zh": "一条绘制指令，可描述形状、文字、图片或材质。",
+    "en": "A drawing command for a shape, text, an image or a material."
+  },
+  "struct-path": {
+    "guide": "drawing",
+    "zh": "创建或导入矢量轮廓。支持曲线、描边轮廓、变换、命中和测量。",
+    "en": "Build or import vector outlines. Work with curves, stroke outlines, transforms, hits and measurements."
+  },
+  "enum-pathop": {
+    "guide": "drawing",
+    "zh": "路径中的一步，例如移动起点、追加曲线或闭合轮廓。",
+    "en": "One path command such as moving the start, adding a curve or closing a contour."
+  },
+  "struct-measuredpath": {
+    "guide": "drawing",
+    "zh": "沿路径按长度取样，寻找最近点、计算朝向或截取一段曲线。",
+    "en": "Sample by distance along a path, find the nearest point, compute an orientation or trim a segment."
+  },
+  "struct-point": {
+    "guide": "drawing",
+    "zh": "二维坐标。在同一逻辑坐标系里传递位置和偏移。",
+    "en": "A two-dimensional position or offset in logical coordinates."
+  },
+  "fn-pt": {
+    "guide": "drawing",
+    "zh": "用横纵坐标创建一个点，可用于常量表达式。",
+    "en": "Construct a point from x and y, including in constant expressions."
+  },
+  "struct-rect": {
+    "guide": "drawing",
+    "zh": "带位置和宽高的矩形，支持求交、合并、内缩与圆角命中。",
+    "en": "A rectangle with position and size. Intersect, unite, inset or test rounded bounds."
+  },
+  "fn-rect": {
+    "guide": "drawing",
+    "zh": "按左上角坐标、宽度和高度创建矩形。",
+    "en": "Create a rectangle from a top-left position, width and height."
+  },
+  "struct-transform": {
+    "guide": "drawing",
+    "zh": "组合二维变换。在局部与父级坐标之间映射点和边界。",
+    "en": "Compose 2D transforms and map points or bounds between local and parent coordinates."
+  },
+  "enum-align": {
+    "guide": "typography",
+    "zh": "文字在行内的起始、居中或末端对齐。",
+    "en": "Start, center or end alignment for text within a line."
+  },
+  "struct-font": {
+    "guide": "typography",
+    "zh": "设置文字的字体族、大小、字重、方向和字距等参数。",
+    "en": "The face, size, weight, direction and spacing used to shape and display text."
+  },
+  "fn-font": {
+    "guide": "typography",
+    "zh": "以指定的逻辑字号创建默认字体设置，再按需选择字体族或换行方式。",
+    "en": "Start with a font size in logical units, then select a family or wrapping behavior."
+  },
+  "fn-set_locale": {
+    "guide": "typography",
+    "zh": "设置文字系统使用的语言区域。需要局部设置时使用 Font::locale。",
+    "en": "Set the locale for text operations. Use Font::locale to narrow the change to one font."
+  },
+  "struct-paragraph": {
+    "guide": "typography",
+    "zh": "准备一段文字。保留测量结果，在不同宽度下测量、分行、分栏或生成布局。",
+    "en": "Prepare a paragraph once and reuse its metrics for measuring, breaking lines, filling columns or producing a layout."
+  },
+  "struct-paragraphlayout": {
+    "guide": "typography",
+    "zh": "保存段落排出的行。用它重排、命中测试、定位插入符和计算选区矩形。",
+    "en": "Lines produced by a paragraph. Reflow, hit-test, position a caret or find selection rectangles."
+  },
+  "struct-textoptions": {
+    "guide": "typography",
+    "zh": "组合空白处理和断词策略，控制段落如何分行。",
+    "en": "Whitespace handling and word-breaking policies for a paragraph."
+  },
+  "enum-whitespace": {
+    "guide": "typography",
+    "zh": "决定如何处理连续空白和预格式化文本中的换行。",
+    "en": "Choose how to treat space runs and breaks in preformatted text."
+  },
+  "enum-wordbreak": {
+    "guide": "typography",
+    "zh": "选择默认断行规则，或者尽可能让连续文字保持在同一行。",
+    "en": "Select the default word-breaking policy or keep runs together where possible."
+  },
+  "enum-segmentkind": {
+    "guide": "typography",
+    "zh": "区分普通文字、空白、制表符和影响断行的特殊字符。",
+    "en": "Classify text, spaces, tabs and special characters that affect line breaking."
+  },
+  "struct-textsegment": {
+    "guide": "typography",
+    "zh": "准备后的文字片段，带原文范围、前进宽度、换行机会和双向层级。",
+    "en": "A prepared text segment with its source range, advance, break opportunity and bidirectional level."
+  },
+  "struct-textline": {
+    "guide": "typography",
+    "zh": "一行所覆盖的原文范围、宽度、截断及连字符信息。",
+    "en": "The original byte range, width, truncation and hyphenation for one line."
+  },
+  "struct-textmetrics": {
+    "guide": "typography",
+    "zh": "排版后得到的宽度、高度和行数，适合在绘制前估算内容大小。",
+    "en": "The measured width, height and line count used to size content before painting."
+  },
+  "struct-linebox": {
+    "guide": "typography",
+    "zh": "把一行文字和它在布局中的实际矩形关联起来。",
+    "en": "A line paired with its rectangle in the layout."
+  },
+  "struct-linecursor": {
+    "guide": "typography",
+    "zh": "保留纯文本的断行位置。分页或换列时从上次结束处继续。",
+    "en": "A cursor into plain text. Resume line breaking in the next column or on the next page."
+  },
+  "struct-texthit": {
+    "guide": "typography",
+    "zh": "记录命中的 UTF-8 字节位置、行号以及是否落在文字范围内。",
+    "en": "The UTF-8 byte position, row and inside flag returned by a text hit test."
+  },
+  "enum-textmove": {
+    "guide": "typography",
+    "zh": "描述按字符、行或段落边界移动文本选区的方向。",
+    "en": "A movement request for a text selection, by character, line or boundary."
+  },
+  "struct-textselection": {
+    "guide": "typography",
+    "zh": "可选择文字的交互状态。可查询当前范围、活动端与目标。",
+    "en": "Selection state for selectable text. Inspect the range, active end and target."
+  },
+  "struct-richtext": {
+    "guide": "flow",
+    "zh": "把不同样式的文字、链接、行内对象和浮动图形组合成可重排的内容。",
+    "en": "Compose styled runs, links, inline objects and floating figures into reflowable content."
+  },
+  "struct-textspan": {
+    "guide": "flow",
+    "zh": "给一段文字指定字体、前景、背景、内边距或下划线。",
+    "en": "Style one run of text with a font, ink, background, padding or underline."
+  },
+  "struct-preparedrich": {
+    "guide": "flow",
+    "zh": "已完成准备的富文本。移动图形时可以复用已有的文字测量结果。",
+    "en": "Prepared rich text. Move a figure while reusing existing text measurements."
+  },
+  "struct-inlinelayout": {
+    "guide": "flow",
+    "zh": "计算行内对象、文字片段和绕排区的位置，支持多栏与均衡分栏。",
+    "en": "Place inline objects and text fragments around exclusions, with support for multiple and balanced columns."
+  },
+  "struct-inlineline": {
+    "guide": "flow",
+    "zh": "富文本中的一行，包含可用区域、实际宽度和行尾状态。",
+    "en": "One rich text line with its region, measured width and ending state."
+  },
+  "struct-inlinecursor": {
+    "guide": "flow",
+    "zh": "记录富文本已排到的位置，用于跨页和跨栏续排。",
+    "en": "A continuation position in rich text for flowing into the next page or column."
+  },
+  "struct-fragment": {
+    "guide": "flow",
+    "zh": "一块行内内容实际占用的位置、来源条目和字节范围。",
+    "en": "The bounds, source item and byte range occupied by a piece of inline content."
+  },
+  "struct-exclusion": {
+    "guide": "flow",
+    "zh": "为文字留出一块不能进入的区域，可设置路径、间隙和偏移。",
+    "en": "Reserve a region that text must flow around. Set its contour, gap and offset."
+  },
+  "enum-contour": {
+    "guide": "flow",
+    "zh": "定义绕排所用的形状，可以是矩形、椭圆或路径轮廓。",
+    "en": "The outline used for text flow. Choose a rectangle, ellipse or path silhouette."
+  },
+  "struct-silhouette": {
+    "guide": "flow",
+    "zh": "从矢量路径提取轮廓，查询某一高度范围内需要避开的水平区间。",
+    "en": "Build an outline from a vector path and query the horizontal interval blocked by a vertical band."
+  },
+  "enum-ease": {
+    "guide": "motion",
+    "zh": "将进度映射成缓动曲线上的值，用于颜色、位置和大小的过渡。",
+    "en": "Map progress through an easing curve to drive transitions in color, position or size."
+  },
+  "struct-spring": {
+    "guide": "motion",
+    "zh": "保留弹簧的运动状态。更新目标时保留速度，也可以直接到达终点。",
+    "en": "A stateful spring. Redirect it while preserving velocity or snap directly to a value."
+  },
+  "struct-clip": {
+    "guide": "motion",
+    "zh": "按时长组合过渡与停顿，在时间轴的任意位置取样。",
+    "en": "Sequence transitions and holds by duration, then sample the value at a given time."
+  },
+  "struct-cue": {
+    "guide": "motion",
+    "zh": "为一段动效设置延迟、速度和错峰，求出局部进度或包络。",
+    "en": "Delay, retime or stagger an animation and compute its local progress or envelope."
+  },
+  "struct-playhead": {
+    "guide": "motion",
+    "zh": "管理播放位置、暂停、跳转、倍速和重复播放。",
+    "en": "A playback clock with pause, seek, speed and repeat controls."
+  },
+  "struct-timeline": {
+    "guide": "motion",
+    "zh": "按身份保留多段动效，推进弹簧、边界和颜色，并计算下次唤醒时间。",
+    "en": "Track animations by identity, advance springs, bounds and colors, and schedule the next wakeup."
+  },
+  "trait-interpolate": {
+    "guide": "motion",
+    "zh": "为自定义值定义两个端点之间的插值，使它可以参与动画。",
+    "en": "Define how a custom value is blended between two endpoints so it can participate in motion."
+  },
+  "struct-pose": {
+    "guide": "motion",
+    "zh": "一组可插值的位移、旋转、缩放和透明度参数。",
+    "en": "A set of translation, rotation, scale and opacity values for animated content."
+  },
+  "struct-boundsmotion": {
+    "guide": "motion",
+    "zh": "在目标矩形变化时平滑更新边界，支持调整大小和像素对齐。",
+    "en": "Animate changing bounds with resizing and pixel-aligned sizing support."
+  },
+  "struct-camera": {
+    "guide": "motion",
+    "zh": "用中心、缩放、旋转和焦距把场景坐标投影到视图中。",
+    "en": "Project scene coordinates into a view using a center, zoom, roll and focal length."
+  },
+  "struct-glyph": {
+    "guide": "motion",
+    "zh": "逐字动效回调提供的索引、总数和绘制边界。",
+    "en": "Index, total count and bounds passed to a per-glyph animation callback."
+  },
+  "struct-shader": {
+    "guide": "shaders",
+    "zh": "把着色器用作控件或画布的材质。传入参数、指针位置、时间和回退色。",
+    "en": "A material for controls and canvases, with uniforms, pointer input, time and a fallback color."
+  },
+  "macro-material": {
+    "guide": "shaders",
+    "zh": "按构建脚本中的名字引用预编译材质，并嵌入着色器源码用于回退。",
+    "en": "Reference a material by its build-script name and embed the shader source for fallback."
+  },
+  "win-fn-validate_shader": {
+    "guide": "shaders",
+    "zh": "在当前原生后端检查着色器源码并返回编译诊断。",
+    "en": "Check shader source on the current native backend and return compiler diagnostics."
+  },
+  "fn-clear_text_cache": {
+    "guide": "performance",
+    "zh": "清空排版缓存。在测量冷启动时使用，避免在每一帧调用。",
+    "en": "Clear cached text data. Use this to isolate cold measurements and keep it out of the frame loop."
+  },
+  "fn-text_cache_stats": {
+    "guide": "performance",
+    "zh": "采集当前文字缓存的统计数据。对比两次读数可发现重复塑形。",
+    "en": "Read the current text cache counters. Compare two samples to find repeated shaping."
+  },
+  "struct-textcachestats": {
+    "guide": "performance",
+    "zh": "文字塑形次数、缓存命中次数和已保留的条目数。",
+    "en": "Shaping passes, cache hits and retained text entries."
+  },
+  "struct-damage": {
+    "guide": "performance",
+    "zh": "描述需要重绘的区域。查看各片区域、包围矩形和面积。",
+    "en": "Regions that need repainting. Inspect the individual rectangles, combined bounds and area."
+  },
+  "struct-inspect": {
+    "guide": "performance",
+    "zh": "遍历控件树时得到的节点深度、类型、身份、边界与可交互性。",
+    "en": "A node’s depth, kind, identity, bounds and interactivity during tree inspection."
+  },
+  "struct-layoutstats": {
+    "guide": "performance",
+    "zh": "一次布局的节点创建、移除、重测和重复键计数。",
+    "en": "Counts for node creation, removal, measurement and duplicate keys in a layout pass."
+  },
+  "struct-retained": {
+    "guide": "performance",
+    "zh": "在几何稳定时复用控件树与布局，并根据失效阶段决定需要重做的工作。",
+    "en": "Reuse a tree and layout while geometry is stable and decide which work to repeat when invalidated."
+  },
+  "win-struct-frameinfo": {
+    "guide": "performance",
+    "zh": "原生窗口一次提交的观测结果，包含构建、重绘区域、资源与着色器统计。",
+    "en": "An observation of a native frame, including build, repaint regions, resources and shader statistics."
+  },
+  "win-struct-resourcestats": {
+    "guide": "performance",
+    "zh": "渲染器的文字、几何和图像资源计数及缓存命中数据。",
+    "en": "Text, geometry and image resource counts and cache hits from the renderer."
+  },
+  "win-struct-submittimings": {
+    "guide": "performance",
+    "zh": "按获取、绘制、释放与提交拆分 CPU 耗时。屏幕呈现时间需要另外测量。",
+    "en": "CPU durations for acquire, draw, release and commit. Measure display presentation separately."
+  },
+  "enum-resizeedge": {
+    "guide": "windows",
+    "zh": "指定窗口哪条边或哪个角正在移动，用于计算尺寸变化。",
+    "en": "Identify the edge or corner being dragged when computing a resize."
+  },
+  "struct-resizedrag": {
+    "guide": "windows",
+    "zh": "记录拖动开始时的尺寸、边缘和累计位移，用于连续缩放窗口。",
+    "en": "The start size, edge and cumulative pointer travel for one resize gesture."
+  },
+  "win-enum-anchor": {
+    "guide": "windows",
+    "zh": "指定窗口相对工作区、指针或物理坐标的初始位置。",
+    "en": "Place a window relative to a work area, the pointer or physical coordinates."
+  },
+  "win-enum-event": {
+    "guide": "windows",
+    "zh": "宿主向应用派发的窗口事件、输入操作和自定义消息。",
+    "en": "Window events, input actions and custom messages delivered by the host."
+  },
+  "win-enum-key": {
+    "guide": "windows",
+    "zh": "原生宿主传递的键盘按键，包含常用导航键和其他键值。",
+    "en": "A keyboard key delivered by the native host, including navigation keys and other codes."
+  },
+  "win-fn-alert": {
+    "guide": "windows",
+    "zh": "使用本地系统对话框显示一条带标题的提示。",
+    "en": "Display a message and title in a native system dialog."
+  },
+  "win-fn-copy_text": {
+    "guide": "windows",
+    "zh": "向系统剪贴板写入文本，通过返回值检查是否成功。",
+    "en": "Write text to the system clipboard and check the return value for success."
+  },
+  "win-fn-run": {
+    "guide": "windows",
+    "zh": "以显式 Application 和 Options 运行底层事件循环。简单应用可用 window 入口。",
+    "en": "Drive the low-level event loop with an Application and Options. The window helper covers simpler apps."
+  },
+  "win-fn-screen_sample": {
+    "guide": "windows",
+    "zh": "从一组屏幕坐标采样颜色。处理无法取得颜色时的空结果。",
+    "en": "Sample color at a set of screen coordinates. Handle the case where no sample is available."
+  },
+  "win-fn-window": {
+    "guide": "windows",
+    "zh": "从标题开始配置一个原生窗口，随后可以运行视图或生成离屏快照。",
+    "en": "Start configuring a native window by title. Run a view or capture an offscreen snapshot."
+  },
+  "win-struct-commands": {
+    "guide": "windows",
+    "zh": "在底层应用回调中请求刷新、管理窗口、调整位置或退出。",
+    "en": "Request redraws, manage windows, change position or quit from a low-level application callback."
+  },
+  "win-struct-display": {
+    "guide": "windows",
+    "zh": "显示器的工作区域、原点、缩放与动效偏好。",
+    "en": "A display’s work area, origin, scale and motion preference."
+  },
+  "win-struct-options": {
+    "guide": "windows",
+    "zh": "设置应用级窗口类、初始窗口、前台与渲染选项。",
+    "en": "Class, initial windows, foreground policy and rendering options for the application host."
+  },
+  "win-struct-proxy": {
+    "guide": "windows",
+    "zh": "通过通道向原生应用传递自定义消息，供后台工作与界面通信。",
+    "en": "A message channel for sending application messages from background work to the native host."
+  },
+  "win-struct-renderer": {
+    "guide": "windows",
+    "zh": "直接把场景渲染为像素或 PNG，并查询设备和资源使用情况。",
+    "en": "Render a scene into pixels or a PNG and inspect device and resource usage."
+  },
+  "win-struct-view": {
+    "guide": "windows",
+    "zh": "为底层窗口提供一个场景，附带定位、激活和外框选项。",
+    "en": "A scene for a low-level window with positioning, activation and frame options."
+  },
+  "win-struct-window": {
+    "guide": "windows",
+    "zh": "原生窗口构建器，组合尺寸、主题、生命周期回调和视图函数。",
+    "en": "A native window builder that combines sizing, theme, lifecycle callbacks and a view function."
+  },
+  "win-struct-windowhandle": {
+    "guide": "windows",
+    "zh": "从回调控制窗口。打开或复用预览，变更标题、焦点和最大化状态。",
+    "en": "Control a window from a callback. Open or reuse a preview and change the title, focus or maximization state."
+  },
+  "win-struct-windowspec": {
+    "guide": "windows",
+    "zh": "描述底层宿主窗口的标题、任务栏入口、置顶和穿透选项。",
+    "en": "A low-level window descriptor with title, taskbar, topmost and pass-through options."
+  },
+  "win-trait-application": {
+    "guide": "windows",
+    "zh": "实现原生宿主的事件和视图协议。适合需要直接管理窗口与指令的应用。",
+    "en": "Implement the native host’s event and view protocol when direct control over windows and commands is needed."
+  },
+  "win-type-windowid": {
+    "guide": "windows",
+    "zh": "底层宿主用来把事件和指令路由给对应窗口的标识。",
+    "en": "A native host identifier used to route events and commands to the correct window."
+  }
+}

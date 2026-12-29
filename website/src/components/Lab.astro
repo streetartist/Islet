@@ -1,0 +1,224 @@
+---
+import { Code } from 'astro:components'
+import { asset, github, link, t, type Lang } from '../lib/site'
+import Icon from './Icon.astro'
+import native from '../examples/native.rs?raw'
+import '../styles/lab.css'
+interface Props {
+  lang: Lang
+}
+const { lang } = Astro.props
+const tr = t(lang)
+const to = link(lang)
+const code = Array.from(native.matchAll(/^pub fn [\s\S]+?^\}/gm), (m) => m[0])
+const panels = [
+  {
+    key: 'lagoon',
+    icon: 'shader',
+    title: tr('实时材质', 'Live shaders'),
+    path: 'guide/shaders',
+    note: tr(
+      '拖动天空改变太阳位置，切换配色看水面的倒影。',
+      'Drag the sun and change palettes to see the reflection follow.',
+    ),
+    learn: tr('编写着色器', 'Write a shader'),
+    source: 'islet-ui/examples/gallery/lagoon.hlsl',
+  },
+  {
+    key: 'flow',
+    icon: 'type',
+    title: tr('图文绕排', 'Text flow'),
+    path: 'guide/flow',
+    note: tr(
+      '移动蝴蝶，观察每行文字如何沿蝶翼的轮廓重新排列。',
+      'Move the butterfly. Lines reflow around the outline of its wings.',
+    ),
+    learn: tr('学习排版', 'Explore text flow'),
+    source: 'web-demo/src/lib.rs',
+  },
+  {
+    key: 'rows',
+    icon: 'list',
+    title: tr('虚拟列表', 'Virtual lists'),
+    path: 'guide/lists',
+    note: tr(
+      '滚动十万组色板，或直接跳到末尾。只有可见行和缓冲行会被构建。',
+      'Scroll 100,000 palettes or jump to the end. Only the viewport and its buffer are built.',
+    ),
+    learn: tr('构建长列表', 'Build a list'),
+    source: 'islet-ui/examples/gallery/view.rs',
+  },
+]
+const themes = [
+  [tr('云上桃源', 'Apricot Valley'), '#ffb18e', '#8e335a', 2],
+  [tr('暮色群岛', 'Dusk Archipelago'), '#ffb86b', '#30407a', 0],
+  [tr('月下松湾', 'Moonlit Inlet'), '#7ce6cb', '#15416c', 1],
+  [tr('雾隐蓝山', 'Misty Ridges'), '#94dbff', '#3844af', 3],
+] as const
+const reset = tr('恢复默认', 'Reset')
+---
+
+<section
+  class="lab wrap"
+  id="lab"
+  aria-label={tr('交互示例', 'Interactive examples')}
+  data-module={asset('islet.wasm')}
+>
+  <div class="lab-bar">
+    <div role="tablist" aria-label={tr('选择示例', 'Select an example')}>
+      {
+        panels.map((item, i) => (
+          <button
+            role="tab"
+            id={'tab-' + item.key}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            aria-controls={'panel-' + item.key}
+            tabindex={i === 0 ? 0 : -1}
+          >
+            <Icon name={item.icon} size={19} />
+            {item.title}
+          </button>
+        ))
+      }
+    </div>
+    <a class="source-link" href={github('web-demo', true)}
+      ><Icon name="code" size={17} />{tr('演示源码', 'Demo source')}</a
+    >
+  </div>
+  {
+    panels.map((item, i) => (
+      <div
+        class="play"
+        role="tabpanel"
+        aria-labelledby={'tab-' + item.key}
+        id={'panel-' + item.key}
+        hidden={i !== 0}
+      >
+        <div class="play-surface">
+          {i === 0 && (
+            <div class="lagoon">
+              <canvas
+                tabindex="0"
+                aria-label={tr(
+                  '湖面和夕阳。拖动或使用方向键移动太阳。',
+                  'Sunset over a lake. Drag or use arrow keys to move the sun.',
+                )}
+              />
+              <div class="landscape-heading" aria-hidden="true">
+                <span>Islet Gallery</span>
+                <strong>{themes[0][0]}</strong>
+              </div>
+              <div class="scene-toolbar">
+                <button class="glass" id="pause-motion" aria-label={tr('暂停动画', 'Pause animation')}>
+                  <Icon name="pause" size={19} stroke={3.2} />
+                </button>
+                <div class="swatches glass" role="group" aria-label={tr('风景配色', 'Landscape palettes')}>
+                  {themes.map(([title, a, b, key], j) => (
+                    <button
+                      type="button"
+                      data-palette={key}
+                      aria-label={title}
+                      title={title}
+                      style={`--from:${a};--to:${b}`}
+                      aria-pressed={j === 0 ? 'true' : 'false'}
+                    >
+                      <span />
+                    </button>
+                  ))}
+                </div>
+                <button class="glass" data-sun-reset aria-label={reset} title={reset}>
+                  <Icon name="reset" size={18} />
+                </button>
+              </div>
+            </div>
+          )}
+          {i === 1 && (
+            <div class="magazine">
+              <div class="page-title">
+                <span>{tr('蓝闪蝶', 'Blue Morpho')}</span>
+                <i>Morpho</i>
+                <button class="pager" data-flow-next hidden />
+                <button class="icon-btn" data-flow-reset aria-label={reset} title={reset}>
+                  <Icon name="reset" size={17} />
+                </button>
+              </div>
+              <div class="page-paper">
+                <p class="visually-hidden" data-article>
+                  {tr(
+                    '午后的林间，阳光从叶片的缝隙里穿过。一只蓝闪蝶沿着溪水缓缓飞来，翅膀合拢时，几乎和树皮一样暗。它轻轻一振，深蓝色的光就闪了出来。顺着小路去看，那一抹蓝又变成了青绿。把翅膀放到显微镜下，可以看到一排排细密的鳞片，像屋瓦一样铺开。每片鳞片上都有许多细小的脊，脊的两边伸出一层层薄片。光线在这些薄片之间来回反射，有些波长的光彼此加强。只要变换观察的角度，就能看到翅面上不断变化的颜色。林间的风慢下来，蝴蝶在一片叶子上停住。等到它再次张开翅膀，蓝光似乎又从水面升起。',
+                    'Afternoon light falls between the leaves. A blue morpho coasts along the stream, its folded wings as dark as bark. With a single beat it sends a flash of blue across the water. A few steps down the path the same blue turns to turquoise. Look closer and the wing becomes a field of tiny scales, set like shingles on a roof. Each carries fine ridges, with shelves on either side. Light reflects between these layers. Some waves reinforce each other, giving the wing its vivid color. Move your head a little and the color changes. The wind drops. A butterfly settles on a leaf in the shade. When its wings open again, blue light seems to rise from the river.',
+                  )}
+                </p>
+                <canvas aria-hidden="true" />
+                <button
+                  class="figure"
+                  aria-label={tr(
+                    '拖动或用方向键移动蝴蝶，双击复位',
+                    'Drag or use arrow keys to move the butterfly. Double-click to reset.',
+                  )}
+                >
+                  <img src={asset('morpho.webp')} alt="" width="1536" height="1024" draggable="false" />
+                </button>
+              </div>
+            </div>
+          )}
+          {i === 2 && (
+            <div class="longlist">
+              <div class="list-actions">
+                <strong>{tr('100,000 组色板', '100,000 palettes')}</strong>
+                <button data-jump="first">{tr('首行', 'First')}</button>
+                <button data-jump="middle">{tr('中间', 'Middle')}</button>
+                <button data-jump="last">{tr('末行', 'Last')}</button>
+              </div>
+              <div
+                class="viewport"
+                tabindex="0"
+                role="region"
+                aria-label={tr('可滚动的色板', 'Scrollable palette list')}
+              >
+                <div class="plane" role="list" />
+              </div>
+              <div class="row-count">
+                <span data-span />
+                <span data-total />
+              </div>
+            </div>
+          )}
+        </div>
+        <div class="play-code">
+          <div class="code-head">
+            <span>
+              <Icon name="code" size={16} /> Rust
+            </span>
+            <a href={github(item.source)}>{i === 0 ? 'lagoon.hlsl' : tr('完整示例', 'Full example')}</a>
+            <button aria-label={tr('复制代码', 'Copy code')} title={tr('复制代码', 'Copy code')} data-copy>
+              <Icon name="copy" size={17} />
+            </button>
+          </div>
+          <Code code={code[i]} lang="rust" theme="github-dark" />
+        </div>
+        <div class="play-caption">
+          <p>{item.note}</p>
+          <a class="ink-link" href={to(item.path)}>
+            <Icon name="book" size={17} />
+            {item.learn}
+          </a>
+        </div>
+      </div>
+    ))
+  }
+  <aside class="lab-note">
+    <span
+      >{
+        tr(
+          '交互演示使用 Islet 核心库的 WebAssembly 构建，浏览器负责绘制。代码展示原生应用的写法。',
+          'The demos run Islet core in WebAssembly with browser rendering. The snippets show native Rust views.',
+        )
+      }</span
+    >
+    <a href={to('guide/browser')}>{tr('实现原理', 'How it works')}</a>
+  </aside>
+</section>
+<script>
+  import '../lib/lab'
+</script>

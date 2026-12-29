@@ -1,0 +1,11 @@
+---
+import { asset, url, type Lang } from '../lib/site'
+interface Props {
+  lang: Lang
+}
+const { lang } = Astro.props
+---
+
+<a href={url(lang)} class="brand"
+  ><img src={asset('islet.svg')} width="40" height="27" alt="" decoding="async" />Islet</a
+>

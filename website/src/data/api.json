@@ -1,0 +1,4330 @@
+[
+  {
+    "key": "enum-align",
+    "name": "Align",
+    "kind": "enum",
+    "module": "",
+    "code": "pub enum Align {\n    Start,\n    Center,\n    End,\n}",
+    "src": "scene.rs#L65-L70",
+    "members": []
+  },
+  {
+    "key": "enum-contour",
+    "name": "Contour",
+    "kind": "enum",
+    "module": "",
+    "code": "pub enum Contour {\n    Rectangle,\n    Ellipse,\n    Path(Silhouette),\n}",
+    "src": "rich.rs#L51-L55",
+    "members": []
+  },
+  {
+    "key": "enum-cross",
+    "name": "Cross",
+    "kind": "enum",
+    "module": "",
+    "code": "pub enum Cross {\n    Start,\n    Center,\n    End,\n    Stretch,\n    Baseline,\n}",
+    "src": "element.rs#L8-L14",
+    "members": []
+  },
+  {
+    "key": "enum-ease",
+    "name": "Ease",
+    "kind": "enum",
+    "module": "",
+    "code": "pub enum Ease {\n    Linear,\n    Hold,\n    In,\n    Out,\n    Smooth,\n    Smoother,\n    OutExpo,\n    Spring {\n        damping: f32,\n        oscillations: f32,\n    },\n    Bezier(f32, f32, f32, f32),\n}",
+    "src": "animation.rs#L41-L56",
+    "members": [
+      {
+        "name": "sample",
+        "code": "pub fn sample(self, time: f32) -> f32",
+        "src": "animation.rs#L58-L101"
+      },
+      {
+        "name": "between",
+        "code": "pub fn between(self, time: f32, start: f32, duration: f32) -> f32",
+        "src": "animation.rs#L102-L107"
+      }
+    ]
+  },
+  {
+    "key": "enum-fill",
+    "name": "Fill",
+    "kind": "enum",
+    "module": "",
+    "code": "pub enum Fill {\n    Solid(Color),\n    Linear(Point, Point, Color, Color),\n    Radial(Rect, Point, Color, Color),\n}",
+    "src": "scene.rs#L54-L58",
+    "members": []
+  },
+  {
+    "key": "enum-imagefit",
+    "name": "ImageFit",
+    "kind": "enum",
+    "module": "",
+    "code": "pub enum ImageFit {\n    Stretch,\n    Contain,\n    Cover,\n    ScaleDown,\n}",
+    "src": "image.rs#L6-L16",
+    "members": [
+      {
+        "name": "placement",
+        "code": "pub fn placement(\n    self,\n    image: &Image,\n    area: Rect,\n    position: Point,\n) -> Option<ImagePlacement>",
+        "src": "image.rs#L23-L56"
+      }
+    ]
+  },
+  {
+    "key": "enum-interaction",
+    "name": "Interaction",
+    "kind": "enum",
+    "module": "",
+    "code": "pub enum Interaction {\n    Adjust(f32),\n    Click,\n    Edit(String),\n    Submit(String),\n    Scroll(f32),\n    Context,\n    Drag {\n        delta: Point,\n        point: Point,\n        finished: bool,\n    },\n}",
+    "src": "handlers.rs#L7-L19",
+    "members": []
+  },
+  {
+    "key": "enum-pack",
+    "name": "Pack",
+    "kind": "enum",
+    "module": "",
+    "code": "pub enum Pack {\n    Start,\n    Center,\n    End,\n    Between,\n    Around,\n    Evenly,\n}",
+    "src": "element.rs#L27-L34",
+    "members": []
+  },
+  {
+    "key": "enum-paint",
+    "name": "Paint",
+    "kind": "enum",
+    "module": "",
+    "code": "pub enum Paint {\n    Shader(Box<Shader>),\n    Box {\n        radius: f32,\n        fill: Fill,\n        stroke: f32,\n    },\n    Line(Point, Point, f32, Color),\n    Path(Path, Fill, f32),\n    Text {\n        value: String,\n        font: Font,\n        ink: Color,\n        material: Option<Fill>,\n        edit: Option<Selection>,\n    },\n    Image(Image),\n}",
+    "src": "scene.rs#L229-L246",
+    "members": []
+  },
+  {
+    "key": "enum-pathop",
+    "name": "PathOp",
+    "kind": "enum",
+    "module": "",
+    "code": "pub enum PathOp {\n    Move(Point),\n    Line(Point),\n    Quad(Point, Point),\n    Cubic(Point, Point, Point),\n    Close,\n}",
+    "src": "scene.rs#L191-L197",
+    "members": []
+  },
+  {
+    "key": "enum-phase",
+    "name": "Phase",
+    "kind": "enum",
+    "module": "",
+    "code": "pub enum Phase {\n    Clean,\n    Compose,\n    Paint,\n    Layout,\n}",
+    "src": "reactive.rs#L9-L15",
+    "members": []
+  },
+  {
+    "key": "enum-resizeedge",
+    "name": "ResizeEdge",
+    "kind": "enum",
+    "module": "",
+    "code": "pub enum ResizeEdge {\n    Left,\n    Right,\n    Top,\n    Bottom,\n    TopLeft,\n    TopRight,\n    BottomLeft,\n    BottomRight,\n}",
+    "src": "resize.rs#L5-L14",
+    "members": [
+      {
+        "name": "apply",
+        "code": "pub fn apply(self, r: Rect, delta: Point, min: Point, max: Point) -> Rect",
+        "src": "resize.rs#L68-L85",
+        "note": "Return a resized box, keeping the opposite edge anchored even when the size hits a limit. Negative deltas shrink right and bottom edges."
+      }
+    ]
+  },
+  {
+    "key": "enum-resource",
+    "name": "Resource",
+    "kind": "enum",
+    "module": "",
+    "code": "pub enum Resource<T> {\n    Idle,\n    Pending,\n    Ready(Rc<T>),\n    Failed(Rc<str>),\n}",
+    "src": "jobs.rs#L30-L36",
+    "members": []
+  },
+  {
+    "key": "enum-role",
+    "name": "Role",
+    "kind": "enum",
+    "module": "",
+    "code": "pub enum Role {\n    Check(bool),\n    Radio(bool),\n    Slider(Slider),\n    Barrier,\n    Link,\n    Selectable,\n    Resize(ResizeEdge),\n    Button,\n    Toggle(bool),\n    Drag,\n    Field {\n        value: String,\n        font: Font,\n    },\n    Item,\n}",
+    "src": "scene.rs#L264-L281",
+    "members": []
+  },
+  {
+    "key": "enum-segmentkind",
+    "name": "SegmentKind",
+    "kind": "enum",
+    "module": "",
+    "code": "pub enum SegmentKind {\n    Text,\n    Space,\n    Tab,\n    LineBreak,\n    SoftHyphen,\n    ZeroWidthSpace,\n    NonBreakingSpace,\n    WordJoiner,\n}",
+    "src": "text.rs#L93-L102",
+    "members": []
+  },
+  {
+    "key": "enum-tabstep",
+    "name": "TabStep",
+    "kind": "enum",
+    "module": "",
+    "code": "pub enum TabStep<A> {\n    Focus(Option<A>),\n    Reveal {\n        scroll: A,\n        offset: f32,\n        target: A,\n    },\n    More {\n        scroll: A,\n        offset: f32,\n        reverse: bool,\n    },\n}",
+    "src": "focus.rs#L20-L32",
+    "members": []
+  },
+  {
+    "key": "enum-textmove",
+    "name": "TextMove",
+    "kind": "enum",
+    "module": "",
+    "code": "pub enum TextMove {\n    Previous,\n    Next,\n    Up,\n    Down,\n    LineStart,\n    LineEnd,\n    Start,\n    End,\n}",
+    "src": "selection.rs#L49-L58",
+    "members": []
+  },
+  {
+    "key": "enum-textrole",
+    "name": "TextRole",
+    "kind": "enum",
+    "module": "",
+    "code": "pub enum TextRole {\n    Body,\n    Heading,\n    Caption,\n    Code,\n}",
+    "src": "theme.rs#L11-L17",
+    "members": []
+  },
+  {
+    "key": "enum-track",
+    "name": "Track",
+    "kind": "enum",
+    "module": "",
+    "code": "pub enum Track {\n    Px(f32),\n    Flex(f32),\n}",
+    "src": "geometry.rs#L128-L131",
+    "members": []
+  },
+  {
+    "key": "enum-whitespace",
+    "name": "WhiteSpace",
+    "kind": "enum",
+    "module": "",
+    "code": "pub enum WhiteSpace {\n    Normal,\n    PreWrap,\n}",
+    "src": "text.rs#L17-L21",
+    "members": []
+  },
+  {
+    "key": "enum-wordbreak",
+    "name": "WordBreak",
+    "kind": "enum",
+    "module": "",
+    "code": "pub enum WordBreak {\n    Normal,\n    KeepAll,\n}",
+    "src": "text.rs#L23-L27",
+    "members": []
+  },
+  {
+    "key": "fn-button",
+    "name": "button",
+    "kind": "fn",
+    "module": "",
+    "code": "pub fn button<'a, A>(id: A, label: impl Into<String>) -> Element<'a, A>",
+    "src": "element.rs#L421-L435",
+    "members": []
+  },
+  {
+    "key": "fn-canvas",
+    "name": "canvas",
+    "kind": "fn",
+    "module": "",
+    "code": "pub fn canvas<'a, A>(\n    draw: impl Fn(&mut Scene<A>, Rect, Response) + 'a,\n) -> Element<'a, A>",
+    "src": "element.rs#L387-L389",
+    "members": []
+  },
+  {
+    "key": "fn-card",
+    "name": "card",
+    "kind": "fn",
+    "module": "",
+    "code": "pub fn card<'a, A>() -> Element<'a, A>",
+    "src": "element.rs#L333-L339",
+    "members": []
+  },
+  {
+    "key": "fn-checkbox",
+    "name": "checkbox",
+    "kind": "fn",
+    "module": "",
+    "code": "pub fn checkbox<'a, A: Clone + PartialEq>(\n    action: A,\n    on: bool,\n    label: impl Into<String>,\n) -> Element<'a, A>",
+    "src": "controls.rs#L91-L125",
+    "members": []
+  },
+  {
+    "key": "fn-clear_text_cache",
+    "name": "clear_text_cache",
+    "kind": "fn",
+    "module": "",
+    "code": "pub fn clear_text_cache()",
+    "src": "text.rs#L199-L201",
+    "members": []
+  },
+  {
+    "key": "fn-column",
+    "name": "column",
+    "kind": "fn",
+    "module": "",
+    "code": "pub fn column<'a, A>() -> Element<'a, A>",
+    "src": "element.rs#L328-L332",
+    "members": []
+  },
+  {
+    "key": "fn-component",
+    "name": "component",
+    "kind": "fn",
+    "module": "",
+    "code": "pub fn component<'a, A>(\n    build: impl Fn(&mut Scope<'_>) -> Element<'static, A> + 'a,\n) -> Element<'a, A>",
+    "src": "element.rs#L317-L324",
+    "members": []
+  },
+  {
+    "key": "fn-field",
+    "name": "field",
+    "kind": "fn",
+    "module": "",
+    "code": "pub fn field<'a, A>(\n    id: A,\n    value: impl Into<String>,\n    hint: impl Into<String>,\n    style: FieldStyle,\n) -> Element<'a, A>",
+    "src": "element.rs#L390-L401",
+    "members": []
+  },
+  {
+    "key": "fn-font",
+    "name": "font",
+    "kind": "fn",
+    "module": "",
+    "code": "pub fn font(size: f32) -> Font",
+    "src": "scene.rs#L82-L93",
+    "members": []
+  },
+  {
+    "key": "fn-grid",
+    "name": "grid",
+    "kind": "fn",
+    "module": "",
+    "code": "pub fn grid<'a, A>(columns: u16) -> Element<'a, A>",
+    "src": "element.rs#L340-L345",
+    "members": []
+  },
+  {
+    "key": "fn-input",
+    "name": "input",
+    "kind": "fn",
+    "module": "",
+    "code": "pub fn input<'a, A>(\n    id: A,\n    value: impl Into<String>,\n    hint: impl Into<String>,\n) -> Element<'a, A>",
+    "src": "element.rs#L403-L420",
+    "members": []
+  },
+  {
+    "key": "fn-picture",
+    "name": "picture",
+    "kind": "fn",
+    "module": "",
+    "code": "pub fn picture<'a, A>(image: &Image) -> Element<'a, A>",
+    "src": "element.rs#L379-L385",
+    "members": []
+  },
+  {
+    "key": "fn-progress",
+    "name": "progress",
+    "kind": "fn",
+    "module": "",
+    "code": "pub fn progress<'a, A: Clone + PartialEq>(value: f32) -> Element<'a, A>",
+    "src": "controls.rs#L126-L137",
+    "members": []
+  },
+  {
+    "key": "fn-pt",
+    "name": "pt",
+    "kind": "fn",
+    "module": "",
+    "code": "pub const fn pt(x: f32, y: f32) -> Point",
+    "src": "geometry.rs#L7-L9",
+    "members": []
+  },
+  {
+    "key": "fn-rect",
+    "name": "rect",
+    "kind": "fn",
+    "module": "",
+    "code": "pub const fn rect(x: f32, y: f32, w: f32, h: f32) -> Rect",
+    "src": "geometry.rs#L18-L20",
+    "members": []
+  },
+  {
+    "key": "fn-rgb",
+    "name": "rgb",
+    "kind": "fn",
+    "module": "",
+    "code": "pub const fn rgb(n: u32) -> Color",
+    "src": "scene.rs#L7-L9",
+    "members": []
+  },
+  {
+    "key": "fn-row",
+    "name": "row",
+    "kind": "fn",
+    "module": "",
+    "code": "pub fn row<'a, A>() -> Element<'a, A>",
+    "src": "element.rs#L312-L314",
+    "members": []
+  },
+  {
+    "key": "fn-segments",
+    "name": "segments",
+    "kind": "fn",
+    "module": "",
+    "code": "pub fn segments<'a, A: Clone + PartialEq, L: Into<String>>(\n    key: impl Hash,\n    options: impl IntoIterator<Item = (A, L)>,\n    selected: usize,\n) -> Element<'a, A>",
+    "src": "controls.rs#L138-L174",
+    "members": []
+  },
+  {
+    "key": "fn-set_locale",
+    "name": "set_locale",
+    "kind": "fn",
+    "module": "",
+    "code": "pub fn set_locale(v: &'static str)",
+    "src": "text.rs#L9-L11",
+    "members": []
+  },
+  {
+    "key": "fn-slider",
+    "name": "slider",
+    "kind": "fn",
+    "module": "",
+    "code": "pub fn slider<'a, A: Clone + PartialEq>(\n    action: A,\n    model: Slider,\n    label: impl Into<String>,\n) -> Element<'a, A>",
+    "src": "controls.rs#L58-L90",
+    "members": []
+  },
+  {
+    "key": "fn-space",
+    "name": "space",
+    "kind": "fn",
+    "module": "",
+    "code": "pub fn space<'a, A>() -> Element<'a, A>",
+    "src": "element.rs#L354-L356",
+    "members": []
+  },
+  {
+    "key": "fn-spacer",
+    "name": "spacer",
+    "kind": "fn",
+    "module": "",
+    "code": "pub fn spacer<'a, A>() -> Element<'a, A>",
+    "src": "element.rs#L357-L359",
+    "members": []
+  },
+  {
+    "key": "fn-stack",
+    "name": "stack",
+    "kind": "fn",
+    "module": "",
+    "code": "pub fn stack<'a, A>() -> Element<'a, A>",
+    "src": "element.rs#L347-L353",
+    "members": []
+  },
+  {
+    "key": "fn-text",
+    "name": "text",
+    "kind": "fn",
+    "module": "",
+    "code": "pub fn text<'a, A>(label: impl Into<String>) -> Element<'a, A>",
+    "src": "element.rs#L360-L378",
+    "members": []
+  },
+  {
+    "key": "fn-text_cache_stats",
+    "name": "text_cache_stats",
+    "kind": "fn",
+    "module": "",
+    "code": "pub fn text_cache_stats() -> TextCacheStats",
+    "src": "text.rs#L184-L198",
+    "members": []
+  },
+  {
+    "key": "fn-toggle",
+    "name": "toggle",
+    "kind": "fn",
+    "module": "",
+    "code": "pub fn toggle<'a, A>(\n    id: A,\n    on: bool,\n    label: impl Into<String>,\n) -> Element<'a, A>",
+    "src": "element.rs#L436-L441",
+    "members": []
+  },
+  {
+    "key": "fn-validation",
+    "name": "validation",
+    "kind": "fn",
+    "module": "",
+    "code": "pub fn validation<'a, A>(\n    field: Element<'a, A>,\n    issue: Option<impl Into<String>>,\n    ink: Color,\n) -> Element<'a, A>",
+    "src": "controls.rs#L175-L185",
+    "members": []
+  },
+  {
+    "key": "macro-col",
+    "name": "col",
+    "kind": "macro",
+    "module": "",
+    "code": "macro_rules! col {\n    ($($e:expr),* $(,)?) => { ... };\n}",
+    "src": "dsl.rs#L8-L10",
+    "members": []
+  },
+  {
+    "key": "macro-material",
+    "name": "material",
+    "kind": "macro",
+    "module": "",
+    "code": "macro_rules! material {\n    ($name:literal,$path:literal) => { ... };\n}",
+    "src": "shader.rs#L92-L99",
+    "members": []
+  },
+  {
+    "key": "macro-row",
+    "name": "row",
+    "kind": "macro",
+    "module": "",
+    "code": "macro_rules! row {\n    ($($e:expr),* $(,)?) => { ... };\n}",
+    "src": "dsl.rs#L4-L6",
+    "members": []
+  },
+  {
+    "key": "macro-stack",
+    "name": "stack",
+    "kind": "macro",
+    "module": "",
+    "code": "macro_rules! stack {\n    ($($e:expr),* $(,)?) => { ... };\n}",
+    "src": "dsl.rs#L12-L14",
+    "members": []
+  },
+  {
+    "key": "macro-ui",
+    "name": "ui",
+    "kind": "macro",
+    "module": "",
+    "code": "macro_rules! ui {\n    (@group Row) => { ... };\n    (@group Column) => { ... };\n    (@group Card) => { ... };\n    (@group Stack) => { ... };\n    (@group Grid) => { ... };\n    (@leaf Text($($args:tt)*)) => { ... };\n    (@leaf Image($($args:tt)*)) => { ... };\n    (@leaf Space($($args:tt)*)) => { ... };\n    (@leaf Spacer($($args:tt)*)) => { ... };\n    (@leaf Canvas($($args:tt)*)) => { ... };\n    (@leaf Component($($args:tt)*)) => { ... };\n    (@leaf Field($($args:tt)*)) => { ... };\n    (@leaf Input($($args:tt)*)) => { ... };\n    (@leaf Button($($args:tt)*)) => { ... };\n    (@leaf Toggle($($args:tt)*)) => { ... };\n    (@leaf Slider($($args:tt)*)) => { ... };\n    (@leaf Checkbox($($args:tt)*)) => { ... };\n    (@leaf Progress($($args:tt)*)) => { ... };\n    (@leaf $fn:ident($($args:tt)*)) => { ... };\n    (@kids $base:expr;) => { ... };\n    (@kids $base:expr; , $($tail:tt)*) => { ... };\n    (@kids $base:expr; ($child:expr) $($tail:tt)*) => { ... };\n    (@kids $base:expr; $kind:ident($($args:tt)*) {$($kids:tt)*} $($tail:tt)*) => { ... };\n    (@kids $base:expr; $kind:ident($($args:tt)*) $($tail:tt)*) => { ... };\n    (@leaf_mod $base:expr; $child:expr; . $method:ident($($params:tt)*) $($tail:tt)*) => { ... };\n    (@leaf_mod $base:expr; $child:expr; $($tail:tt)*) => { ... };\n    ($kind:ident($($name:ident : $value:expr),* $(,)?) {$($kids:tt)*}) => { ... };\n}",
+    "src": "dsl.rs#L16-L56",
+    "members": []
+  },
+  {
+    "key": "struct-anchorrow",
+    "name": "AnchorRow",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct AnchorRow<K> {\n    pub key: K,\n    pub offset: f32,\n    /* private fields */\n}",
+    "src": "list.rs#L8-L12",
+    "members": []
+  },
+  {
+    "key": "struct-boundsmotion",
+    "name": "BoundsMotion",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct BoundsMotion(/* private fields */);",
+    "src": "motion.rs#L52",
+    "members": [
+      {
+        "name": "new",
+        "code": "pub fn new(r: Rect) -> Self",
+        "src": "motion.rs#L54-L56"
+      },
+      {
+        "name": "update",
+        "code": "pub fn update(&mut self, to: Rect, seconds: f32, reduced_motion: bool) -> Rect",
+        "src": "motion.rs#L57-L69"
+      },
+      {
+        "name": "resize",
+        "code": "pub fn resize(&mut self, to: Rect, elapsed: f32, reduced_motion: bool) -> Rect",
+        "src": "motion.rs#L72-L84",
+        "note": "Animate a shell without applying time accumulated during inactivity. When the user reverses a transition, don’t glide in the old direction."
+      },
+      {
+        "name": "resize_pixels",
+        "code": "pub fn resize_pixels(\n    &mut self,\n    to: Rect,\n    elapsed: f32,\n    scale: f32,\n    reduced_motion: bool,\n) -> Rect",
+        "src": "motion.rs#L87-L102",
+        "note": "For a native surface a subpixel tail should not keep the render loop running once the destination pixels are already on screen."
+      },
+      {
+        "name": "active",
+        "code": "pub fn active(&self) -> bool",
+        "src": "motion.rs#L103-L105"
+      }
+    ]
+  },
+  {
+    "key": "struct-buttonstyle",
+    "name": "ButtonStyle",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct ButtonStyle {\n    pub bg: Color,\n    pub fg: Color,\n    pub radius: f32,\n    pub font: Font,\n}",
+    "src": "scene.rs#L729-L734",
+    "members": [
+      {
+        "name": "pill",
+        "code": "pub fn pill(bg: Color, fg: Color) -> Self",
+        "src": "scene.rs#L736-L743"
+      }
+    ]
+  },
+  {
+    "key": "struct-camera",
+    "name": "Camera",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct Camera {\n    pub center: Point,\n    pub zoom: f32,\n    pub roll: f32,\n    pub focal: f32,\n}",
+    "src": "animation.rs#L276-L281",
+    "members": [
+      {
+        "name": "new",
+        "code": "pub fn new(center: Point) -> Self",
+        "src": "animation.rs#L283-L290"
+      },
+      {
+        "name": "matrix",
+        "code": "pub fn matrix(self, viewport: Rect, z: f32) -> Option<Transform>",
+        "src": "animation.rs#L291-L303"
+      },
+      {
+        "name": "project",
+        "code": "pub fn project(self, viewport: Rect, p: [f32; 3]) -> Option<Point>",
+        "src": "animation.rs#L304-L306"
+      }
+    ]
+  },
+  {
+    "key": "struct-cancellation",
+    "name": "Cancellation",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct Cancellation(/* private fields */);",
+    "src": "jobs.rs#L19",
+    "members": [
+      {
+        "name": "is_cancelled",
+        "code": "pub fn is_cancelled(&self) -> bool",
+        "src": "jobs.rs#L21-L23"
+      }
+    ]
+  },
+  {
+    "key": "struct-clip",
+    "name": "Clip",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct Clip<T> { /* private fields */ }",
+    "src": "animation.rs#L116-L118",
+    "members": [
+      {
+        "name": "new",
+        "code": "pub fn new(value: T) -> Self",
+        "src": "animation.rs#L120-L128"
+      },
+      {
+        "name": "duration",
+        "code": "pub fn duration(&self) -> f32",
+        "src": "animation.rs#L129-L131"
+      },
+      {
+        "name": "to",
+        "code": "pub fn to(self, duration: f32, value: T, ease: Ease) -> Self",
+        "src": "animation.rs#L132-L136"
+      },
+      {
+        "name": "hold",
+        "code": "pub fn hold(self, seconds: f32) -> Self",
+        "src": "animation.rs#L137-L140"
+      },
+      {
+        "name": "at",
+        "code": "pub fn at(&self, time: f32) -> T",
+        "src": "animation.rs#L141-L150"
+      },
+      {
+        "name": "looped",
+        "code": "pub fn looped(&self, time: f32, alternate: bool) -> T",
+        "src": "animation.rs#L151-L162"
+      }
+    ]
+  },
+  {
+    "key": "struct-color",
+    "name": "Color",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct Color(pub u8, pub u8, pub u8, pub u8);",
+    "src": "scene.rs#L6",
+    "members": [
+      {
+        "name": "hex",
+        "code": "pub fn hex(s: &str) -> Option<Self>",
+        "src": "scene.rs#L12-L17"
+      },
+      {
+        "name": "alpha",
+        "code": "pub fn alpha(self, a: f32) -> Self",
+        "src": "scene.rs#L18-L25"
+      },
+      {
+        "name": "blend",
+        "code": "pub fn blend(self, to: Self, t: f32) -> Self",
+        "src": "scene.rs#L26-L34"
+      },
+      {
+        "name": "luminance",
+        "code": "pub fn luminance(self) -> f32",
+        "src": "scene.rs#L35-L45"
+      },
+      {
+        "name": "contrast",
+        "code": "pub fn contrast(self, other: Self) -> f32",
+        "src": "scene.rs#L46-L50"
+      }
+    ]
+  },
+  {
+    "key": "struct-constraints",
+    "name": "Constraints",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct Constraints {\n    pub width: Option<f32>,\n    pub height: Option<f32>,\n}",
+    "src": "component.rs#L56-L59",
+    "members": []
+  },
+  {
+    "key": "struct-cue",
+    "name": "Cue",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct Cue(pub f32);",
+    "src": "animation.rs#L166",
+    "members": [
+      {
+        "name": "after",
+        "code": "pub fn after(self, delay: f32) -> Self",
+        "src": "animation.rs#L168-L170"
+      },
+      {
+        "name": "speed",
+        "code": "pub fn speed(self, rate: f32) -> Self",
+        "src": "animation.rs#L171-L173"
+      },
+      {
+        "name": "stagger",
+        "code": "pub fn stagger(self, index: usize, spacing: f32) -> Self",
+        "src": "animation.rs#L174-L176"
+      },
+      {
+        "name": "progress",
+        "code": "pub fn progress(self, duration: f32, ease: Ease) -> f32",
+        "src": "animation.rs#L177-L179"
+      },
+      {
+        "name": "sample",
+        "code": "pub fn sample<T: Interpolate>(self, clip: &Clip<T>) -> T",
+        "src": "animation.rs#L180-L182"
+      },
+      {
+        "name": "envelope",
+        "code": "pub fn envelope(self, fade_in: f32, hold: f32, fade_out: f32) -> f32",
+        "src": "animation.rs#L183-L186"
+      }
+    ]
+  },
+  {
+    "key": "struct-damage",
+    "name": "Damage",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct Damage { /* private fields */ }",
+    "src": "damage.rs#L12-L15",
+    "members": [
+      {
+        "name": "full",
+        "code": "pub fn full(bounds: Rect) -> Self",
+        "src": "damage.rs#L17-L21"
+      },
+      {
+        "name": "regions",
+        "code": "pub fn regions(&self) -> &[Rect]",
+        "src": "damage.rs#L22-L24"
+      },
+      {
+        "name": "is_empty",
+        "code": "pub fn is_empty(&self) -> bool",
+        "src": "damage.rs#L25-L27"
+      },
+      {
+        "name": "bounds",
+        "code": "pub fn bounds(&self) -> Option<Rect>",
+        "src": "damage.rs#L28-L30"
+      },
+      {
+        "name": "area",
+        "code": "pub fn area(&self) -> f32",
+        "src": "damage.rs#L31-L33"
+      }
+    ]
+  },
+  {
+    "key": "struct-element",
+    "name": "Element",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct Element<'a, A> { /* private fields */ }",
+    "src": "element.rs#L230-L265",
+    "members": [
+      {
+        "name": "child",
+        "code": "pub fn child(self, child: Self) -> Self",
+        "src": "element.rs#L444-L451"
+      },
+      {
+        "name": "children",
+        "code": "pub fn children(self, list: impl IntoIterator<Item = Self>) -> Self",
+        "src": "element.rs#L452-L457"
+      },
+      {
+        "name": "maybe",
+        "code": "pub fn maybe(self, child: Option<Self>) -> Self",
+        "src": "element.rs#L458-L463"
+      },
+      {
+        "name": "when",
+        "code": "pub fn when(self, condition: bool, change: impl FnOnce(Self) -> Self) -> Self",
+        "src": "element.rs#L464-L470"
+      },
+      {
+        "name": "key",
+        "code": "pub fn key(self, value: impl Hash) -> Self",
+        "src": "element.rs#L471-L474"
+      },
+      {
+        "name": "named",
+        "code": "pub fn named(self, name: &'static str) -> Self",
+        "src": "element.rs#L482-L485"
+      },
+      {
+        "name": "constraints",
+        "code": "pub fn constraints(self, change: impl FnOnce(&mut Style)) -> Self",
+        "src": "element.rs#L487-L490",
+        "note": "Full access to the constraint solver for advanced layouts."
+      },
+      {
+        "name": "width",
+        "code": "pub fn width(self, v: f32) -> Self",
+        "src": "element.rs#L491-L494"
+      },
+      {
+        "name": "height",
+        "code": "pub fn height(self, v: f32) -> Self",
+        "src": "element.rs#L495-L498"
+      },
+      {
+        "name": "min_width",
+        "code": "pub fn min_width(self, v: f32) -> Self",
+        "src": "element.rs#L499-L502"
+      },
+      {
+        "name": "min_height",
+        "code": "pub fn min_height(self, v: f32) -> Self",
+        "src": "element.rs#L503-L507"
+      },
+      {
+        "name": "max_width",
+        "code": "pub fn max_width(self, v: f32) -> Self",
+        "src": "element.rs#L508-L511"
+      },
+      {
+        "name": "max_height",
+        "code": "pub fn max_height(self, v: f32) -> Self",
+        "src": "element.rs#L512-L515"
+      },
+      {
+        "name": "size",
+        "code": "pub fn size(self, w: f32, h: f32) -> Self",
+        "src": "element.rs#L516-L518"
+      },
+      {
+        "name": "square",
+        "code": "pub fn square(self, n: f32) -> Self",
+        "src": "element.rs#L519-L521"
+      },
+      {
+        "name": "aspect",
+        "code": "pub fn aspect(self, n: f32) -> Self",
+        "src": "element.rs#L522-L525"
+      },
+      {
+        "name": "fraction",
+        "code": "pub fn fraction(self, x: f32, y: f32) -> Self",
+        "src": "element.rs#L526-L532"
+      },
+      {
+        "name": "fill_width",
+        "code": "pub fn fill_width(self) -> Self",
+        "src": "element.rs#L533-L536"
+      },
+      {
+        "name": "flex",
+        "code": "pub fn flex(self, n: f32) -> Self",
+        "src": "element.rs#L537-L540"
+      },
+      {
+        "name": "grow",
+        "code": "pub fn grow(self, n: f32) -> Self",
+        "src": "element.rs#L541-L544"
+      },
+      {
+        "name": "shrink",
+        "code": "pub fn shrink(self, n: f32) -> Self",
+        "src": "element.rs#L545-L548"
+      },
+      {
+        "name": "gap",
+        "code": "pub fn gap(self, gap: f32) -> Self",
+        "src": "element.rs#L549-L551"
+      },
+      {
+        "name": "gaps",
+        "code": "pub fn gaps(self, x: f32, y: f32) -> Self",
+        "src": "element.rs#L552-L558"
+      },
+      {
+        "name": "align",
+        "code": "pub fn align(self, v: Cross) -> Self",
+        "src": "element.rs#L559-L562"
+      },
+      {
+        "name": "align_self",
+        "code": "pub fn align_self(self, v: Cross) -> Self",
+        "src": "element.rs#L563-L566"
+      },
+      {
+        "name": "justify",
+        "code": "pub fn justify(self, v: Pack) -> Self",
+        "src": "element.rs#L567-L570"
+      },
+      {
+        "name": "center",
+        "code": "pub fn center(self) -> Self",
+        "src": "element.rs#L571-L573"
+      },
+      {
+        "name": "padding",
+        "code": "pub fn padding(self, v: impl Into<Insets>) -> Self",
+        "src": "element.rs#L574-L584"
+      },
+      {
+        "name": "margin",
+        "code": "pub fn margin(self, v: impl Into<Insets>) -> Self",
+        "src": "element.rs#L585-L594"
+      },
+      {
+        "name": "pin",
+        "code": "pub fn pin(self, x: f32, y: f32) -> Self",
+        "src": "element.rs#L595-L600"
+      },
+      {
+        "name": "span",
+        "code": "pub fn span(self, cols: u16, rows: u16) -> Self",
+        "src": "element.rs#L601-L605"
+      },
+      {
+        "name": "columns",
+        "code": "pub fn columns(self, n: u16) -> Self",
+        "src": "element.rs#L606-L609"
+      },
+      {
+        "name": "font",
+        "code": "pub fn font(self, font: Font) -> Self",
+        "src": "element.rs#L610-L617"
+      },
+      {
+        "name": "text_size",
+        "code": "pub fn text_size(self, size: f32) -> Self",
+        "src": "element.rs#L618-L625"
+      },
+      {
+        "name": "bold",
+        "code": "pub fn bold(self) -> Self",
+        "src": "element.rs#L626-L633"
+      },
+      {
+        "name": "medium",
+        "code": "pub fn medium(self) -> Self",
+        "src": "element.rs#L634-L641"
+      },
+      {
+        "name": "wrap",
+        "code": "pub fn wrap(self) -> Self",
+        "src": "element.rs#L642-L650"
+      },
+      {
+        "name": "lines",
+        "code": "pub fn lines(self, n: usize) -> Self",
+        "src": "element.rs#L651-L658"
+      },
+      {
+        "name": "line_height",
+        "code": "pub fn line_height(self, h: f32) -> Self",
+        "src": "element.rs#L659-L665"
+      },
+      {
+        "name": "palette",
+        "code": "pub fn palette(self, v: Palette) -> Self",
+        "src": "element.rs#L666-L669"
+      },
+      {
+        "name": "theme",
+        "code": "pub fn theme(self, v: impl Into<Theme>) -> Self",
+        "src": "element.rs#L670-L673"
+      },
+      {
+        "name": "class",
+        "code": "pub fn class(self, v: &'static str) -> Self",
+        "src": "element.rs#L674-L677"
+      },
+      {
+        "name": "typography",
+        "code": "pub fn typography(self, role: TextRole) -> Self",
+        "src": "element.rs#L678-L684"
+      },
+      {
+        "name": "heading",
+        "code": "pub fn heading(self) -> Self",
+        "src": "element.rs#L685-L687"
+      },
+      {
+        "name": "caption",
+        "code": "pub fn caption(self) -> Self",
+        "src": "element.rs#L688-L690"
+      },
+      {
+        "name": "code",
+        "code": "pub fn code(self) -> Self",
+        "src": "element.rs#L691-L693"
+      },
+      {
+        "name": "secondary",
+        "code": "pub fn secondary(self) -> Self",
+        "src": "element.rs#L712-L715"
+      },
+      {
+        "name": "accent",
+        "code": "pub fn accent(self) -> Self",
+        "src": "element.rs#L716-L719"
+      },
+      {
+        "name": "ink",
+        "code": "pub fn ink(self, c: Color) -> Self",
+        "src": "element.rs#L720-L723"
+      },
+      {
+        "name": "surface",
+        "code": "pub fn surface(self) -> Self",
+        "src": "element.rs#L724-L727"
+      },
+      {
+        "name": "background",
+        "code": "pub fn background(self, c: impl Into<Fill>) -> Self",
+        "src": "element.rs#L728-L731"
+      },
+      {
+        "name": "material",
+        "code": "pub fn material(self, shader: Shader) -> Self",
+        "src": "element.rs#L734-L737",
+        "note": "Add a material between this component’s background and children. Layout, corner radius, theme, focus and interactions stay intact."
+      },
+      {
+        "name": "gradient",
+        "code": "pub fn gradient(self, a: Color, b: Color) -> Self",
+        "src": "element.rs#L738-L741"
+      },
+      {
+        "name": "border",
+        "code": "pub fn border(self, c: Color, width: f32) -> Self",
+        "src": "element.rs#L742-L745"
+      },
+      {
+        "name": "shadow",
+        "code": "pub fn shadow(self, color: Color, blur: f32, lift: f32) -> Self",
+        "src": "element.rs#L746-L749"
+      },
+      {
+        "name": "radius",
+        "code": "pub fn radius(self, n: f32) -> Self",
+        "src": "element.rs#L750-L754"
+      },
+      {
+        "name": "default_radius",
+        "code": "pub fn default_radius(self, n: f32) -> Self",
+        "src": "element.rs#L756-L761",
+        "note": "Set a shape fallback that a theme can override, for library components."
+      },
+      {
+        "name": "opacity",
+        "code": "pub fn opacity(self, n: f32) -> Self",
+        "src": "element.rs#L762-L765"
+      },
+      {
+        "name": "transform",
+        "code": "pub fn transform(self, v: Transform) -> Self",
+        "src": "element.rs#L766-L769"
+      },
+      {
+        "name": "rotate",
+        "code": "pub fn rotate(self, radians: f32) -> Self",
+        "src": "element.rs#L770-L772"
+      },
+      {
+        "name": "popup",
+        "code": "pub fn popup(self, p: Popup<A>) -> Self",
+        "src": "element.rs#L775-L778",
+        "note": "Float content in window space, even if the anchor lives in a clipped or transformed container. Omit the popup to close it."
+      },
+      {
+        "name": "tooltip",
+        "code": "pub fn tooltip(self, label: impl Into<String>) -> Self",
+        "src": "element.rs#L779-L781"
+      },
+      {
+        "name": "image_fit",
+        "code": "pub fn image_fit(self, mode: ImageFit) -> Self",
+        "src": "element.rs#L782-L787"
+      },
+      {
+        "name": "image_position",
+        "code": "pub fn image_position(self, x: f32, y: f32) -> Self",
+        "src": "element.rs#L789-L794",
+        "note": "Fractional alignment of a crop or of the picture inside a larger box."
+      },
+      {
+        "name": "clip",
+        "code": "pub fn clip(self) -> Self",
+        "src": "element.rs#L795-L798"
+      },
+      {
+        "name": "scroll",
+        "code": "pub fn scroll(self, id: A, offset: f32) -> Self",
+        "src": "element.rs#L799-L807"
+      },
+      {
+        "name": "scroll_gutter",
+        "code": "pub fn scroll_gutter(self, width: f32) -> Self",
+        "src": "element.rs#L810-L814",
+        "note": "Reserve a stable lane for a vertical scrollbar so the thumb cannot overlap text or the pointer target of a trailing control."
+      },
+      {
+        "name": "thumb",
+        "code": "pub fn thumb(self, c: Color) -> Self",
+        "src": "element.rs#L815-L820"
+      },
+      {
+        "name": "action",
+        "code": "pub fn action(self, id: A, role: Role, label: impl Into<String>) -> Self",
+        "src": "element.rs#L821-L828"
+      },
+      {
+        "name": "selectable",
+        "code": "pub fn selectable(self, id: A) -> Self",
+        "src": "element.rs#L830-L836",
+        "note": "Opt a text element into drag selection, keyboard navigation and copy."
+      },
+      {
+        "name": "on_click",
+        "code": "pub fn on_click(self, id: A, label: impl Into<String>) -> Self",
+        "src": "element.rs#L837-L839"
+      },
+      {
+        "name": "drag",
+        "code": "pub fn drag(self, id: A, label: impl Into<String>) -> Self",
+        "src": "element.rs#L840-L842"
+      },
+      {
+        "name": "enabled",
+        "code": "pub fn enabled(self, v: bool) -> Self",
+        "src": "element.rs#L843-L846"
+      },
+      {
+        "name": "hover",
+        "code": "pub fn hover(self, c: Color) -> Self",
+        "src": "element.rs#L847-L850"
+      },
+      {
+        "name": "pressed",
+        "code": "pub fn pressed(self, c: Color) -> Self",
+        "src": "element.rs#L851-L854"
+      },
+      {
+        "name": "hover_scale",
+        "code": "pub fn hover_scale(self, v: f32) -> Self",
+        "src": "element.rs#L855-L858"
+      },
+      {
+        "name": "press_scale",
+        "code": "pub fn press_scale(self, v: f32) -> Self",
+        "src": "element.rs#L859-L862"
+      },
+      {
+        "name": "switch_colors",
+        "code": "pub fn switch_colors(self, off: Color, on: Color) -> Self",
+        "src": "element.rs#L863-L868"
+      },
+      {
+        "name": "spring",
+        "code": "pub fn spring(self, frequency: f32) -> Self",
+        "src": "element.rs#L869-L873"
+      },
+      {
+        "name": "indicator",
+        "code": "pub fn indicator(\n    self,\n    selected: usize,\n    draw: impl Fn(&mut Scene<A>, Rect) + 'a,\n) -> Self",
+        "src": "element.rs#L877-L882",
+        "note": "Paint behind the selected child of a row, column, stack or grid. Animate only the selection. Positions come from this frame’s solved geometry, so scrolling, moving and resizing do not dislodge the mark."
+      },
+      {
+        "name": "matched",
+        "code": "pub fn matched(self, id: impl Hash) -> Self",
+        "src": "element.rs#L884-L887",
+        "note": "Match geometry across separate parts of a view by a stable identity."
+      },
+      {
+        "name": "animate_color",
+        "code": "pub fn animate_color(self) -> Self",
+        "src": "element.rs#L888-L891"
+      },
+      {
+        "name": "bounds",
+        "code": "pub fn bounds(&self) -> Rect",
+        "src": "element.rs#L892-L894"
+      },
+      {
+        "name": "parts",
+        "code": "pub fn parts(&self) -> &[Self]",
+        "src": "element.rs#L895-L897"
+      },
+      {
+        "name": "view_port",
+        "code": "pub fn view_port(&self) -> Option<Viewport>",
+        "src": "element.rs#L898-L902"
+      },
+      {
+        "name": "by_key",
+        "code": "pub fn by_key(&self, key: impl Hash) -> Option<Rect>",
+        "src": "element.rs#L903-L912"
+      },
+      {
+        "name": "inspect",
+        "code": "pub fn inspect(&self, visit: impl FnMut(Inspect))",
+        "src": "element.rs#L913-L927"
+      },
+      {
+        "name": "draw",
+        "code": "pub fn draw(&self, scene: &mut Scene<A>, at: Point)",
+        "src": "element.rs#L940-L943",
+        "note": "Draw an already arranged tree. ‘at’ is the origin of the root in the scene."
+      }
+    ]
+  },
+  {
+    "key": "struct-exclusion",
+    "name": "Exclusion",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct Exclusion {\n    pub size: Point,\n    pub top: f32,\n    pub align: Align,\n    pub gap: f32,\n    pub progress: f32,\n    pub contour: Contour,\n    pub fraction: f32,\n    pub offset: f32,\n}",
+    "src": "rich.rs#L59-L68",
+    "members": [
+      {
+        "name": "new",
+        "code": "pub fn new(align: Align, top: f32, w: f32, h: f32) -> Self",
+        "src": "rich.rs#L70-L81"
+      },
+      {
+        "name": "progress",
+        "code": "pub fn progress(self, p: f32) -> Self",
+        "src": "rich.rs#L82-L85"
+      },
+      {
+        "name": "ellipse",
+        "code": "pub fn ellipse(self) -> Self",
+        "src": "rich.rs#L86-L89"
+      },
+      {
+        "name": "silhouette",
+        "code": "pub fn silhouette(self, s: Silhouette) -> Self",
+        "src": "rich.rs#L90-L93"
+      },
+      {
+        "name": "path",
+        "code": "pub fn path(self, path: &Path) -> Self",
+        "src": "rich.rs#L94-L100"
+      },
+      {
+        "name": "gap",
+        "code": "pub fn gap(self, p: f32) -> Self",
+        "src": "rich.rs#L101-L104"
+      },
+      {
+        "name": "offset",
+        "code": "pub fn offset(self, p: f32) -> Self",
+        "src": "rich.rs#L105-L108"
+      },
+      {
+        "name": "max_fraction",
+        "code": "pub fn max_fraction(self, f: f32) -> Self",
+        "src": "rich.rs#L109-L112"
+      },
+      {
+        "name": "bounds",
+        "code": "pub fn bounds(&self, width: f32) -> Rect",
+        "src": "rich.rs#L113-L122"
+      }
+    ]
+  },
+  {
+    "key": "struct-fieldstyle",
+    "name": "FieldStyle",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct FieldStyle {\n    pub bg: Color,\n    pub ink: Color,\n    pub hint: Color,\n    pub border: Color,\n    pub font: Font,\n    pub radius: f32,\n}",
+    "src": "scene.rs#L746-L753",
+    "members": []
+  },
+  {
+    "key": "struct-font",
+    "name": "Font",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct Font {\n    pub family: &'static str,\n    pub locale: &'static str,\n    pub letter_spacing: f32,\n    pub rtl: bool,\n    pub size: f32,\n    pub weight: u16,\n    pub align: Align,\n    pub wrap: bool,\n}",
+    "src": "scene.rs#L72-L81",
+    "members": [
+      {
+        "name": "letter_spacing",
+        "code": "pub fn letter_spacing(self, spacing: f32) -> Self",
+        "src": "scene.rs#L95-L98"
+      },
+      {
+        "name": "locale",
+        "code": "pub fn locale(self, locale: &'static str) -> Self",
+        "src": "scene.rs#L99-L102"
+      },
+      {
+        "name": "rtl",
+        "code": "pub fn rtl(self) -> Self",
+        "src": "scene.rs#L103-L106"
+      },
+      {
+        "name": "bold",
+        "code": "pub fn bold(self) -> Self",
+        "src": "scene.rs#L107-L110"
+      },
+      {
+        "name": "medium",
+        "code": "pub fn medium(self) -> Self",
+        "src": "scene.rs#L111-L114"
+      },
+      {
+        "name": "center",
+        "code": "pub fn center(self) -> Self",
+        "src": "scene.rs#L115-L118"
+      },
+      {
+        "name": "end",
+        "code": "pub fn end(self) -> Self",
+        "src": "scene.rs#L119-L122"
+      },
+      {
+        "name": "wrap",
+        "code": "pub fn wrap(self) -> Self",
+        "src": "scene.rs#L123-L126"
+      },
+      {
+        "name": "family",
+        "code": "pub fn family(self, name: &'static str) -> Self",
+        "src": "scene.rs#L127-L130"
+      }
+    ]
+  },
+  {
+    "key": "struct-fragment",
+    "name": "Fragment",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct Fragment {\n    pub hyphenated: bool,\n    pub item: usize,\n    pub bytes: Range<usize>,\n    pub bounds: Rect,\n    pub gap_before: f32,\n    pub gap_item: Option<usize>,\n}",
+    "src": "rich.rs#L188-L195",
+    "members": []
+  },
+  {
+    "key": "struct-glyph",
+    "name": "Glyph",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct Glyph {\n    pub index: usize,\n    pub count: usize,\n    pub bounds: Rect,\n}",
+    "src": "kinetic.rs#L5-L9",
+    "members": []
+  },
+  {
+    "key": "struct-handler",
+    "name": "Handler",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct Handler { /* private fields */ }",
+    "src": "handlers.rs#L23-L26",
+    "members": [
+      {
+        "name": "new",
+        "code": "pub fn new(id: impl Hash, callback: impl Fn(Interaction) + 'static) -> Self",
+        "src": "handlers.rs#L28-L33"
+      },
+      {
+        "name": "click",
+        "code": "pub fn click(id: impl Hash, f: impl Fn() + 'static) -> Self",
+        "src": "handlers.rs#L34-L40"
+      },
+      {
+        "name": "dispatch",
+        "code": "pub fn dispatch(&self, event: Interaction)",
+        "src": "handlers.rs#L41-L43"
+      }
+    ]
+  },
+  {
+    "key": "struct-hit",
+    "name": "Hit",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct Hit<A> {\n    pub id: A,\n    pub bounds: Rect,\n    pub local: Rect,\n    pub transform: Transform,\n    pub clip: Rect,\n    pub radius: f32,\n    pub focus_ink: Color,\n    pub role: Role,\n    pub label: String,\n    pub description: Option<Rc<str>>,\n    /* private fields */\n}",
+    "src": "scene.rs#L283-L296",
+    "members": [
+      {
+        "name": "contains",
+        "code": "pub fn contains(&self, p: Point) -> bool",
+        "src": "scene.rs#L298-L312"
+      }
+    ]
+  },
+  {
+    "key": "struct-image",
+    "name": "Image",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct Image {\n    pub width: u32,\n    pub height: u32,\n    pub nearest: bool,\n    /* private fields */\n}",
+    "src": "scene.rs#L135-L142",
+    "members": [
+      {
+        "name": "rgba",
+        "code": "pub fn rgba(width: u32, height: u32, rgba: Vec<u8>) -> Option<Self>",
+        "src": "scene.rs#L154-L176"
+      },
+      {
+        "name": "source_rect",
+        "code": "pub fn source_rect(&self) -> Rect",
+        "src": "scene.rs#L177-L180"
+      },
+      {
+        "name": "corner_radius",
+        "code": "pub fn corner_radius(&self) -> f32",
+        "src": "scene.rs#L181-L183"
+      },
+      {
+        "name": "nearest",
+        "code": "pub fn nearest(self) -> Self",
+        "src": "scene.rs#L184-L187"
+      },
+      {
+        "name": "decode",
+        "code": "pub fn decode(bytes: &[u8]) -> Result<Self>",
+        "src": "win/decode.rs#L29-L31",
+        "note": "Decode the first frame using a codec installed on Windows. Input is limited to 64 MiB and the resulting bitmap to 32 megapixels (binary)."
+      },
+      {
+        "name": "decode_thumbnail",
+        "code": "pub fn decode_thumbnail(bytes: &[u8], max_edge: u32) -> Result<Self>",
+        "src": "win/decode.rs#L34-L93",
+        "note": "Fit inside max_edge x max_edge, preserving aspect ratio. Pixels are premultiplied exactly once by WIC. Safe to call inside Scope::resource."
+      },
+      {
+        "name": "load",
+        "code": "pub fn load(path: impl AsRef<Path>) -> Result<Self>",
+        "src": "win/decode.rs#L94-L96"
+      },
+      {
+        "name": "load_thumbnail",
+        "code": "pub fn load_thumbnail(path: impl AsRef<Path>, max_edge: u32) -> Result<Self>",
+        "src": "win/decode.rs#L97-L103"
+      }
+    ]
+  },
+  {
+    "key": "struct-imageplacement",
+    "name": "ImagePlacement",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct ImagePlacement {\n    pub source: Rect,\n    pub destination: Rect,\n}",
+    "src": "image.rs#L18-L21",
+    "members": []
+  },
+  {
+    "key": "struct-inlinecursor",
+    "name": "InlineCursor",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct InlineCursor { /* private fields */ }",
+    "src": "rich.rs#L170-L173",
+    "members": [
+      {
+        "name": "finished",
+        "code": "pub fn finished(&self) -> bool",
+        "src": "rich.rs#L175-L177"
+      }
+    ]
+  },
+  {
+    "key": "struct-inlinelayout",
+    "name": "InlineLayout",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct InlineLayout { /* private fields */ }",
+    "src": "rich.rs#L217-L223",
+    "members": [
+      {
+        "name": "natural_width",
+        "code": "pub fn natural_width(&self) -> f32",
+        "src": "rich.rs#L225-L227"
+      },
+      {
+        "name": "min_width",
+        "code": "pub fn min_width(&self) -> f32",
+        "src": "rich.rs#L228-L230"
+      },
+      {
+        "name": "leading",
+        "code": "pub fn leading(&self) -> f32",
+        "src": "rich.rs#L233-L235",
+        "note": "Minimum row height. Individual rows can be taller to fit a large span or inline object. InlineLine::region carries the actual height."
+      },
+      {
+        "name": "tallest_line",
+        "code": "pub fn tallest_line(&self) -> f32",
+        "src": "rich.rs#L236-L238"
+      },
+      {
+        "name": "materialize",
+        "code": "pub fn materialize(&self, f: &Fragment) -> Option<&str>",
+        "src": "rich.rs#L242-L250"
+      },
+      {
+        "name": "display_fragment",
+        "code": "pub fn display_fragment(&self, f: &Fragment) -> Option<Cow<'_, str>>",
+        "src": "rich.rs#L253-L261",
+        "note": "Materialize the painted string while retaining byte offsets into the unmodified span in Fragment::bytes."
+      },
+      {
+        "name": "next_line",
+        "code": "pub fn next_line(\n    &self,\n    cursor: &mut InlineCursor,\n    width: f32,\n) -> Option<InlineLine>",
+        "src": "rich.rs#L262-L345"
+      },
+      {
+        "name": "walk",
+        "code": "pub fn walk(&self, width: f32, visit: impl FnMut(&InlineLine)) -> TextMetrics",
+        "src": "rich.rs#L348-L360",
+        "note": "Emit one or several runs per y-band, excluding all intersecting intervals. No sorting or scratch buffers are required for simple floats."
+      },
+      {
+        "name": "columns",
+        "code": "pub fn columns(\n    &self,\n    cursor: &mut InlineCursor,\n    frame: Rect,\n    regions: &[Rect],\n    visit: impl FnMut(&InlineLine),\n)",
+        "src": "rich.rs#L364-L380",
+        "note": "Flow across regions on one page, in the supplied order. Regions and emitted line boxes use page coordinates. Floats are relative to the frame and may straddle a gutter. Resume the cursor on the next page."
+      },
+      {
+        "name": "balance_columns",
+        "code": "pub fn balance_columns(\n    &self,\n    cursor: InlineCursor,\n    frame: Rect,\n    columns: &mut [Rect],\n) -> bool",
+        "src": "rich.rs#L384-L425",
+        "note": "Find the shortest common column height that fits all remaining fragments, preserving individual height limits. No new buffers or shaping passes. Returns false without modifying the page if it overflows."
+      },
+      {
+        "name": "measure",
+        "code": "pub fn measure(&self, width: f32) -> TextMetrics",
+        "src": "rich.rs#L566-L568"
+      },
+      {
+        "name": "fragments",
+        "code": "pub fn fragments(&self, line: &InlineLine, visit: impl FnMut(Fragment))",
+        "src": "rich.rs#L571-L674",
+        "note": "Return the individual color/link/image fragments of a line, and the source ownership of inter-word gaps. Cursive scripts stay in runs."
+      }
+    ]
+  },
+  {
+    "key": "struct-inlineline",
+    "name": "InlineLine",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct InlineLine {\n    pub width: f32,\n    pub last: bool,\n    pub hyphenated: bool,\n    pub region: Rect,\n    /* private fields */\n}",
+    "src": "rich.rs#L180-L186",
+    "members": []
+  },
+  {
+    "key": "struct-input",
+    "name": "Input",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct Input<A> {\n    pub timeline: Timeline,\n    pub pointer: Option<Point>,\n    pub hover: Option<A>,\n    pub focus: Option<A>,\n    pub down: Option<A>,\n    pub editing: Option<(A, Selection)>,\n    pub selection: Option<Rc<TextSelection<A>>>,\n    pub keyboard: bool,\n}",
+    "src": "scene.rs#L318-L327",
+    "members": [
+      {
+        "name": "release",
+        "code": "pub fn release(&mut self, at: Option<&A>) -> Option<A>",
+        "src": "scene.rs#L343-L345"
+      },
+      {
+        "name": "select_at",
+        "code": "pub fn select_at(&mut self, hit: &Hit<A>, point: Point, extend: bool)",
+        "src": "selection.rs#L70-L85"
+      },
+      {
+        "name": "select_all",
+        "code": "pub fn select_all(&mut self, hit: &Hit<A>)",
+        "src": "selection.rs#L86-L95"
+      },
+      {
+        "name": "selected_text",
+        "code": "pub fn selected_text<'h>(&self, hit: &'h Hit<A>) -> Option<&'h str>",
+        "src": "selection.rs#L98-L105",
+        "note": "Resolve only against the current view. Recycled rows and changed text cannot copy content retained from an earlier frame."
+      },
+      {
+        "name": "move_selection",
+        "code": "pub fn move_selection(&mut self, hit: &Hit<A>, motion: TextMove, extend: bool)",
+        "src": "selection.rs#L106-L155"
+      }
+    ]
+  },
+  {
+    "key": "struct-insets",
+    "name": "Insets",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct Insets {\n    pub top: f32,\n    pub right: f32,\n    pub bottom: f32,\n    pub left: f32,\n}",
+    "src": "element.rs#L49-L54",
+    "members": [
+      {
+        "name": "inside",
+        "code": "pub fn inside(self, r: Rect) -> Rect",
+        "src": "element.rs#L77-L84"
+      }
+    ]
+  },
+  {
+    "key": "struct-inspect",
+    "name": "Inspect",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct Inspect {\n    pub depth: usize,\n    pub kind: &'static str,\n    pub identity: u64,\n    pub bounds: Rect,\n    pub interactive: bool,\n}",
+    "src": "element.rs#L930-L936",
+    "members": []
+  },
+  {
+    "key": "struct-layer",
+    "name": "Layer",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct Layer {\n    pub bounds: Rect,\n    pub clip: Rect,\n    pub transform: Transform,\n    pub opacity: f32,\n    pub paint: Paint,\n}",
+    "src": "scene.rs#L248-L254",
+    "members": [
+      {
+        "name": "extent",
+        "code": "pub fn extent(&self) -> Rect",
+        "src": "scene.rs#L256-L260"
+      }
+    ]
+  },
+  {
+    "key": "struct-layoutstats",
+    "name": "LayoutStats",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct LayoutStats {\n    pub nodes: usize,\n    pub created: usize,\n    pub removed: usize,\n    pub changed: usize,\n    pub measured: usize,\n    pub duplicate_keys: usize,\n}",
+    "src": "layout.rs#L14-L21",
+    "members": []
+  },
+  {
+    "key": "struct-layouttree",
+    "name": "LayoutTree",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct LayoutTree(/* private fields */);",
+    "src": "layout.rs#L258",
+    "members": [
+      {
+        "name": "new",
+        "code": "pub fn new() -> Self",
+        "src": "layout.rs#L260-L262"
+      },
+      {
+        "name": "stats",
+        "code": "pub fn stats(&self) -> LayoutStats",
+        "src": "layout.rs#L263-L265"
+      },
+      {
+        "name": "clear",
+        "code": "pub fn clear(&self)",
+        "src": "layout.rs#L266-L268"
+      },
+      {
+        "name": "layout",
+        "code": "pub fn layout<'a, A>(\n    &self,\n    root: Element<'a, A>,\n    width: Option<f32>,\n    height: Option<f32>,\n) -> Element<'a, A>",
+        "src": "layout.rs#L269-L277"
+      },
+      {
+        "name": "at_width",
+        "code": "pub fn at_width<'a, A>(\n    &self,\n    root: Element<'a, A>,\n    width: f32,\n) -> Element<'a, A>",
+        "src": "layout.rs#L278-L280"
+      },
+      {
+        "name": "fit",
+        "code": "pub fn fit<'a, A>(\n    &self,\n    root: Element<'a, A>,\n    width: f32,\n    height: f32,\n) -> Element<'a, A>",
+        "src": "layout.rs#L281-L283"
+      },
+      {
+        "name": "mount",
+        "code": "pub fn mount<A: Clone + PartialEq>(\n    &self,\n    scene: &mut Scene<A>,\n    area: Rect,\n    root: Element<'_, A>,\n)",
+        "src": "layout.rs#L284-L292"
+      }
+    ]
+  },
+  {
+    "key": "struct-linebox",
+    "name": "LineBox",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct LineBox {\n    pub line: TextLine,\n    pub bounds: Rect,\n    /* private fields */\n}",
+    "src": "typeset.rs#L8-L12",
+    "members": []
+  },
+  {
+    "key": "struct-linecursor",
+    "name": "LineCursor",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct LineCursor { /* private fields */ }",
+    "src": "text.rs#L61-L64",
+    "members": [
+      {
+        "name": "finished",
+        "code": "pub fn finished(&self) -> bool",
+        "src": "text.rs#L66-L68"
+      }
+    ]
+  },
+  {
+    "key": "struct-measuredpath",
+    "name": "MeasuredPath",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct MeasuredPath { /* private fields */ }",
+    "src": "vector.rs#L111-L114",
+    "members": [
+      {
+        "name": "new",
+        "code": "pub fn new(path: &Path) -> Self",
+        "src": "vector.rs#L116-L128"
+      },
+      {
+        "name": "length",
+        "code": "pub fn length(&self) -> f32",
+        "src": "vector.rs#L129-L131"
+      },
+      {
+        "name": "sample",
+        "code": "pub fn sample(&self, t: f32) -> Point",
+        "src": "vector.rs#L141-L144"
+      },
+      {
+        "name": "pose",
+        "code": "pub fn pose(&self, t: f32) -> Option<(Point, f32)>",
+        "src": "vector.rs#L146-L150",
+        "note": "Position and angle in radians, both at the same fraction of arc length."
+      },
+      {
+        "name": "nearest",
+        "code": "pub fn nearest(&self, query: Point) -> Option<(f32, f32)>",
+        "src": "vector.rs#L152-L163",
+        "note": "Closest position as a fraction of the total length, and its distance in DIPs."
+      },
+      {
+        "name": "trim",
+        "code": "pub fn trim(&self, from: f32, to: f32) -> Path",
+        "src": "vector.rs#L164-L201"
+      }
+    ]
+  },
+  {
+    "key": "struct-memo",
+    "name": "Memo",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct Memo<T> { /* private fields */ }",
+    "src": "reactive.rs#L214-L217",
+    "members": [
+      {
+        "name": "new",
+        "code": "pub fn new(f: impl Fn() -> T + 'static) -> Self",
+        "src": "reactive.rs#L219-L224"
+      },
+      {
+        "name": "with",
+        "code": "pub fn with<R>(&self, f: impl FnOnce(&T) -> R) -> R",
+        "src": "reactive.rs#L225-L234"
+      },
+      {
+        "name": "clear",
+        "code": "pub fn clear(&self)",
+        "src": "reactive.rs#L235-L237"
+      },
+      {
+        "name": "get",
+        "code": "pub fn get(&self) -> T",
+        "src": "reactive.rs#L240-L242"
+      }
+    ]
+  },
+  {
+    "key": "struct-observer",
+    "name": "Observer",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct Observer { /* private fields */ }",
+    "src": "reactive.rs#L87-L89",
+    "members": [
+      {
+        "name": "observe",
+        "code": "pub fn observe<R>(&mut self, f: impl FnOnce() -> R) -> R",
+        "src": "reactive.rs#L91-L94"
+      },
+      {
+        "name": "include",
+        "code": "pub fn include<R>(&mut self, f: impl FnOnce() -> R) -> R",
+        "src": "reactive.rs#L96-L104",
+        "note": "Add dependencies to an observation already made this frame."
+      },
+      {
+        "name": "dirty",
+        "code": "pub fn dirty(&self) -> Phase",
+        "src": "reactive.rs#L114-L122"
+      },
+      {
+        "name": "dependencies",
+        "code": "pub fn dependencies(&self) -> usize",
+        "src": "reactive.rs#L123-L125"
+      }
+    ]
+  },
+  {
+    "key": "struct-palette",
+    "name": "Palette",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct Palette {\n    pub surface: Color,\n    pub card: Color,\n    pub raised: Color,\n    pub text: Color,\n    pub muted: Color,\n    pub accent: Color,\n    pub on_accent: Color,\n    pub line: Color,\n    pub focus: Color,\n}",
+    "src": "element.rs#L90-L100",
+    "members": []
+  },
+  {
+    "key": "struct-paragraph",
+    "name": "Paragraph",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct Paragraph { /* private fields */ }",
+    "src": "text.rs#L149-L155",
+    "members": [
+      {
+        "name": "prepare",
+        "code": "pub fn prepare(value: &str, f: Font) -> Self",
+        "src": "text.rs#L340-L342"
+      },
+      {
+        "name": "with_options",
+        "code": "pub fn with_options(value: &str, f: Font, options: TextOptions) -> Self",
+        "src": "text.rs#L343-L353"
+      },
+      {
+        "name": "text",
+        "code": "pub fn text(&self) -> &str",
+        "src": "text.rs#L354-L356"
+      },
+      {
+        "name": "font",
+        "code": "pub fn font(&self) -> Font",
+        "src": "text.rs#L357-L359"
+      },
+      {
+        "name": "segments",
+        "code": "pub fn segments(\n    &self,\n) -> impl ExactSizeIterator<Item = TextSegment<'_>> + DoubleEndedIterator + '_",
+        "src": "text.rs#L361-L375",
+        "note": "Iterate cached, grapheme-safe shaping units in logical order."
+      },
+      {
+        "name": "display_line",
+        "code": "pub fn display_line(&self, line: &TextLine) -> Option<Cow<'_, str>>",
+        "src": "text.rs#L378-L385",
+        "note": "Original byte ranges and copied text keep discretionary marks. Use this accessor when drawing a line in a custom renderer."
+      },
+      {
+        "name": "native_metrics",
+        "code": "pub fn native_metrics(&self) -> bool",
+        "src": "text.rs#L392-L394"
+      },
+      {
+        "name": "natural_width",
+        "code": "pub fn natural_width(&self) -> f32",
+        "src": "text.rs#L395-L397"
+      },
+      {
+        "name": "min_width",
+        "code": "pub fn min_width(&self) -> f32",
+        "src": "text.rs#L398-L400"
+      },
+      {
+        "name": "leading",
+        "code": "pub fn leading(&self) -> f32",
+        "src": "text.rs#L401-L403"
+      },
+      {
+        "name": "line_height",
+        "code": "pub fn line_height(self, h: f32) -> Self",
+        "src": "text.rs#L404-L407"
+      },
+      {
+        "name": "max_lines",
+        "code": "pub fn max_lines(self, n: usize) -> Self",
+        "src": "text.rs#L408-L411"
+      },
+      {
+        "name": "measure",
+        "code": "pub fn measure(&self, width: f32) -> TextMetrics",
+        "src": "text.rs#L412-L432"
+      },
+      {
+        "name": "flow",
+        "code": "pub fn flow(\n    &self,\n    shape: impl FnMut(usize, f32) -> (f32, f32),\n    visit: impl FnMut(TextLine, Rect),\n)",
+        "src": "text.rs#L436-L459",
+        "note": "Greedy wrapping with native break opportunities. The shape callback provides (left, available width) for each line, e.g. around an avatar. No line strings, heap allocation or OS calls in the walker."
+      },
+      {
+        "name": "materialize",
+        "code": "pub fn materialize(&self, line: &TextLine) -> Option<&str>",
+        "src": "text.rs#L460-L462"
+      },
+      {
+        "name": "next_line",
+        "code": "pub fn next_line(&self, cursor: &mut LineCursor, width: f32) -> Option<TextLine>",
+        "src": "text.rs#L494-L547",
+        "note": "The cursor survives column boundaries and changes of width. Never advance it past a line before you know that line fits the column."
+      },
+      {
+        "name": "columns",
+        "code": "pub fn columns(\n    &self,\n    cursor: &mut LineCursor,\n    regions: &[Rect],\n    visit: impl FnMut(TextLine, Rect),\n)",
+        "src": "text.rs#L550-L575",
+        "note": "Fill independent regions in reading order. The returned cursor can continue on a later page without rescanning the prefix."
+      },
+      {
+        "name": "lines",
+        "code": "pub fn lines(&self, width: f32) -> Vec<TextLine>",
+        "src": "text.rs#L576-L580"
+      },
+      {
+        "name": "balanced_width",
+        "code": "pub fn balanced_width(&self, max: f32) -> f32",
+        "src": "text.rs#L582-L598",
+        "note": "Find a tighter width without increasing the line count."
+      },
+      {
+        "name": "layout",
+        "code": "pub fn layout(&self, width: f32) -> ParagraphLayout",
+        "src": "typeset.rs#L53-L62"
+      }
+    ]
+  },
+  {
+    "key": "struct-paragraphlayout",
+    "name": "ParagraphLayout",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct ParagraphLayout { /* private fields */ }",
+    "src": "typeset.rs#L46-L51",
+    "members": [
+      {
+        "name": "rows",
+        "code": "pub fn rows(&self) -> &[LineBox]",
+        "src": "typeset.rs#L65-L67"
+      },
+      {
+        "name": "height",
+        "code": "pub fn height(&self) -> f32",
+        "src": "typeset.rs#L68-L70"
+      },
+      {
+        "name": "width",
+        "code": "pub fn width(&self) -> f32",
+        "src": "typeset.rs#L71-L73"
+      },
+      {
+        "name": "paragraph",
+        "code": "pub fn paragraph(&self) -> &Paragraph",
+        "src": "typeset.rs#L74-L76"
+      },
+      {
+        "name": "reflow",
+        "code": "pub fn reflow(&mut self, width: f32)",
+        "src": "typeset.rs#L78-L157",
+        "note": "Keep existing allocations when the container changes width."
+      },
+      {
+        "name": "hit_test",
+        "code": "pub fn hit_test(&self, p: Point) -> TextHit",
+        "src": "typeset.rs#L160-L189",
+        "note": "Clamp to the nearest row and visual cluster. Half a cluster is the threshold for choosing its leading or trailing edge."
+      },
+      {
+        "name": "caret",
+        "code": "pub fn caret(&self, byte: usize) -> Rect",
+        "src": "typeset.rs#L192-L198",
+        "note": "Downstream affinity at a soft wrap. Inside a cluster the caret snaps to its start, including emoji and combining sequences."
+      },
+      {
+        "name": "caret_in",
+        "code": "pub fn caret_in(&self, row: usize, byte: usize) -> Rect",
+        "src": "typeset.rs#L200-L220",
+        "note": "Preserve the line chosen by hit_test at a shared wrap boundary."
+      },
+      {
+        "name": "selection",
+        "code": "pub fn selection(&self, bytes: Range<usize>, visit: impl FnMut(Rect))",
+        "src": "typeset.rs#L223-L254",
+        "note": "Emit disjoint visual rectangles for one logical range, merging neighbouring glyphs and preserving gaps between bidi runs."
+      },
+      {
+        "name": "draw",
+        "code": "pub fn draw<A: Clone + PartialEq>(\n    &self,\n    scene: &mut Scene<A>,\n    origin: Point,\n    ink: Color,\n)",
+        "src": "typeset.rs#L256-L273",
+        "note": "Draw exactly the indexed line breaks, clipping to the supplied viewport."
+      }
+    ]
+  },
+  {
+    "key": "struct-path",
+    "name": "Path",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct Path(pub Vec<PathOp>);",
+    "src": "scene.rs#L199",
+    "members": [
+      {
+        "name": "at",
+        "code": "pub fn at(x: f32, y: f32) -> Self",
+        "src": "scene.rs#L201-L203"
+      },
+      {
+        "name": "to",
+        "code": "pub fn to(self, x: f32, y: f32) -> Self",
+        "src": "scene.rs#L204-L207"
+      },
+      {
+        "name": "quad",
+        "code": "pub fn quad(self, control: Point, end: Point) -> Self",
+        "src": "scene.rs#L208-L211"
+      },
+      {
+        "name": "cubic",
+        "code": "pub fn cubic(self, a: Point, b: Point, end: Point) -> Self",
+        "src": "scene.rs#L212-L215"
+      },
+      {
+        "name": "close",
+        "code": "pub fn close(self) -> Self",
+        "src": "scene.rs#L216-L219"
+      },
+      {
+        "name": "svg",
+        "code": "pub fn svg(data: &str) -> Result<Self, SvgParseError>",
+        "src": "vector.rs#L11-L14"
+      },
+      {
+        "name": "from_kurbo",
+        "code": "pub fn from_kurbo(path: &BezPath) -> Self",
+        "src": "vector.rs#L15-L28"
+      },
+      {
+        "name": "transformed",
+        "code": "pub fn transformed(&self, t: Transform) -> Self",
+        "src": "vector.rs#L29-L38"
+      },
+      {
+        "name": "fit",
+        "code": "pub fn fit(&self, dest: Rect) -> Self",
+        "src": "vector.rs#L40-L48",
+        "note": "Map the tight bounding box to a destination, scaling each axis independently."
+      },
+      {
+        "name": "stroke_outline",
+        "code": "pub fn stroke_outline(&self, style: &Stroke, tolerance: f64) -> Self",
+        "src": "vector.rs#L50-L57",
+        "note": "Convert a dashed, capped or joined stroke to filled geometry."
+      },
+      {
+        "name": "to_kurbo",
+        "code": "pub fn to_kurbo(&self) -> BezPath",
+        "src": "vector.rs#L58-L70"
+      },
+      {
+        "name": "bounds",
+        "code": "pub fn bounds(&self) -> Rect",
+        "src": "vector.rs#L71-L79"
+      },
+      {
+        "name": "contains",
+        "code": "pub fn contains(&self, point: Point) -> bool",
+        "src": "vector.rs#L80-L82"
+      },
+      {
+        "name": "measure",
+        "code": "pub fn measure(&self) -> MeasuredPath",
+        "src": "vector.rs#L83-L85"
+      },
+      {
+        "name": "morph",
+        "code": "pub fn morph(&self, other: &Self, t: f32) -> Option<Self>",
+        "src": "vector.rs#L87-L108",
+        "note": "Morph compatible vector shapes, rejecting mismatched topology."
+      }
+    ]
+  },
+  {
+    "key": "struct-playhead",
+    "name": "Playhead",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct Playhead { /* private fields */ }",
+    "src": "animation.rs#L189-L196",
+    "members": [
+      {
+        "name": "new",
+        "code": "pub fn new(duration: f32) -> Self",
+        "src": "animation.rs#L198-L207"
+      },
+      {
+        "name": "repeating",
+        "code": "pub fn repeating(self, on: bool) -> Self",
+        "src": "animation.rs#L208-L211"
+      },
+      {
+        "name": "time",
+        "code": "pub fn time(&self, now: Instant) -> f32",
+        "src": "animation.rs#L212-L223"
+      },
+      {
+        "name": "playing",
+        "code": "pub fn playing(&self, now: Instant) -> bool",
+        "src": "animation.rs#L224-L232"
+      },
+      {
+        "name": "seek",
+        "code": "pub fn seek(&mut self, now: Instant, time: f32)",
+        "src": "animation.rs#L233-L236"
+      },
+      {
+        "name": "play",
+        "code": "pub fn play(&mut self, now: Instant)",
+        "src": "animation.rs#L237-L250"
+      },
+      {
+        "name": "pause",
+        "code": "pub fn pause(&mut self, now: Instant)",
+        "src": "animation.rs#L251-L254"
+      },
+      {
+        "name": "set_rate",
+        "code": "pub fn set_rate(&mut self, now: Instant, speed: f32)",
+        "src": "animation.rs#L255-L261"
+      },
+      {
+        "name": "next_frame",
+        "code": "pub fn next_frame(&self, now: Instant, hz: u32) -> Option<Instant>",
+        "src": "animation.rs#L264-L270",
+        "note": "Phase-lock to the start of playback. Missed frames are skipped rather than accumulating timer jitter or issuing a burst of stale frames."
+      }
+    ]
+  },
+  {
+    "key": "struct-point",
+    "name": "Point",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct Point {\n    pub x: f32,\n    pub y: f32,\n}",
+    "src": "geometry.rs#L3-L6",
+    "members": []
+  },
+  {
+    "key": "struct-popup",
+    "name": "Popup",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct Popup<A> { /* private fields */ }",
+    "src": "overlay.rs#L13-L20",
+    "members": [
+      {
+        "name": "menu",
+        "code": "pub fn menu(close: A, content: Element<'static, A>) -> Self",
+        "src": "overlay.rs#L22-L31"
+      },
+      {
+        "name": "dialog",
+        "code": "pub fn dialog(close: A, content: Element<'static, A>) -> Self",
+        "src": "overlay.rs#L32-L41"
+      },
+      {
+        "name": "hint",
+        "code": "pub fn hint(label: impl Into<String>) -> Self",
+        "src": "overlay.rs#L42-L58"
+      },
+      {
+        "name": "width",
+        "code": "pub fn width(self, v: f32) -> Self",
+        "src": "overlay.rs#L59-L62"
+      },
+      {
+        "name": "gap",
+        "code": "pub fn gap(self, v: f32) -> Self",
+        "src": "overlay.rs#L63-L66"
+      }
+    ]
+  },
+  {
+    "key": "struct-pose",
+    "name": "Pose",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct Pose {\n    pub offset: Point,\n    pub rotation: f32,\n    pub scale: Point,\n    pub opacity: f32,\n}",
+    "src": "kinetic.rs#L11-L16",
+    "members": [
+      {
+        "name": "matrix",
+        "code": "pub fn matrix(self, pivot: Point) -> Transform",
+        "src": "kinetic.rs#L28-L34"
+      }
+    ]
+  },
+  {
+    "key": "struct-preparedrich",
+    "name": "PreparedRich",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct PreparedRich<'a, A> { /* private fields */ }",
+    "src": "rich.rs#L917-L922",
+    "members": [
+      {
+        "name": "layout",
+        "code": "pub fn layout(&self) -> &InlineLayout",
+        "src": "rich.rs#L924-L926"
+      },
+      {
+        "name": "figure_mut",
+        "code": "pub fn figure_mut(&mut self, i: usize) -> Option<&mut Exclusion>",
+        "src": "rich.rs#L927-L929"
+      },
+      {
+        "name": "into_element",
+        "code": "pub fn into_element(self) -> Element<'a, A>",
+        "src": "rich.rs#L930-L932"
+      },
+      {
+        "name": "draw",
+        "code": "pub fn draw(&self, s: &mut Scene<A>, r: Rect, ink: Color)",
+        "src": "rich.rs#L935-L937"
+      },
+      {
+        "name": "draw_columns",
+        "code": "pub fn draw_columns(\n    &self,\n    s: &mut Scene<A>,\n    cursor: &mut InlineCursor,\n    frame: Rect,\n    columns: &[Rect],\n    ink: Color,\n)",
+        "src": "rich.rs#L950-L972",
+        "note": "Paint the next page, advancing the cursor by complete lines only. The caller may retain the cursor for pagination or start over after a resize."
+      }
+    ]
+  },
+  {
+    "key": "struct-rect",
+    "name": "Rect",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct Rect {\n    pub x: f32,\n    pub y: f32,\n    pub w: f32,\n    pub h: f32,\n}",
+    "src": "geometry.rs#L12-L17",
+    "members": [
+      {
+        "name": "right",
+        "code": "pub fn right(self) -> f32",
+        "src": "geometry.rs#L22-L24"
+      },
+      {
+        "name": "bottom",
+        "code": "pub fn bottom(self) -> f32",
+        "src": "geometry.rs#L25-L27"
+      },
+      {
+        "name": "cx",
+        "code": "pub fn cx(self) -> f32",
+        "src": "geometry.rs#L28-L30"
+      },
+      {
+        "name": "cy",
+        "code": "pub fn cy(self) -> f32",
+        "src": "geometry.rs#L31-L33"
+      },
+      {
+        "name": "empty",
+        "code": "pub fn empty(self) -> bool",
+        "src": "geometry.rs#L34-L36"
+      },
+      {
+        "name": "contains",
+        "code": "pub fn contains(self, p: Point) -> bool",
+        "src": "geometry.rs#L37-L39"
+      },
+      {
+        "name": "inside_rounded",
+        "code": "pub fn inside_rounded(self, p: Point, r: f32) -> bool",
+        "src": "geometry.rs#L40-L48"
+      },
+      {
+        "name": "clip",
+        "code": "pub fn clip(self, b: Self) -> Self",
+        "src": "geometry.rs#L49-L58"
+      },
+      {
+        "name": "union",
+        "code": "pub fn union(self, b: Self) -> Self",
+        "src": "geometry.rs#L59-L74"
+      },
+      {
+        "name": "pad",
+        "code": "pub fn pad(self, x: f32, y: f32) -> Self",
+        "src": "geometry.rs#L75-L82"
+      },
+      {
+        "name": "inset",
+        "code": "pub fn inset(self, n: f32) -> Self",
+        "src": "geometry.rs#L83-L85"
+      },
+      {
+        "name": "offset",
+        "code": "pub fn offset(self, x: f32, y: f32) -> Self",
+        "src": "geometry.rs#L86-L88"
+      },
+      {
+        "name": "center",
+        "code": "pub fn center(self, w: f32, h: f32) -> Self",
+        "src": "geometry.rs#L89-L91"
+      },
+      {
+        "name": "row",
+        "code": "pub fn row<const N: usize>(self, gap: f32, tracks: [Track; N]) -> [Self; N]",
+        "src": "geometry.rs#L92-L94"
+      },
+      {
+        "name": "column",
+        "code": "pub fn column<const N: usize>(self, gap: f32, tracks: [Track; N]) -> [Self; N]",
+        "src": "geometry.rs#L95-L97"
+      }
+    ]
+  },
+  {
+    "key": "struct-resizedrag",
+    "name": "ResizeDrag",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct ResizeDrag {\n    pub edge: ResizeEdge,\n    pub start_size: Point,\n    pub travel: Point,\n}",
+    "src": "resize.rs#L18-L22",
+    "members": [
+      {
+        "name": "apply",
+        "code": "pub fn apply(self, current: Rect, min: Point, max: Point) -> Rect",
+        "src": "resize.rs#L25-L40",
+        "note": "New dimensions, plus the adjustment to apply to the current origin."
+      }
+    ]
+  },
+  {
+    "key": "struct-response",
+    "name": "Response",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct Response {\n    pub hovered: bool,\n    pub pressed: bool,\n    pub focused: bool,\n}",
+    "src": "scene.rs#L348-L352",
+    "members": []
+  },
+  {
+    "key": "struct-retained",
+    "name": "Retained",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct Retained<A> { /* private fields */ }",
+    "src": "retained.rs#L8-L14",
+    "members": [
+      {
+        "name": "new",
+        "code": "pub fn new() -> Self",
+        "src": "retained.rs#L27-L29"
+      },
+      {
+        "name": "invalidate",
+        "code": "pub fn invalidate(&mut self)",
+        "src": "retained.rs#L31-L33",
+        "note": "Preserve keyed state while requesting a new tree on the next draw."
+      },
+      {
+        "name": "clear",
+        "code": "pub fn clear(&mut self)",
+        "src": "retained.rs#L35-L39",
+        "note": "Unmount the entire subtree, including state, effects and listeners."
+      },
+      {
+        "name": "layouts",
+        "code": "pub fn layouts(&self) -> u64",
+        "src": "retained.rs#L40-L42"
+      },
+      {
+        "name": "stats",
+        "code": "pub fn stats(&self) -> LayoutStats",
+        "src": "retained.rs#L43-L45"
+      },
+      {
+        "name": "needs_layout",
+        "code": "pub fn needs_layout(&self, area: Rect) -> bool",
+        "src": "retained.rs#L46-L50"
+      },
+      {
+        "name": "mount",
+        "code": "pub fn mount(\n    &mut self,\n    scene: &mut Scene<A>,\n    area: Rect,\n    build: impl FnOnce() -> Element<'static, A>,\n)",
+        "src": "retained.rs#L53-L72"
+      }
+    ]
+  },
+  {
+    "key": "struct-richtext",
+    "name": "RichText",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct RichText<'a, A> { /* private fields */ }",
+    "src": "rich.rs#L690-L699",
+    "members": [
+      {
+        "name": "new",
+        "code": "pub fn new(f: Font) -> Self",
+        "src": "rich.rs#L701-L715"
+      },
+      {
+        "name": "options",
+        "code": "pub fn options(self, v: TextOptions) -> Self",
+        "src": "rich.rs#L716-L719"
+      },
+      {
+        "name": "line_height",
+        "code": "pub fn line_height(self, h: f32) -> Self",
+        "src": "rich.rs#L720-L723"
+      },
+      {
+        "name": "min_lane",
+        "code": "pub fn min_lane(self, dips: f32) -> Self",
+        "src": "rich.rs#L726-L729",
+        "note": "Skip narrow slivers next to a figure. An unobstructed line may still use the full column width on small screens."
+      },
+      {
+        "name": "justified",
+        "code": "pub fn justified(self) -> Self",
+        "src": "rich.rs#L730-L733"
+      },
+      {
+        "name": "highlight",
+        "code": "pub fn highlight(self, bg: Color, ink: Color) -> Self",
+        "src": "rich.rs#L734-L737"
+      },
+      {
+        "name": "text",
+        "code": "pub fn text(self, s: impl Into<String>) -> Self",
+        "src": "rich.rs#L738-L741"
+      },
+      {
+        "name": "span",
+        "code": "pub fn span(self, s: TextSpan) -> Self",
+        "src": "rich.rs#L742-L745"
+      },
+      {
+        "name": "link",
+        "code": "pub fn link(self, id: A, s: impl Into<String>) -> Self",
+        "src": "rich.rs#L746-L750"
+      },
+      {
+        "name": "action",
+        "code": "pub fn action(self, id: A, span: TextSpan) -> Self",
+        "src": "rich.rs#L751-L754"
+      },
+      {
+        "name": "inline",
+        "code": "pub fn inline(\n    self,\n    w: f32,\n    h: f32,\n    draw: impl Fn(&mut Scene<A>, Rect) + 'a,\n) -> Self",
+        "src": "rich.rs#L755-L762"
+      },
+      {
+        "name": "image",
+        "code": "pub fn image(self, w: f32, h: f32, image: Image) -> Self\nwhere\n    A: Clone + PartialEq,",
+        "src": "rich.rs#L763-L768"
+      },
+      {
+        "name": "float",
+        "code": "pub fn float(\n    self,\n    v: Exclusion,\n    draw: impl Fn(&mut Scene<A>, Rect) + 'a,\n) -> Self",
+        "src": "rich.rs#L769-L772"
+      },
+      {
+        "name": "prepare",
+        "code": "pub fn prepare(self) -> PreparedRich<'a, A>",
+        "src": "rich.rs#L773-L911"
+      },
+      {
+        "name": "into_element",
+        "code": "pub fn into_element(self) -> Element<'a, A>",
+        "src": "rich.rs#L912-L914"
+      }
+    ]
+  },
+  {
+    "key": "struct-rowheights",
+    "name": "RowHeights",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct RowHeights<K> { /* private fields */ }",
+    "src": "list.rs#L13-L18",
+    "members": [
+      {
+        "name": "new",
+        "code": "pub fn new(keys: impl IntoIterator<Item = K>, estimate: f32) -> Self",
+        "src": "list.rs#L27-L36"
+      },
+      {
+        "name": "len",
+        "code": "pub fn len(&self) -> usize",
+        "src": "list.rs#L37-L39"
+      },
+      {
+        "name": "is_empty",
+        "code": "pub fn is_empty(&self) -> bool",
+        "src": "list.rs#L40-L42"
+      },
+      {
+        "name": "key",
+        "code": "pub fn key(&self, i: usize) -> Option<&K>",
+        "src": "list.rs#L43-L45"
+      },
+      {
+        "name": "height",
+        "code": "pub fn height(&self, i: usize) -> f32",
+        "src": "list.rs#L46-L48"
+      },
+      {
+        "name": "replace",
+        "code": "pub fn replace(&mut self, keys: impl IntoIterator<Item = K>)",
+        "src": "list.rs#L51-L76",
+        "note": "Reorder, insert or remove rows and preserve the last measurement of surviving keys. Duplicate keys are ignored after the first occurrence."
+      },
+      {
+        "name": "measure",
+        "code": "pub fn measure(&mut self, i: usize, height: f32) -> bool",
+        "src": "list.rs#L77-L93"
+      },
+      {
+        "name": "top",
+        "code": "pub fn top(&self, i: usize) -> f32",
+        "src": "list.rs#L94-L102"
+      },
+      {
+        "name": "total",
+        "code": "pub fn total(&self) -> f32",
+        "src": "list.rs#L103-L105"
+      },
+      {
+        "name": "at",
+        "code": "pub fn at(&self, y: f32) -> usize",
+        "src": "list.rs#L107-L120",
+        "note": "At or below the end, returns the sentinel len()."
+      },
+      {
+        "name": "visible",
+        "code": "pub fn visible(&self, offset: f32, height: f32, overscan: usize) -> Range<usize>",
+        "src": "list.rs#L121-L130"
+      },
+      {
+        "name": "anchor",
+        "code": "pub fn anchor(&self, scroll: f32) -> Option<AnchorRow<K>>",
+        "src": "list.rs#L131-L138"
+      },
+      {
+        "name": "restore",
+        "code": "pub fn restore(&self, anchor: &AnchorRow<K>, view_height: f32) -> f32",
+        "src": "list.rs#L139-L147"
+      },
+      {
+        "name": "preserve",
+        "code": "pub fn preserve(\n    &mut self,\n    scroll: &mut f32,\n    view_height: f32,\n    change: impl FnOnce(&mut Self),\n)",
+        "src": "list.rs#L148-L152"
+      }
+    ]
+  },
+  {
+    "key": "struct-scene",
+    "name": "Scene",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct Scene<A> {\n    pub bounds: Rect,\n    pub layers: Vec<Layer>,\n    pub hits: Vec<Hit<A>>,\n    pub scrolls: Vec<(A, Viewport)>,\n    pub input: Input<A>,\n    pub ring: Color,\n    /* private fields */\n}",
+    "src": "scene.rs#L355-L372",
+    "members": [
+      {
+        "name": "resize_edges",
+        "code": "pub fn resize_edges(&mut self, id: impl Fn(ResizeEdge) -> A, thickness: f32)",
+        "src": "resize.rs#L90-L108",
+        "note": "Register the eight resize handles after painting the content. The host reports drag deltas just like any other interactive canvas."
+      },
+      {
+        "name": "image_fit",
+        "code": "pub fn image_fit(&mut self, area: Rect, image: &Image, fit: ImageFit)",
+        "src": "image.rs#L59-L61"
+      },
+      {
+        "name": "image_at",
+        "code": "pub fn image_at(\n    &mut self,\n    area: Rect,\n    image: &Image,\n    fit: ImageFit,\n    position: Point,\n    radius: f32,\n)",
+        "src": "image.rs#L62-L84"
+      },
+      {
+        "name": "new",
+        "code": "pub fn new(width: f32, height: f32, input: Input<A>) -> Self",
+        "src": "scene.rs#L374-L394"
+      },
+      {
+        "name": "transform",
+        "code": "pub fn transform(&mut self, matrix: Transform, draw: impl FnOnce(&mut Self))",
+        "src": "scene.rs#L395-L400"
+      },
+      {
+        "name": "opacity",
+        "code": "pub fn opacity(&mut self, alpha: f32, draw: impl FnOnce(&mut Self))",
+        "src": "scene.rs#L401-L408"
+      },
+      {
+        "name": "clip_bounds",
+        "code": "pub fn clip_bounds(&self) -> Rect",
+        "src": "scene.rs#L409-L414"
+      },
+      {
+        "name": "palette",
+        "code": "pub fn palette(&self) -> Palette",
+        "src": "scene.rs#L415-L417"
+      },
+      {
+        "name": "theme",
+        "code": "pub fn theme(&self) -> &Theme",
+        "src": "scene.rs#L418-L420"
+      },
+      {
+        "name": "ink",
+        "code": "pub fn ink(&self) -> Color",
+        "src": "scene.rs#L421-L423"
+      },
+      {
+        "name": "pointer",
+        "code": "pub fn pointer(&mut self) -> Option<Point>",
+        "src": "scene.rs#L425-L428",
+        "note": "Pointer in the local drawing space, also inside nested transforms."
+      },
+      {
+        "name": "clipped",
+        "code": "pub fn clipped(&mut self, area: Rect, draw: impl FnOnce(&mut Self))",
+        "src": "scene.rs#L429-L436"
+      },
+      {
+        "name": "visible",
+        "code": "pub fn visible(&self, r: Rect) -> bool",
+        "src": "scene.rs#L437-L439"
+      },
+      {
+        "name": "push",
+        "code": "pub fn push(&mut self, bounds: Rect, paint: Paint)",
+        "src": "scene.rs#L440-L450"
+      },
+      {
+        "name": "shadow",
+        "code": "pub fn shadow(\n    &mut self,\n    r: Rect,\n    radius: f32,\n    color: Color,\n    blur: f32,\n    lift: f32,\n)",
+        "src": "scene.rs#L452-L462",
+        "note": "Bounded soft penumbra shared by widget and canvas decorations."
+      },
+      {
+        "name": "fill",
+        "code": "pub fn fill(&mut self, r: Rect, radius: f32, fill: impl Into<Fill>)",
+        "src": "scene.rs#L463-L472"
+      },
+      {
+        "name": "outline",
+        "code": "pub fn outline(&mut self, r: Rect, radius: f32, width: f32, c: Color)",
+        "src": "scene.rs#L473-L482"
+      },
+      {
+        "name": "dot",
+        "code": "pub fn dot(&mut self, x: f32, y: f32, r: f32, c: Color)",
+        "src": "scene.rs#L483-L485"
+      },
+      {
+        "name": "line",
+        "code": "pub fn line(&mut self, a: Point, b: Point, width: f32, c: Color)",
+        "src": "scene.rs#L486-L495"
+      },
+      {
+        "name": "path",
+        "code": "pub fn path(\n    &mut self,\n    bounds: Rect,\n    path: Path,\n    fill: impl Into<Fill>,\n    stroke: f32,\n)",
+        "src": "scene.rs#L496-L498"
+      },
+      {
+        "name": "text",
+        "code": "pub fn text(&mut self, r: Rect, value: impl Into<String>, f: Font, ink: Color)",
+        "src": "scene.rs#L499-L512"
+      },
+      {
+        "name": "text_fill",
+        "code": "pub fn text_fill(\n    &mut self,\n    r: Rect,\n    value: impl Into<String>,\n    font: Font,\n    fill: impl Into<Fill>,\n)",
+        "src": "scene.rs#L513-L532"
+      },
+      {
+        "name": "glow",
+        "code": "pub fn glow(&mut self, area: Rect, ink: Color)",
+        "src": "scene.rs#L533-L539"
+      },
+      {
+        "name": "image",
+        "code": "pub fn image(&mut self, r: Rect, v: &Image)",
+        "src": "scene.rs#L540-L542"
+      },
+      {
+        "name": "interact",
+        "code": "pub fn interact(\n    &mut self,\n    id: A,\n    r: Rect,\n    radius: f32,\n    role: Role,\n    label: impl Into<String>,\n) -> Response",
+        "src": "scene.rs#L543-L573"
+      },
+      {
+        "name": "hit",
+        "code": "pub fn hit(&self, p: Point) -> Option<&Hit<A>>",
+        "src": "scene.rs#L574-L584"
+      },
+      {
+        "name": "control",
+        "code": "pub fn control(&self, id: &A) -> Option<&Hit<A>>",
+        "src": "scene.rs#L585-L590"
+      },
+      {
+        "name": "focus_next",
+        "code": "pub fn focus_next(&self, reverse: bool) -> Option<A>",
+        "src": "scene.rs#L591-L616"
+      },
+      {
+        "name": "finish",
+        "code": "pub fn finish(&mut self)",
+        "src": "scene.rs#L617-L637"
+      },
+      {
+        "name": "scroll",
+        "code": "pub fn scroll(\n    &mut self,\n    id: A,\n    v: Viewport,\n    thumb: Color,\n    content: impl FnOnce(&mut Self, Viewport),\n)",
+        "src": "scene.rs#L638-L665"
+      },
+      {
+        "name": "block_events",
+        "code": "pub fn block_events(&mut self)",
+        "src": "scene.rs#L666-L671"
+      },
+      {
+        "name": "debug_overlay",
+        "code": "pub fn debug_overlay(&mut self, pointer: Point)",
+        "src": "scene.rs#L673-L726",
+        "note": "Inspect geometry without logging text, field values or action payloads."
+      },
+      {
+        "name": "button",
+        "code": "pub fn button(\n    &mut self,\n    id: A,\n    r: Rect,\n    label: &str,\n    style: ButtonStyle,\n) -> Response",
+        "src": "scene.rs#L755-L767"
+      },
+      {
+        "name": "toggle",
+        "code": "pub fn toggle(\n    &mut self,\n    id: A,\n    r: Rect,\n    label: &str,\n    on: bool,\n    off_color: Color,\n    on_color: Color,\n)",
+        "src": "scene.rs#L768-L798"
+      },
+      {
+        "name": "field",
+        "code": "pub fn field(\n    &mut self,\n    id: A,\n    r: Rect,\n    value: &str,\n    hint: &str,\n    style: FieldStyle,\n)",
+        "src": "scene.rs#L799-L845"
+      },
+      {
+        "name": "changes",
+        "code": "pub fn changes(&self, previous: &Self) -> Damage",
+        "src": "damage.rs#L99-L133",
+        "note": "Includes the previous and current extents of changed ink. Common prefixes and suffixes are skipped, including insertions and removals."
+      },
+      {
+        "name": "damage",
+        "code": "pub fn damage(&self, previous: &Self) -> Option<Rect>",
+        "src": "damage.rs#L134-L136"
+      },
+      {
+        "name": "selectable",
+        "code": "pub fn selectable(\n    &mut self,\n    id: A,\n    area: Rect,\n    layout: Rc<ParagraphLayout>,\n    ink: Color,\n) -> Response",
+        "src": "selection.rs#L173-L184",
+        "note": "Paint, label and register a prepared paragraph in one call."
+      },
+      {
+        "name": "paragraph",
+        "code": "pub fn paragraph(&mut self, r: Rect, p: &Paragraph, ink: Color)",
+        "src": "text.rs#L602-L635"
+      },
+      {
+        "name": "mount",
+        "code": "pub fn mount(&mut self, area: Rect, root: Element<'_, A>)",
+        "src": "layout.rs#L295-L297"
+      },
+      {
+        "name": "show",
+        "code": "pub fn show(&mut self, root: Element<'_, A>)",
+        "src": "layout.rs#L298-L300"
+      },
+      {
+        "name": "dismiss_action",
+        "code": "pub fn dismiss_action(&self) -> Option<&A>",
+        "src": "overlay.rs#L117-L119",
+        "note": "The innermost modal action, suitable for Escape or a back gesture."
+      },
+      {
+        "name": "is_menu",
+        "code": "pub fn is_menu(&self) -> bool",
+        "src": "overlay.rs#L128-L130"
+      },
+      {
+        "name": "retain_popups",
+        "code": "pub fn retain_popups(&mut self, previous: &Self)",
+        "src": "overlay.rs#L135-L139",
+        "note": "Optional retention for custom hosts. Call before finish()."
+      },
+      {
+        "name": "tab_step",
+        "code": "pub fn tab_step(&self, reverse: bool) -> TabStep<A>",
+        "src": "focus.rs#L36-L85",
+        "note": "Reveals a partly clipped control. For virtualized rows the host can first scroll the viewport, then move focus in the newly visible set."
+      },
+      {
+        "name": "interact_path",
+        "code": "pub fn interact_path(\n    &mut self,\n    id: A,\n    path: &Path,\n    role: Role,\n    label: impl Into<String>,\n) -> Response",
+        "src": "outline.rs#L100-L121",
+        "note": "Use this after applying the same transform used for painting."
+      },
+      {
+        "name": "shader",
+        "code": "pub fn shader(&mut self, bounds: Rect, shader: Shader)",
+        "src": "shader.rs#L101-L116"
+      },
+      {
+        "name": "text_on_path",
+        "code": "pub fn text_on_path(\n    &mut self,\n    guide: &MeasuredPath,\n    offset: f32,\n    p: &Paragraph,\n    ink: impl Into<Fill>,\n)",
+        "src": "kinetic.rs#L39-L67",
+        "note": "Lay out decorative type along a measured guide. Offset is measured along the path in logical pixels. Alignment is relative to its full length."
+      },
+      {
+        "name": "kinetic_text",
+        "code": "pub fn kinetic_text(\n    &mut self,\n    r: Rect,\n    p: &Paragraph,\n    ink: impl Into<Fill>,\n    pose: impl FnMut(Glyph) -> Pose,\n)",
+        "src": "kinetic.rs#L70-L106",
+        "note": "Decorative single-line typography. For joining scripts, transform an entire shaped paragraph with Scene::transform to retain contextual forms."
+      }
+    ]
+  },
+  {
+    "key": "struct-scope",
+    "name": "Scope",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct Scope<'s> { /* private fields */ }",
+    "src": "component.rs#L62-L67",
+    "members": [
+      {
+        "name": "id",
+        "code": "pub fn id(&self) -> u64",
+        "src": "component.rs#L69-L71"
+      },
+      {
+        "name": "theme",
+        "code": "pub fn theme(&self) -> &Theme",
+        "src": "component.rs#L72-L74"
+      },
+      {
+        "name": "constraints",
+        "code": "pub fn constraints(&self) -> Constraints",
+        "src": "component.rs#L75-L77"
+      },
+      {
+        "name": "below",
+        "code": "pub fn below(&self, width: f32) -> bool",
+        "src": "component.rs#L78-L80"
+      },
+      {
+        "name": "previous_bounds",
+        "code": "pub fn previous_bounds(&self) -> Option<Rect>",
+        "src": "component.rs#L81-L83"
+      },
+      {
+        "name": "first_mount",
+        "code": "pub fn first_mount(&self) -> bool",
+        "src": "component.rs#L84-L86"
+      },
+      {
+        "name": "remember",
+        "code": "pub fn remember<T: 'static>(\n    &mut self,\n    key: impl Hash,\n    init: impl FnOnce() -> T,\n) -> &mut T",
+        "src": "component.rs#L87-L98"
+      },
+      {
+        "name": "state",
+        "code": "pub fn state<T: 'static>(\n    &mut self,\n    key: impl Hash,\n    init: impl FnOnce() -> T,\n) -> Signal<T>",
+        "src": "component.rs#L99-L101"
+      },
+      {
+        "name": "effect",
+        "code": "pub fn effect<D: PartialEq + 'static>(\n    &mut self,\n    key: impl Hash,\n    deps: D,\n    start: impl FnOnce() -> Box<dyn FnOnce()>,\n)",
+        "src": "component.rs#L104-L120",
+        "note": "Runs setup on mount and on dependency change. Cleanup is called before replacement, when this effect disappears, or on unmount."
+      },
+      {
+        "name": "animation_id",
+        "code": "pub fn animation_id(&self, key: impl Hash) -> u64",
+        "src": "component.rs#L121-L123"
+      },
+      {
+        "name": "resource",
+        "code": "pub fn resource<D, T>(\n    &mut self,\n    key: impl Hash,\n    deps: D,\n    work: impl FnOnce(D, Cancellation) -> Result<T, String> + Send + 'static,\n) -> Resource<T>\nwhere\n    D: PartialEq + Clone + Send + 'static,\n    T: Send + 'static,",
+        "src": "jobs.rs#L195-L266",
+        "note": "Start work at mount and restart only when dependencies change. The current component subscribes to the result. No polling is necessary."
+      },
+      {
+        "name": "handler",
+        "code": "pub fn handler(\n    &self,\n    key: impl Hash,\n    callback: impl Fn(Interaction) + 'static,\n) -> Handler",
+        "src": "handlers.rs#L58-L60"
+      },
+      {
+        "name": "button",
+        "code": "pub fn button(\n    &self,\n    label: impl Into<String>,\n    click: impl Fn() + 'static,\n) -> Widget",
+        "src": "handlers.rs#L62-L65"
+      },
+      {
+        "name": "action",
+        "code": "pub fn action(\n    &self,\n    key: impl Hash,\n    label: impl Into<String>,\n    click: impl Fn() + 'static,\n) -> Widget",
+        "src": "handlers.rs#L66-L73"
+      },
+      {
+        "name": "selectable",
+        "code": "pub fn selectable(&self, key: impl Hash, value: impl Into<String>) -> Widget",
+        "src": "handlers.rs#L75-L79",
+        "note": "Selectable and copyable text with a persistent local identity."
+      },
+      {
+        "name": "input",
+        "code": "pub fn input(&self, hint: impl Into<String>, value: &Signal<String>) -> Widget",
+        "src": "handlers.rs#L80-L82"
+      },
+      {
+        "name": "entry",
+        "code": "pub fn entry(\n    &self,\n    hint: impl Into<String>,\n    value: &Signal<String>,\n    submit: impl Fn(String) + 'static,\n) -> Widget",
+        "src": "handlers.rs#L83-L98"
+      },
+      {
+        "name": "toggle",
+        "code": "pub fn toggle(&self, label: impl Into<String>, state: &Signal<bool>) -> Widget",
+        "src": "handlers.rs#L99-L106"
+      },
+      {
+        "name": "list",
+        "code": "pub fn list(\n    &mut self,\n    key: impl Hash + Copy,\n    count: usize,\n    row_height: f32,\n    build: impl Fn(usize) -> Widget + 'static,\n) -> Widget",
+        "src": "handlers.rs#L108-L117",
+        "note": "A virtual list with a retained scroll position, no external controller required."
+      },
+      {
+        "name": "list_at",
+        "code": "pub fn list_at(\n    &mut self,\n    key: impl Hash,\n    offset: &Signal<f32>,\n    count: usize,\n    row_height: f32,\n    build: impl Fn(usize) -> Widget + 'static,\n) -> Widget",
+        "src": "handlers.rs#L118-L129"
+      },
+      {
+        "name": "scroll",
+        "code": "pub fn scroll(&self, content: Widget, value: &Signal<f32>) -> Widget",
+        "src": "handlers.rs#L130-L142"
+      },
+      {
+        "name": "slider",
+        "code": "pub fn slider(\n    &self,\n    label: impl Into<String>,\n    value: &Signal<f32>,\n    range: RangeInclusive<f32>,\n    step: f32,\n) -> Widget",
+        "src": "controls.rs#L187-L201"
+      },
+      {
+        "name": "checkbox",
+        "code": "pub fn checkbox(&self, label: impl Into<String>, state: &Signal<bool>) -> Widget",
+        "src": "controls.rs#L202-L206"
+      },
+      {
+        "name": "segments",
+        "code": "pub fn segments<L: Into<String>>(\n    &self,\n    labels: impl IntoIterator<Item = L>,\n    selected: &Signal<usize>,\n) -> Widget",
+        "src": "controls.rs#L207-L226"
+      },
+      {
+        "name": "select",
+        "code": "pub fn select<L: AsRef<str>>(\n    &mut self,\n    label: &str,\n    items: &[L],\n    selected: &Signal<usize>,\n) -> Widget",
+        "src": "overlay.rs#L254-L315",
+        "note": "A keyboard-accessible selector backed by the same signal as its options."
+      },
+      {
+        "name": "image_resource",
+        "code": "pub fn image_resource(\n    &mut self,\n    key: impl Hash,\n    path: impl Into<PathBuf>,\n    max_edge: u32,\n) -> Resource<Image>",
+        "src": "win/decode.rs#L108-L119",
+        "note": "Load once on a background worker. Change the key to reload a file edited in place. Removing this component discards a late result."
+      },
+      {
+        "name": "window",
+        "code": "pub fn window(&self) -> WindowHandle",
+        "src": "win/windows.rs#L36-L38"
+      }
+    ]
+  },
+  {
+    "key": "struct-selection",
+    "name": "Selection",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct Selection {\n    pub first: u32,\n    pub last: u32,\n    pub caret_visible: bool,\n}",
+    "src": "scene.rs#L223-L227",
+    "members": []
+  },
+  {
+    "key": "struct-shader",
+    "name": "Shader",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct Shader {\n    pub source: &'static str,\n    pub time: f32,\n    pub pointer: Point,\n    pub params: [[f32; 4]; 4],\n    pub resolution: f32,\n    pub fallback: Color,\n    pub radius: f32,\n    pub refresh: Option<u32>,\n    pub follow_pointer: bool,\n    /* private fields */\n}",
+    "src": "shader.rs#L6-L17",
+    "members": [
+      {
+        "name": "new",
+        "code": "pub const fn new(source: &'static str) -> Self",
+        "src": "shader.rs#L33-L46"
+      },
+      {
+        "name": "baked",
+        "code": "pub const fn baked(source: &'static str, bytecode: &'static [u8]) -> Self",
+        "src": "shader.rs#L49-L53",
+        "note": "Material produced by the matching build helper. Keep the source for compatibility on machines where embedding is unavailable."
+      },
+      {
+        "name": "has_bytecode",
+        "code": "pub fn has_bytecode(&self) -> bool",
+        "src": "shader.rs#L54-L56"
+      },
+      {
+        "name": "live",
+        "code": "pub fn live(self, hz: u32) -> Self",
+        "src": "shader.rs#L57-L60"
+      },
+      {
+        "name": "interactive",
+        "code": "pub fn interactive(self) -> Self",
+        "src": "shader.rs#L61-L64"
+      },
+      {
+        "name": "rounded",
+        "code": "pub fn rounded(self, radius: f32) -> Self",
+        "src": "shader.rs#L65-L68"
+      },
+      {
+        "name": "time",
+        "code": "pub fn time(self, t: f32) -> Self",
+        "src": "shader.rs#L69-L72"
+      },
+      {
+        "name": "pointer",
+        "code": "pub fn pointer(self, p: Point) -> Self",
+        "src": "shader.rs#L73-L76"
+      },
+      {
+        "name": "uniform",
+        "code": "pub fn uniform(self, slot: usize, v: [f32; 4]) -> Self",
+        "src": "shader.rs#L77-L80"
+      },
+      {
+        "name": "resolution",
+        "code": "pub fn resolution(self, scale: f32) -> Self",
+        "src": "shader.rs#L81-L84"
+      },
+      {
+        "name": "fallback",
+        "code": "pub fn fallback(self, color: Color) -> Self",
+        "src": "shader.rs#L85-L88"
+      }
+    ]
+  },
+  {
+    "key": "struct-signal",
+    "name": "Signal",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct Signal<T> { /* private fields */ }",
+    "src": "reactive.rs#L129-L132",
+    "members": [
+      {
+        "name": "new",
+        "code": "pub fn new(value: T) -> Self",
+        "src": "reactive.rs#L147-L152"
+      },
+      {
+        "name": "track",
+        "code": "pub fn track(&self, phase: Phase)",
+        "src": "reactive.rs#L153-L160"
+      },
+      {
+        "name": "with",
+        "code": "pub fn with<R>(&self, f: impl FnOnce(&T) -> R) -> R",
+        "src": "reactive.rs#L161-L164"
+      },
+      {
+        "name": "peek",
+        "code": "pub fn peek<R>(&self, f: impl FnOnce(&T) -> R) -> R",
+        "src": "reactive.rs#L165-L167"
+      },
+      {
+        "name": "revision",
+        "code": "pub fn revision(&self) -> u64",
+        "src": "reactive.rs#L168-L170"
+      },
+      {
+        "name": "touch",
+        "code": "pub fn touch(&self)",
+        "src": "reactive.rs#L174-L176"
+      },
+      {
+        "name": "replace",
+        "code": "pub fn replace(&self, v: T) -> T",
+        "src": "reactive.rs#L177-L181"
+      },
+      {
+        "name": "update",
+        "code": "pub fn update<R>(&self, f: impl FnOnce(&mut T) -> R) -> R",
+        "src": "reactive.rs#L182-L186"
+      },
+      {
+        "name": "get",
+        "code": "pub fn get(&self) -> T",
+        "src": "reactive.rs#L189-L191"
+      },
+      {
+        "name": "read",
+        "code": "pub fn read(&self, phase: Phase) -> T",
+        "src": "reactive.rs#L192-L195"
+      },
+      {
+        "name": "set",
+        "code": "pub fn set(&self, v: T) -> bool",
+        "src": "reactive.rs#L198-L204"
+      },
+      {
+        "name": "toggle",
+        "code": "pub fn toggle(&self)",
+        "src": "reactive.rs#L207-L209"
+      }
+    ]
+  },
+  {
+    "key": "struct-silhouette",
+    "name": "Silhouette",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct Silhouette(/* private fields */);",
+    "src": "outline.rs#L10",
+    "members": [
+      {
+        "name": "from_path",
+        "code": "pub fn from_path(path: &Path) -> Option<Self>",
+        "src": "outline.rs#L17-L80"
+      },
+      {
+        "name": "interval",
+        "code": "pub fn interval(\n    &self,\n    area: Rect,\n    top: f32,\n    bottom: f32,\n    gap: f32,\n) -> Option<(f32, f32)>",
+        "src": "outline.rs#L81-L96"
+      }
+    ]
+  },
+  {
+    "key": "struct-slider",
+    "name": "Slider",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct Slider {\n    pub min: f32,\n    pub max: f32,\n    pub value: f32,\n    pub step: f32,\n}",
+    "src": "controls.rs#L7-L12",
+    "members": [
+      {
+        "name": "new",
+        "code": "pub fn new(value: f32, range: RangeInclusive<f32>, step: f32) -> Self",
+        "src": "controls.rs#L14-L35"
+      },
+      {
+        "name": "snap",
+        "code": "pub fn snap(self, x: f32) -> f32",
+        "src": "controls.rs#L36-L44"
+      },
+      {
+        "name": "fraction",
+        "code": "pub fn fraction(self) -> f32",
+        "src": "controls.rs#L45-L51"
+      },
+      {
+        "name": "at",
+        "code": "pub fn at(self, r: Rect, p: Point) -> f32",
+        "src": "controls.rs#L52-L56"
+      }
+    ]
+  },
+  {
+    "key": "struct-spring",
+    "name": "Spring",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct Spring {\n    pub value: f32,\n    pub target: f32,\n    /* private fields */\n}",
+    "src": "motion.rs#L4-L9",
+    "members": [
+      {
+        "name": "new",
+        "code": "pub fn new(value: f32) -> Self",
+        "src": "motion.rs#L11-L18"
+      },
+      {
+        "name": "frequency",
+        "code": "pub fn frequency(self, value: f32) -> Self",
+        "src": "motion.rs#L19-L22"
+      },
+      {
+        "name": "aim",
+        "code": "pub fn aim(&mut self, target: f32)",
+        "src": "motion.rs#L23-L25"
+      },
+      {
+        "name": "snap",
+        "code": "pub fn snap(&mut self, target: f32)",
+        "src": "motion.rs#L26-L30"
+      },
+      {
+        "name": "active",
+        "code": "pub fn active(&self) -> bool",
+        "src": "motion.rs#L31-L33"
+      },
+      {
+        "name": "advance",
+        "code": "pub fn advance(&mut self, seconds: f32) -> f32",
+        "src": "motion.rs#L34-L49"
+      }
+    ]
+  },
+  {
+    "key": "struct-style",
+    "name": "Style",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct Style {\n    pub radius: Option<f32>,\n    pub padding: Option<Insets>,\n    pub min_height: Option<f32>,\n    pub background: Option<Fill>,\n    pub ink: Option<Color>,\n    pub border: Option<(Color, f32)>,\n    pub hover: Option<Color>,\n    pub pressed: Option<Color>,\n    pub frequency: Option<f32>,\n}",
+    "src": "theme.rs#L54-L64",
+    "members": [
+      {
+        "name": "new",
+        "code": "pub fn new() -> Self",
+        "src": "theme.rs#L66-L68"
+      },
+      {
+        "name": "radius",
+        "code": "pub fn radius(self, v: f32) -> Self",
+        "src": "theme.rs#L69-L72"
+      },
+      {
+        "name": "padding",
+        "code": "pub fn padding(self, v: impl Into<Insets>) -> Self",
+        "src": "theme.rs#L73-L76"
+      },
+      {
+        "name": "min_height",
+        "code": "pub fn min_height(self, v: f32) -> Self",
+        "src": "theme.rs#L77-L80"
+      },
+      {
+        "name": "background",
+        "code": "pub fn background(self, v: impl Into<Fill>) -> Self",
+        "src": "theme.rs#L81-L84"
+      },
+      {
+        "name": "ink",
+        "code": "pub fn ink(self, v: Color) -> Self",
+        "src": "theme.rs#L85-L88"
+      },
+      {
+        "name": "border",
+        "code": "pub fn border(self, v: Color, w: f32) -> Self",
+        "src": "theme.rs#L89-L92"
+      },
+      {
+        "name": "hover",
+        "code": "pub fn hover(self, v: Color) -> Self",
+        "src": "theme.rs#L93-L96"
+      },
+      {
+        "name": "pressed",
+        "code": "pub fn pressed(self, v: Color) -> Self",
+        "src": "theme.rs#L97-L100"
+      },
+      {
+        "name": "spring",
+        "code": "pub fn spring(self, v: f32) -> Self",
+        "src": "theme.rs#L101-L104"
+      },
+      {
+        "name": "overlay",
+        "code": "pub fn overlay(self, v: Self) -> Self",
+        "src": "theme.rs#L105-L117"
+      }
+    ]
+  },
+  {
+    "key": "struct-taskhub",
+    "name": "TaskHub",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct TaskHub(/* private fields */);",
+    "src": "jobs.rs#L131",
+    "members": [
+      {
+        "name": "new",
+        "code": "pub fn new(wake: impl Fn() + Send + Sync + 'static) -> Self",
+        "src": "jobs.rs#L134-L145"
+      },
+      {
+        "name": "enter",
+        "code": "pub fn enter<R>(&self, body: impl FnOnce() -> R) -> R",
+        "src": "jobs.rs#L146-L158"
+      },
+      {
+        "name": "drain",
+        "code": "pub fn drain(&self) -> usize",
+        "src": "jobs.rs#L159-L169"
+      },
+      {
+        "name": "pending",
+        "code": "pub fn pending(&self) -> usize",
+        "src": "jobs.rs#L170-L172"
+      }
+    ]
+  },
+  {
+    "key": "struct-textcachestats",
+    "name": "TextCacheStats",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct TextCacheStats {\n    pub shaped: u64,\n    pub hits: u64,\n    pub entries: usize,\n}",
+    "src": "text.rs#L179-L183",
+    "members": []
+  },
+  {
+    "key": "struct-texthit",
+    "name": "TextHit",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct TextHit {\n    pub byte: usize,\n    pub row: usize,\n    pub inside: bool,\n}",
+    "src": "typeset.rs#L14-L19",
+    "members": []
+  },
+  {
+    "key": "struct-textline",
+    "name": "TextLine",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct TextLine {\n    pub bytes: Range<usize>,\n    pub width: f32,\n    pub truncated: bool,\n    pub hyphenated: bool,\n}",
+    "src": "text.rs#L82-L89",
+    "members": []
+  },
+  {
+    "key": "struct-textmetrics",
+    "name": "TextMetrics",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct TextMetrics {\n    pub width: f32,\n    pub height: f32,\n    pub lines: usize,\n}",
+    "src": "text.rs#L75-L79",
+    "members": []
+  },
+  {
+    "key": "struct-textoptions",
+    "name": "TextOptions",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct TextOptions {\n    pub white_space: WhiteSpace,\n    pub word_break: WordBreak,\n}",
+    "src": "text.rs#L29-L32",
+    "members": []
+  },
+  {
+    "key": "struct-textsegment",
+    "name": "TextSegment",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct TextSegment<'a> {\n    pub bytes: Range<usize>,\n    pub text: &'a str,\n    pub kind: SegmentKind,\n    pub advance: f32,\n    pub break_after: bool,\n    pub bidi_level: u8,\n}",
+    "src": "text.rs#L104-L112",
+    "members": []
+  },
+  {
+    "key": "struct-textselection",
+    "name": "TextSelection",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct TextSelection<A> { /* private fields */ }",
+    "src": "selection.rs#L7-L13",
+    "members": [
+      {
+        "name": "range",
+        "code": "pub fn range(&self) -> Range<usize>",
+        "src": "selection.rs#L15-L17"
+      },
+      {
+        "name": "head",
+        "code": "pub fn head(&self) -> usize",
+        "src": "selection.rs#L18-L20"
+      },
+      {
+        "name": "target",
+        "code": "pub fn target(&self) -> &A",
+        "src": "selection.rs#L21-L23"
+      }
+    ]
+  },
+  {
+    "key": "struct-textspan",
+    "name": "TextSpan",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct TextSpan {\n    pub text: String,\n    pub font: Font,\n    pub ink: Option<Color>,\n    pub background: Option<Color>,\n    pub padding: f32,\n    pub atomic: bool,\n    pub underline: bool,\n}",
+    "src": "rich.rs#L7-L15",
+    "members": [
+      {
+        "name": "new",
+        "code": "pub fn new(text: impl Into<String>, font: Font) -> Self",
+        "src": "rich.rs#L17-L27"
+      },
+      {
+        "name": "ink",
+        "code": "pub fn ink(self, c: Color) -> Self",
+        "src": "rich.rs#L28-L31"
+      },
+      {
+        "name": "background",
+        "code": "pub fn background(self, c: Color) -> Self",
+        "src": "rich.rs#L32-L35"
+      },
+      {
+        "name": "padding",
+        "code": "pub fn padding(self, n: f32) -> Self",
+        "src": "rich.rs#L36-L39"
+      },
+      {
+        "name": "atomic",
+        "code": "pub fn atomic(self) -> Self",
+        "src": "rich.rs#L40-L43"
+      },
+      {
+        "name": "underline",
+        "code": "pub fn underline(self) -> Self",
+        "src": "rich.rs#L44-L47"
+      }
+    ]
+  },
+  {
+    "key": "struct-theme",
+    "name": "Theme",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct Theme(/* private fields */);",
+    "src": "theme.rs#L130",
+    "members": [
+      {
+        "name": "new",
+        "code": "pub fn new(colors: Palette) -> Self",
+        "src": "theme.rs#L160-L162"
+      },
+      {
+        "name": "light",
+        "code": "pub fn light() -> Self",
+        "src": "theme.rs#L163-L165"
+      },
+      {
+        "name": "dark",
+        "code": "pub fn dark() -> Self",
+        "src": "theme.rs#L166-L178"
+      },
+      {
+        "name": "colors",
+        "code": "pub fn colors(&self) -> Palette",
+        "src": "theme.rs#L179-L181"
+      },
+      {
+        "name": "palette",
+        "code": "pub fn palette(self, p: Palette) -> Self",
+        "src": "theme.rs#L182-L185"
+      },
+      {
+        "name": "corner_radius",
+        "code": "pub fn corner_radius(self, r: f32) -> Self",
+        "src": "theme.rs#L188-L191",
+        "note": "A single default for window chrome and controls. Fill and hit geometry agree. Widget styles and explicit per-instance radii win."
+      },
+      {
+        "name": "radius_for",
+        "code": "pub fn radius_for(&self, kind: &str, default: f32) -> f32",
+        "src": "theme.rs#L192-L200"
+      },
+      {
+        "name": "typography",
+        "code": "pub fn typography(self, v: Typography) -> Self",
+        "src": "theme.rs#L208-L211"
+      },
+      {
+        "name": "type_scale",
+        "code": "pub fn type_scale(self, scale: f32) -> Self",
+        "src": "theme.rs#L212-L215"
+      },
+      {
+        "name": "motion_scale",
+        "code": "pub fn motion_scale(self, speed: f32) -> Self",
+        "src": "theme.rs#L216-L219"
+      },
+      {
+        "name": "font",
+        "code": "pub fn font(&self, role: TextRole) -> Font",
+        "src": "theme.rs#L220-L224"
+      },
+      {
+        "name": "scale",
+        "code": "pub fn scale(&self) -> f32",
+        "src": "theme.rs#L225-L227"
+      },
+      {
+        "name": "style",
+        "code": "pub fn style(self, selector: &'static str, rule: Style) -> Self",
+        "src": "theme.rs#L231-L238"
+      },
+      {
+        "name": "rule",
+        "code": "pub fn rule(&self, kind: &str, class: Option<&str>) -> Style",
+        "src": "theme.rs#L239-L244"
+      },
+      {
+        "name": "provide",
+        "code": "pub fn provide<T: 'static>(self, value: T) -> Self",
+        "src": "theme.rs#L246-L251",
+        "note": "Store a typed component token, e.g. ChartColors or ChatSpacing."
+      },
+      {
+        "name": "get",
+        "code": "pub fn get<T: 'static>(&self) -> Option<&T>",
+        "src": "theme.rs#L252-L258"
+      }
+    ]
+  },
+  {
+    "key": "struct-timeline",
+    "name": "Timeline",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct Timeline(/* private fields */);",
+    "src": "timeline.rs#L41",
+    "members": [
+      {
+        "name": "begin",
+        "code": "pub fn begin(&self, now: Instant, reduced_motion: bool)",
+        "src": "timeline.rs#L43-L54"
+      },
+      {
+        "name": "finish",
+        "code": "pub fn finish(&self) -> bool",
+        "src": "timeline.rs#L55-L61"
+      },
+      {
+        "name": "clear",
+        "code": "pub fn clear(&self)",
+        "src": "timeline.rs#L62-L64"
+      },
+      {
+        "name": "active",
+        "code": "pub fn active(&self) -> bool",
+        "src": "timeline.rs#L65-L67"
+      },
+      {
+        "name": "seconds",
+        "code": "pub fn seconds(&self, hz: u32) -> f32",
+        "src": "timeline.rs#L70-L81",
+        "note": "Shares one clock across components, materials and custom drawing. Only visible callers request another frame. Reduced motion freezes it."
+      },
+      {
+        "name": "playback",
+        "code": "pub fn playback(&self, key: impl Hash, speed: f32, hz: u32) -> f32",
+        "src": "timeline.rs#L84-L107",
+        "note": "A per-widget playhead, in seconds. Zero speed pauses at the current frame, negative speed plays backwards. Caller keys live while visible."
+      },
+      {
+        "name": "next_wakeup",
+        "code": "pub fn next_wakeup(&self) -> Option<Instant>",
+        "src": "timeline.rs#L108-L117"
+      },
+      {
+        "name": "spring",
+        "code": "pub fn spring(&self, key: impl Hash, target: f32, frequency: f32) -> f32",
+        "src": "timeline.rs#L118-L149"
+      },
+      {
+        "name": "bounds",
+        "code": "pub fn bounds(&self, key: impl Hash, r: Rect, f: f32) -> Rect",
+        "src": "timeline.rs#L150-L154"
+      },
+      {
+        "name": "color",
+        "code": "pub fn color(&self, key: impl Hash, v: Color, f: f32) -> Color",
+        "src": "timeline.rs#L155-L162"
+      }
+    ]
+  },
+  {
+    "key": "struct-transform",
+    "name": "Transform",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct Transform {\n    pub xx: f32,\n    pub xy: f32,\n    pub yx: f32,\n    pub yy: f32,\n    pub dx: f32,\n    pub dy: f32,\n}",
+    "src": "transform.rs#L5-L12",
+    "members": [
+      {
+        "name": "translate",
+        "code": "pub fn translate(x: f32, y: f32) -> Self",
+        "src": "transform.rs#L27-L33"
+      },
+      {
+        "name": "scale",
+        "code": "pub fn scale(x: f32, y: f32) -> Self",
+        "src": "transform.rs#L34-L40"
+      },
+      {
+        "name": "rotate",
+        "code": "pub fn rotate(radians: f32) -> Self",
+        "src": "transform.rs#L41-L50"
+      },
+      {
+        "name": "around",
+        "code": "pub fn around(self, p: Point) -> Self",
+        "src": "transform.rs#L51-L55"
+      },
+      {
+        "name": "child",
+        "code": "pub fn child(self, t: Self) -> Self",
+        "src": "transform.rs#L56-L66"
+      },
+      {
+        "name": "inverse",
+        "code": "pub fn inverse(self) -> Option<Self>",
+        "src": "transform.rs#L67-L80"
+      },
+      {
+        "name": "point",
+        "code": "pub fn point(self, p: Point) -> Point",
+        "src": "transform.rs#L81-L86"
+      },
+      {
+        "name": "bounds",
+        "code": "pub fn bounds(self, r: Rect) -> Rect",
+        "src": "transform.rs#L87-L95"
+      }
+    ]
+  },
+  {
+    "key": "struct-typography",
+    "name": "Typography",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct Typography {\n    pub body: Font,\n    pub heading: Font,\n    pub caption: Font,\n    pub code: Font,\n}",
+    "src": "theme.rs#L19-L24",
+    "members": [
+      {
+        "name": "family",
+        "code": "pub fn family(self, name: &'static str) -> Self",
+        "src": "theme.rs#L36-L41"
+      },
+      {
+        "name": "font",
+        "code": "pub fn font(&self, role: TextRole) -> Font",
+        "src": "theme.rs#L42-L49"
+      }
+    ]
+  },
+  {
+    "key": "struct-viewport",
+    "name": "Viewport",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct Viewport {\n    pub bounds: Rect,\n    pub offset: f32,\n    pub limit: f32,\n}",
+    "src": "geometry.rs#L136-L140",
+    "members": [
+      {
+        "name": "new",
+        "code": "pub fn new(bounds: Rect, offset: f32, height: f32) -> Self",
+        "src": "geometry.rs#L142-L149"
+      },
+      {
+        "name": "rows",
+        "code": "pub fn rows(\n    self,\n    count: usize,\n    height: f32,\n) -> impl Iterator<Item = (usize, Rect)>",
+        "src": "geometry.rs#L150-L165"
+      },
+      {
+        "name": "thumb",
+        "code": "pub fn thumb(self) -> Option<Rect>",
+        "src": "geometry.rs#L166-L178"
+      },
+      {
+        "name": "reveal",
+        "code": "pub fn reveal(self, item: Rect) -> f32",
+        "src": "geometry.rs#L179-L186"
+      }
+    ]
+  },
+  {
+    "key": "struct-virtuallist",
+    "name": "VirtualList",
+    "kind": "struct",
+    "module": "",
+    "code": "pub struct VirtualList { /* private fields */ }",
+    "src": "list.rs#L158-L162",
+    "members": [
+      {
+        "name": "new",
+        "code": "pub fn new() -> Self",
+        "src": "list.rs#L175-L177"
+      },
+      {
+        "name": "overscan",
+        "code": "pub fn overscan(self, n: usize) -> Self",
+        "src": "list.rs#L178-L181"
+      },
+      {
+        "name": "stats",
+        "code": "pub fn stats(&self) -> LayoutStats",
+        "src": "list.rs#L182-L184"
+      },
+      {
+        "name": "clear",
+        "code": "pub fn clear(&self)",
+        "src": "list.rs#L185-L187"
+      },
+      {
+        "name": "fixed",
+        "code": "pub fn fixed<'a, 'row: 'a, A: Clone + PartialEq + 'row>(\n    &self,\n    n: usize,\n    height: f32,\n    build: impl Fn(usize) -> Element<'row, A> + 'a,\n) -> Element<'a, A>",
+        "src": "list.rs#L188-L207"
+      },
+      {
+        "name": "indexed",
+        "code": "pub fn indexed<'a, 'row: 'a, A: Clone + PartialEq + 'row, K: Clone + Eq + Hash + 'a>(\n    &self,\n    index: &'a RowHeights<K>,\n    build: impl Fn(usize, &K) -> Element<'row, A> + 'a,\n) -> Element<'a, A>",
+        "src": "list.rs#L208-L226"
+      }
+    ]
+  },
+  {
+    "key": "trait-interpolate",
+    "name": "Interpolate",
+    "kind": "trait",
+    "module": "",
+    "code": "pub trait Interpolate: Sized + Clone {\n    // Required method\n    fn interpolate(&self, to: &Self, t: f32) -> Self;\n}",
+    "src": "animation.rs#L6-L8",
+    "members": [
+      {
+        "name": "interpolate",
+        "code": "fn interpolate(&self, to: &Self, t: f32) -> Self",
+        "src": "animation.rs#L7"
+      }
+    ]
+  },
+  {
+    "key": "type-widget",
+    "name": "Widget",
+    "kind": "type",
+    "module": "",
+    "code": "pub type Widget = Element<'static, Handler>;",
+    "src": "handlers.rs#L56",
+    "members": []
+  },
+  {
+    "key": "win-enum-anchor",
+    "name": "Anchor",
+    "kind": "enum",
+    "module": "win",
+    "code": "pub enum Anchor {\n    Top,\n    Left(f32),\n    Right(f32),\n    Center,\n    Pointer,\n    Physical(i32, i32),\n}",
+    "src": "win/api.rs#L7-L14",
+    "members": []
+  },
+  {
+    "key": "win-enum-event",
+    "name": "Event",
+    "kind": "enum",
+    "module": "win",
+    "code": "pub enum Event<A, M> {\n    Adjust(WindowId, A, f32),\n    Click(WindowId, A),\n    Context(WindowId, Option<A>),\n    Drag {\n        window: WindowId,\n        action: A,\n        delta: Point,\n        point: Point,\n        over: Option<A>,\n        resize: Option<ResizeDrag>,\n        finished: bool,\n    },\n    Scroll(WindowId, A, f32),\n    Change(WindowId, A, String),\n    Submit(WindowId, A, String),\n    Key(WindowId, Key),\n    Close(WindowId),\n    Blur(WindowId),\n    Activated(WindowId),\n    Hotkey,\n    Tray {\n        right: bool,\n    },\n    Tick(Instant),\n    Message(M),\n}",
+    "src": "win/api.rs#L145-L172",
+    "members": [
+      {
+        "name": "window",
+        "code": "pub fn window(&self) -> Option<WindowId>",
+        "src": "win/api.rs#L175-L190",
+        "note": "Stable identity of the owning native window for targeted events."
+      }
+    ]
+  },
+  {
+    "key": "win-enum-key",
+    "name": "Key",
+    "kind": "enum",
+    "module": "win",
+    "code": "pub enum Key {\n    Escape,\n    Enter,\n    Space,\n    Up,\n    Down,\n    Left,\n    Right,\n    Delete,\n    Home,\n    End,\n    Other(u16),\n}",
+    "src": "win/api.rs#L131-L143",
+    "members": []
+  },
+  {
+    "key": "win-fn-alert",
+    "name": "alert",
+    "kind": "fn",
+    "module": "win",
+    "code": "pub fn alert(title: &str, message: &str)",
+    "src": "win/platform.rs#L190-L199",
+    "members": []
+  },
+  {
+    "key": "win-fn-copy_text",
+    "name": "copy_text",
+    "kind": "fn",
+    "module": "win",
+    "code": "pub fn copy_text(text: &str) -> bool",
+    "src": "win/platform.rs#L200-L224",
+    "members": []
+  },
+  {
+    "key": "win-fn-run",
+    "name": "run",
+    "kind": "fn",
+    "module": "win",
+    "code": "pub fn run<T: Application>(app: &mut T, options: Options) -> Result<()>",
+    "src": "win/host.rs#L1372-L1453",
+    "members": []
+  },
+  {
+    "key": "win-fn-screen_sample",
+    "name": "screen_sample",
+    "kind": "fn",
+    "module": "win",
+    "code": "pub fn screen_sample(points: &[(i32, i32)]) -> Option<Color>",
+    "src": "win/platform.rs#L226-L247",
+    "members": []
+  },
+  {
+    "key": "win-fn-validate_shader",
+    "name": "validate_shader",
+    "kind": "fn",
+    "module": "win",
+    "code": "pub fn validate_shader(source: &str) -> Result<(), String>",
+    "src": "win/shaders.rs#L66-L68",
+    "members": []
+  },
+  {
+    "key": "win-fn-window",
+    "name": "window",
+    "kind": "fn",
+    "module": "win",
+    "code": "pub fn window(title: impl Into<String>) -> Window",
+    "src": "win/launcher.rs#L25-L42",
+    "members": []
+  },
+  {
+    "key": "win-struct-commands",
+    "name": "Commands",
+    "kind": "struct",
+    "module": "win",
+    "code": "pub struct Commands<A> { /* private fields */ }",
+    "src": "win/api.rs#L192-L205",
+    "members": [
+      {
+        "name": "pointer",
+        "code": "pub fn pointer(&self) -> Option<Point>",
+        "src": "win/api.rs#L226-L228",
+        "note": "Window-local pointer for a click. None for keyboard and assistive input."
+      },
+      {
+        "name": "tracked",
+        "code": "pub fn tracked(&mut self)",
+        "src": "win/api.rs#L231-L233",
+        "note": "Redraw only subscribers to changed signals, explicitly requested windows, and surfaces with new input, size or animation state."
+      },
+      {
+        "name": "invalidate",
+        "code": "pub fn invalidate(&mut self, id: WindowId)",
+        "src": "win/api.rs#L234-L239"
+      },
+      {
+        "name": "open_window",
+        "code": "pub fn open_window(&mut self, spec: WindowSpec) -> WindowId",
+        "src": "win/api.rs#L242-L250",
+        "note": "Reserve an identity now, mount after this event. IDs are never recycled, so a late background response cannot target another window."
+      },
+      {
+        "name": "close_window",
+        "code": "pub fn close_window(&mut self, id: WindowId)",
+        "src": "win/api.rs#L254-L258",
+        "note": "Destroy the native window and all of its host-side interaction state. Closing the final window ends the event loop. Returning None from view instead hides the window for reuse."
+      },
+      {
+        "name": "activate",
+        "code": "pub fn activate(&mut self, id: WindowId)",
+        "src": "win/api.rs#L259-L261"
+      },
+      {
+        "name": "minimize",
+        "code": "pub fn minimize(&mut self, id: WindowId)",
+        "src": "win/api.rs#L262-L264"
+      },
+      {
+        "name": "focus",
+        "code": "pub fn focus(&mut self, id: WindowId, action: A)",
+        "src": "win/api.rs#L265-L267"
+      },
+      {
+        "name": "end_edit",
+        "code": "pub fn end_edit(&mut self, id: WindowId)",
+        "src": "win/api.rs#L268-L270"
+      },
+      {
+        "name": "reposition",
+        "code": "pub fn reposition(&mut self, id: WindowId)",
+        "src": "win/api.rs#L271-L273"
+      },
+      {
+        "name": "move_by",
+        "code": "pub fn move_by(&mut self, id: WindowId, delta: Point)",
+        "src": "win/api.rs#L274-L276"
+      },
+      {
+        "name": "quit",
+        "code": "pub fn quit(&mut self)",
+        "src": "win/api.rs#L277-L279"
+      }
+    ]
+  },
+  {
+    "key": "win-struct-display",
+    "name": "Display",
+    "kind": "struct",
+    "module": "win",
+    "code": "pub struct Display {\n    pub work: Rect,\n    pub origin: (i32, i32),\n    pub scale: f32,\n    pub reduced_motion: bool,\n}",
+    "src": "win/api.rs#L16-L22",
+    "members": [
+      {
+        "name": "place",
+        "code": "pub fn place(\n    &self,\n    anchor: Anchor,\n    area: Rect,\n    cursor: (i32, i32),\n) -> (i32, i32)",
+        "src": "win/api.rs#L24-L43"
+      }
+    ]
+  },
+  {
+    "key": "win-struct-frameinfo",
+    "name": "FrameInfo",
+    "kind": "struct",
+    "module": "win",
+    "code": "pub struct FrameInfo {\n    pub window: WindowId,\n    pub started: Instant,\n    pub build: Duration,\n    pub submit: Duration,\n    pub stages: SubmitTimings,\n    pub layers: usize,\n    pub targets: usize,\n    pub damage: Option<Rect>,\n    pub regions: usize,\n    pub repainted_pixels: u64,\n    pub resources: ResourceStats,\n    pub gpu: bool,\n    pub shader_draws: usize,\n    pub shader_failures: usize,\n}",
+    "src": "win/api.rs#L325-L341",
+    "members": []
+  },
+  {
+    "key": "win-struct-options",
+    "name": "Options",
+    "kind": "struct",
+    "module": "win",
+    "code": "pub struct Options {\n    pub foreground: bool,\n    pub class: &'static str,\n    pub windows: Vec<WindowSpec>,\n    pub tray: Option<&'static str>,\n    pub hotkey: Option<(u32, u32)>,\n    pub hardware: bool,\n}",
+    "src": "win/api.rs#L109-L117",
+    "members": [
+      {
+        "name": "new",
+        "code": "pub fn new(class: &'static str, windows: Vec<WindowSpec>) -> Self",
+        "src": "win/api.rs#L119-L128"
+      }
+    ]
+  },
+  {
+    "key": "win-struct-proxy",
+    "name": "Proxy",
+    "kind": "struct",
+    "module": "win",
+    "code": "pub struct Proxy<M> { /* private fields */ }",
+    "src": "win/api.rs#L282-L285",
+    "members": [
+      {
+        "name": "channel",
+        "code": "pub fn channel() -> (Self, Receiver<M>)",
+        "src": "win/api.rs#L296-L299",
+        "note": "An offscreen runner can drain this channel without a Windows message pump."
+      },
+      {
+        "name": "send",
+        "code": "pub fn send(&self, message: M) -> bool",
+        "src": "win/api.rs#L300-L310"
+      }
+    ]
+  },
+  {
+    "key": "win-struct-renderer",
+    "name": "Renderer",
+    "kind": "struct",
+    "module": "win",
+    "code": "pub struct Renderer { /* private fields */ }",
+    "src": "win/surface.rs#L43-L49",
+    "members": [
+      {
+        "name": "new",
+        "code": "pub fn new(accelerated: bool) -> Result<Self>",
+        "src": "win/surface.rs#L51-L70"
+      },
+      {
+        "name": "accelerated",
+        "code": "pub fn accelerated(&self) -> bool",
+        "src": "win/surface.rs#L71-L73"
+      },
+      {
+        "name": "resources",
+        "code": "pub fn resources(&self) -> ResourceStats",
+        "src": "win/surface.rs#L74-L78"
+      },
+      {
+        "name": "shader_stats",
+        "code": "pub fn shader_stats(&self) -> (usize, usize)",
+        "src": "win/surface.rs#L79-L81"
+      },
+      {
+        "name": "rgba",
+        "code": "pub fn rgba<A>(\n    &mut self,\n    scene: &Scene<A>,\n    scale: f32,\n) -> Result<(u32, u32, Vec<u8>)>",
+        "src": "win/surface.rs#L318-L335",
+        "note": "Offline snapshot of the actual scene without opening a window."
+      },
+      {
+        "name": "save_png",
+        "code": "pub fn save_png<A>(\n    &mut self,\n    scene: &Scene<A>,\n    scale: f32,\n    file: impl AsRef<Path>,\n) -> Result<(), Box<dyn Error>>",
+        "src": "win/surface.rs#L336-L350"
+      }
+    ]
+  },
+  {
+    "key": "win-struct-resourcestats",
+    "name": "ResourceStats",
+    "kind": "struct",
+    "module": "win",
+    "code": "pub struct ResourceStats {\n    pub layout_hits: u64,\n    pub geometry_hits: u64,\n    pub geometries: u64,\n    pub text_layouts: u64,\n    pub image_hits: u64,\n    pub image_uploads: u64,\n    pub image_bytes: u64,\n    pub shader_hits: u64,\n    pub shader_bytes: u64,\n    pub shader_allocations: u64,\n    pub shader_targets: usize,\n    pub shader_evictions: u64,\n    pub vertex_baked: bool,\n    pub baked_shaders: u64,\n    pub runtime_compilations: u64,\n    pub software_shaders: bool,\n    pub surfaces: u64,\n}",
+    "src": "win/cache.rs#L18-L40",
+    "members": []
+  },
+  {
+    "key": "win-struct-submittimings",
+    "name": "SubmitTimings",
+    "kind": "struct",
+    "module": "win",
+    "code": "pub struct SubmitTimings {\n    pub acquire: Duration,\n    pub draw: Duration,\n    pub release: Duration,\n    pub commit: Duration,\n}",
+    "src": "win/api.rs#L316-L321",
+    "members": []
+  },
+  {
+    "key": "win-struct-view",
+    "name": "View",
+    "kind": "struct",
+    "module": "win",
+    "code": "pub struct View<A> {\n    pub scene: Scene<A>,\n    pub anchor: Anchor,\n    pub no_activate: bool,\n    pub mask: Option<(Rect, f32)>,\n    /* private fields */\n}",
+    "src": "win/api.rs#L45-L53",
+    "members": [
+      {
+        "name": "new",
+        "code": "pub fn new(scene: Scene<A>, anchor: Anchor) -> Self",
+        "src": "win/api.rs#L55-L64"
+      },
+      {
+        "name": "stable_top",
+        "code": "pub fn stable_top(self, max_width: f32, target_height: f32) -> Self",
+        "src": "win/api.rs#L69-L74",
+        "note": "Keep the center of an animated top popup stationary on the desktop. Supply its widest layout and the height it is animating towards. The host translates the visual, hit mask, IME and accessibility tree together. Other anchors and atomic layered windows need no staging."
+      },
+      {
+        "name": "passive",
+        "code": "pub fn passive(self) -> Self",
+        "src": "win/api.rs#L75-L78"
+      },
+      {
+        "name": "rounded",
+        "code": "pub fn rounded(self, outer: Rect, radius: f32) -> Self",
+        "src": "win/api.rs#L79-L82"
+      }
+    ]
+  },
+  {
+    "key": "win-struct-window",
+    "name": "Window",
+    "kind": "struct",
+    "module": "win",
+    "code": "pub struct Window { /* private fields */ }",
+    "src": "win/launcher.rs#L9-L24",
+    "members": [
+      {
+        "name": "on_frame",
+        "code": "pub fn on_frame(self, callback: impl FnMut(FrameInfo) + 'static) -> Self",
+        "src": "win/launcher.rs#L45-L48",
+        "note": "Observe actual native frame submissions without installing an extra timer."
+      },
+      {
+        "name": "on_close_requested",
+        "code": "pub fn on_close_requested(self, check: impl FnMut() -> bool + 'static) -> Self",
+        "src": "win/launcher.rs#L51-L54",
+        "note": "Return false to defer the close, for example until the user has confirmed a save dialog. Explicit application exit still calls on_closed."
+      },
+      {
+        "name": "close_on_escape",
+        "code": "pub fn close_on_escape(self, enabled: bool) -> Self",
+        "src": "win/launcher.rs#L56-L59",
+        "note": "Menus, dialogs and text editing consume Escape first."
+      },
+      {
+        "name": "always_on_top",
+        "code": "pub fn always_on_top(self, enabled: bool) -> Self",
+        "src": "win/launcher.rs#L60-L63"
+      },
+      {
+        "name": "anchor",
+        "code": "pub fn anchor(self, anchor: Anchor) -> Self",
+        "src": "win/launcher.rs#L64-L67"
+      },
+      {
+        "name": "on_closed",
+        "code": "pub fn on_closed(self, callback: impl FnOnce() + 'static) -> Self",
+        "src": "win/launcher.rs#L74-L77"
+      },
+      {
+        "name": "size",
+        "code": "pub fn size(self, width: f32, height: f32) -> Self",
+        "src": "win/launcher.rs#L78-L82"
+      },
+      {
+        "name": "resizable",
+        "code": "pub fn resizable(self, min_width: f32, min_height: f32) -> Self",
+        "src": "win/launcher.rs#L85-L88",
+        "note": "Opt into native pointer resizing from all edges. Fixed-size windows, HUDs and popovers keep their existing behaviour."
+      },
+      {
+        "name": "theme",
+        "code": "pub fn theme(self, t: impl Into<Theme>) -> Self",
+        "src": "win/launcher.rs#L89-L92"
+      },
+      {
+        "name": "bind_theme",
+        "code": "pub fn bind_theme(self, t: &Signal<Theme>) -> Self",
+        "src": "win/launcher.rs#L93-L96"
+      },
+      {
+        "name": "radius",
+        "code": "pub fn radius(self, v: f32) -> Self",
+        "src": "win/launcher.rs#L97-L100"
+      },
+      {
+        "name": "title_bar",
+        "code": "pub fn title_bar(self, on: bool) -> Self",
+        "src": "win/launcher.rs#L101-L104"
+      },
+      {
+        "name": "hardware",
+        "code": "pub fn hardware(self, on: bool) -> Self",
+        "src": "win/launcher.rs#L105-L108"
+      },
+      {
+        "name": "snapshot",
+        "code": "pub fn snapshot(\n    self,\n    file: impl AsRef<Path>,\n    scale: f32,\n    view: impl Fn(&mut Scope<'_>) -> Widget + 'static,\n) -> Result<(), Box<dyn Error>>",
+        "src": "win/launcher.rs#L123-L144",
+        "note": "Render the same chrome, components, font metrics, materials and bounds as a native window. Intended for visual tests and design previews."
+      },
+      {
+        "name": "run",
+        "code": "pub fn run(\n    self,\n    view: impl Fn(&mut Scope<'_>) -> Widget + 'static,\n) -> Result<()>",
+        "src": "win/launcher.rs#L145-L153"
+      }
+    ]
+  },
+  {
+    "key": "win-struct-windowhandle",
+    "name": "WindowHandle",
+    "kind": "struct",
+    "module": "win",
+    "code": "pub struct WindowHandle { /* private fields */ }",
+    "src": "win/windows.rs#L30-L33",
+    "members": [
+      {
+        "name": "id",
+        "code": "pub fn id(&self) -> WindowId",
+        "src": "win/windows.rs#L65-L67"
+      },
+      {
+        "name": "open",
+        "code": "pub fn open(\n    &self,\n    window: Window,\n    view: impl Fn(&mut Scope<'_>) -> Widget + 'static,\n)",
+        "src": "win/windows.rs#L68-L70"
+      },
+      {
+        "name": "open_once",
+        "code": "pub fn open_once(\n    &self,\n    key: impl Into<String>,\n    window: Window,\n    view: impl Fn(&mut Scope<'_>) -> Widget + 'static,\n)",
+        "src": "win/windows.rs#L73-L80",
+        "note": "Repeated requests for a key bring the current window to the front. Closing it releases the key, so the next open starts with fresh state."
+      },
+      {
+        "name": "set_title",
+        "code": "pub fn set_title(&self, title: impl Into<String>)",
+        "src": "win/windows.rs#L82-L84",
+        "note": "Also updates the taskbar caption and the accessible window name."
+      },
+      {
+        "name": "maximize",
+        "code": "pub fn maximize(&self)",
+        "src": "win/windows.rs#L87-L89",
+        "note": "Resizable windows fill the current monitor work area, keeping the previous size and position for restore."
+      },
+      {
+        "name": "restore",
+        "code": "pub fn restore(&self)",
+        "src": "win/windows.rs#L90-L92"
+      },
+      {
+        "name": "toggle_maximize",
+        "code": "pub fn toggle_maximize(&self)",
+        "src": "win/windows.rs#L93-L95"
+      },
+      {
+        "name": "close",
+        "code": "pub fn close(&self)",
+        "src": "win/windows.rs#L96-L98"
+      },
+      {
+        "name": "focus",
+        "code": "pub fn focus(&self)",
+        "src": "win/windows.rs#L99-L101"
+      },
+      {
+        "name": "minimize",
+        "code": "pub fn minimize(&self)",
+        "src": "win/windows.rs#L102-L104"
+      },
+      {
+        "name": "quit",
+        "code": "pub fn quit(&self)",
+        "src": "win/windows.rs#L105-L107"
+      }
+    ]
+  },
+  {
+    "key": "win-struct-windowspec",
+    "name": "WindowSpec",
+    "kind": "struct",
+    "module": "win",
+    "code": "pub struct WindowSpec {\n    pub title: &'static str,\n    pub taskbar: bool,\n    pub topmost: bool,\n    pub through: bool,\n}",
+    "src": "win/api.rs#L85-L90",
+    "members": [
+      {
+        "name": "popup",
+        "code": "pub const fn popup(title: &'static str) -> Self",
+        "src": "win/api.rs#L92-L99"
+      },
+      {
+        "name": "normal",
+        "code": "pub const fn normal(title: &'static str) -> Self",
+        "src": "win/api.rs#L100-L107"
+      }
+    ]
+  },
+  {
+    "key": "win-trait-application",
+    "name": "Application",
+    "kind": "trait",
+    "module": "win",
+    "code": "pub trait Application {\n    type Action: PartialEq + Clone;\n    type Message: Send + 'static;\n    // Required methods\n    fn event(\n        &mut self,\n        event: Event<Self::Action, Self::Message>,\n        commands: &mut Commands<Self::Action>,\n    );\n    fn view(\n        &mut self,\n        window: WindowId,\n        display: Display,\n        input: Input<Self::Action>,\n    ) -> Option<View<Self::Action>>;\n    // Provided methods\n    fn preload_shaders(&self) -> &'static [&'static str] { ... }\n    fn preload_materials(&self) -> &'static [Shader] { ... }\n    fn window_title(&self, _id: WindowId) -> Option<&str> { ... }\n    fn started(&mut self, _proxy: Proxy<Self::Message>, _gpu: bool) { ... }\n    fn presented(&mut self, _frame: FrameInfo) { ... }\n    fn finish_view(&mut self, _id: WindowId, scene: &mut Scene<Self::Action>) { ... }\n    fn next_wakeup(&self) -> Option<Instant> { ... }\n    fn closing(&mut self) { ... }\n}",
+    "src": "win/api.rs#L342-L380",
+    "members": [
+      {
+        "name": "Action",
+        "code": "type Action: PartialEq + Clone",
+        "src": "win/api.rs#L343"
+      },
+      {
+        "name": "Message",
+        "code": "type Message: Send + 'static",
+        "src": "win/api.rs#L344"
+      },
+      {
+        "name": "event",
+        "code": "fn event(\n    &mut self,\n    event: Event<Self::Action, Self::Message>,\n    commands: &mut Commands<Self::Action>,\n)",
+        "src": "win/api.rs#L358-L362"
+      },
+      {
+        "name": "view",
+        "code": "fn view(\n    &mut self,\n    window: WindowId,\n    display: Display,\n    input: Input<Self::Action>,\n) -> Option<View<Self::Action>>",
+        "src": "win/api.rs#L363-L368"
+      },
+      {
+        "name": "preload_shaders",
+        "code": "fn preload_shaders(&self) -> &'static [&'static str]",
+        "src": "win/api.rs#L346-L348",
+        "note": "Compile expensive, trusted materials before starting the animation clock."
+      },
+      {
+        "name": "preload_materials",
+        "code": "fn preload_materials(&self) -> &'static [Shader]",
+        "src": "win/api.rs#L349-L351"
+      },
+      {
+        "name": "window_title",
+        "code": "fn window_title(&self, _id: WindowId) -> Option<&str>",
+        "src": "win/api.rs#L353-L355",
+        "note": "Optional owned caption, consulted when creating a new window."
+      },
+      {
+        "name": "started",
+        "code": "fn started(&mut self, _proxy: Proxy<Self::Message>, _gpu: bool)",
+        "src": "win/api.rs#L356"
+      },
+      {
+        "name": "presented",
+        "code": "fn presented(&mut self, _frame: FrameInfo)",
+        "src": "win/api.rs#L357"
+      },
+      {
+        "name": "finish_view",
+        "code": "fn finish_view(&mut self, _id: WindowId, scene: &mut Scene<Self::Action>)",
+        "src": "win/api.rs#L372-L374",
+        "note": "Resolve deferred popups and keyboard focus after the host has restored the previous overlay state. Override to supply context to modal components. The implementation must call Scene::finish once."
+      },
+      {
+        "name": "next_wakeup",
+        "code": "fn next_wakeup(&self) -> Option<Instant>",
+        "src": "win/api.rs#L376-L378",
+        "note": "No deadline means no polling or animation loop."
+      },
+      {
+        "name": "closing",
+        "code": "fn closing(&mut self)",
+        "src": "win/api.rs#L379"
+      }
+    ]
+  },
+  {
+    "key": "win-type-windowid",
+    "name": "WindowId",
+    "kind": "type",
+    "module": "win",
+    "code": "pub type WindowId = usize;",
+    "src": "win/api.rs#L5",
+    "members": []
+  }
+]

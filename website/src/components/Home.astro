@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro'
+import Hero from './Hero.astro'
+import Lab from './Lab.astro'
+import Explore from './Explore.astro'
+import { t, type Lang } from '../lib/site'
+interface Props {
+  lang: Lang
+  entry?: boolean
+}
+const { lang, entry } = Astro.props
+const tr = t(lang)
+---
+
+<Base
+  {lang}
+  {entry}
+  title={tr('Islet · 高性能 Rust 原生 UI 框架', 'Islet · A native UI framework for Rust')}
+  description={tr(
+    '用 Islet 构建原生应用。学习 Rust 组件、响应式状态、精细排版和 GPU 材质，运行完整示例，查阅 API。',
+    'Build native applications with Islet. Explore Rust widgets, reactive state, rich typography and GPU shaders through guides, examples and the API reference.',
+  )}
+>
+  <Hero {lang} />
+  <Lab {lang} />
+  <Explore {lang} />
+</Base>

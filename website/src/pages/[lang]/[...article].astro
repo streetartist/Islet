@@ -1,0 +1,15 @@
+---
+import Book from '../../layouts/Book.astro'
+import { chapters } from '../../lib/book'
+import { locales } from '../../lib/site'
+export function getStaticPaths() {
+  return locales.flatMap((lang) =>
+    chapters(lang).map(({ path }) => ({
+      params: { lang, article: path },
+      props: { lang, path },
+    })),
+  )
+}
+---
+
+<Book {...Astro.props} />

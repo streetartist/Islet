@@ -1,0 +1,156 @@
+---
+import Base from '../../../layouts/Base.astro'
+import Icon from '../../../components/Icon.astro'
+import Command from '../../../components/Command.astro'
+import { locales, t, link, type Lang } from '../../../lib/site'
+import { exampleList } from '../../../lib/examples'
+import '../../../styles/examples.css'
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang }, props: { lang } }))
+}
+interface Props {
+  lang: Lang
+}
+const { lang } = Astro.props
+const tr = t(lang)
+const to = link(lang)
+const entries = exampleList(lang)
+const title = tr('示例库', 'Examples')
+const categories = [
+  ['all', tr('全部', 'All')],
+  ['graphics', tr('排版与图形', 'Text and graphics')],
+  ['windows', tr('应用与窗口', 'Apps and windows')],
+  ['controls', tr('基础控件', 'Controls')],
+]
+const zoom = tr('查看大图', 'View image')
+const close = tr('关闭图片', 'Close image')
+---
+
+<Base
+  {lang}
+  path="examples"
+  {title}
+  description={tr(
+    '从可运行的 Islet 应用着手。浏览原生窗口截图，复制运行命令，阅读完整 Rust 源码。',
+    'Explore real Islet applications through native screenshots, run commands and complete Rust source code.',
+  )}
+>
+  <div class="wrap showcase">
+    <header>
+      <h1>{title}</h1>
+      <p>
+        {
+          tr(
+            '这里的画面都由 Islet 原生渲染。按',
+            'Every screenshot here comes from Islet’s native renderer. Follow the ',
+          )
+        }<a class="ink-link" href={to('guide/start')}>{tr('快速开始', 'quick start')}</a>{
+          tr(
+            '准备好环境，再到仓库根目录运行对应命令。',
+            ' to set up your tools, then run a command from the repository root.',
+          )
+        }
+      </p>
+    </header>
+    <nav class="work-filter" aria-label={tr('筛选示例', 'Filter examples')}>
+      {
+        categories.map(([id, name], i) => (
+          <button type="button" data-area={id} aria-pressed={i === 0 ? 'true' : 'false'}>
+            {name}
+          </button>
+        ))
+      }
+    </nav>
+    <div class="examples-grid">
+      {
+        entries.map(
+          ({ id, title, images, sourceUrl, description, command, guide, read, label, icon, area }, i) => (
+            <section class="example" id={id} data-category={area}>
+              <a
+                href={images[0].url}
+                class="show-image"
+                data-open
+                aria-label={zoom + ' · ' + title}
+                aria-haspopup="dialog"
+              >
+                <img
+                  src={images[0].url}
+                  alt={images[0].alt}
+                  width={images[0].width}
+                  height={images[0].height}
+                  loading={i < 2 ? 'eager' : 'lazy'}
+                  decoding="async"
+                />
+                <span>
+                  <Icon name="expand" size={18} />
+                </span>
+              </a>
+              <div class="example-meta">
+                <span>
+                  <Icon name={icon} size={17} />
+                  {label}
+                </span>
+                {images.length > 1 && (
+                  <div class="example-thumbs" role="group" aria-label={title}>
+                    {images.map((image, n) => (
+                      <a
+                        href={image.url}
+                        data-thumb
+                        aria-current={n === 0 ? 'true' : undefined}
+                        title={image.alt}
+                      >
+                        <img
+                          src={image.url}
+                          alt={image.alt}
+                          loading="lazy"
+                          decoding="async"
+                          width={image.width}
+                          height={image.height}
+                        />
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+              <h2>
+                <a href={'#' + id}>{title}</a>
+              </h2>
+              <p>{description}</p>
+              <Command {lang} text={command} />
+              <div class="example-links">
+                <a class="ink-link" href={to(guide)}>
+                  <Icon name="book" size={17} />
+                  {read}
+                </a>
+                <a class="ink-link" href={sourceUrl}>
+                  <Icon name="github" size={17} />
+                  {tr('源代码', 'Source')}
+                </a>
+              </div>
+            </section>
+          ),
+        )
+      }
+    </div>
+    <aside class="more-examples">
+      <a class="ink-link" href={to() + '#lab'}
+        ><Icon name="play" size={17} />{tr('在浏览器中试用', 'Try in the browser')}</a
+      >
+      <a class="ink-link" href={to('guide/performance')}
+        ><Icon name="clock" size={17} />{tr('复现性能测试', 'Run the benchmarks')}</a
+      >
+    </aside>
+  </div>
+  <dialog id="image-viewer" aria-labelledby="viewer-caption">
+    <div class="viewer-frame">
+      <button type="button" autofocus class="viewer-close" aria-label={close}
+        ><Icon name="close" size={23} /></button
+      >
+      <figure><img alt="" class="viewer-main" /><figcaption id="viewer-caption"></figcaption></figure>
+      <div class="example-thumbs" role="group" aria-label={tr('切换图片', 'Select screenshot')}></div>
+    </div>
+  </dialog>
+  <script>
+    import '../../../lib/gallery'
+  </script>
+</Base>

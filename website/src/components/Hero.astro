@@ -1,0 +1,329 @@
+---
+import { asset, link, repo, t, version, type Lang } from '../lib/site'
+import Icon from './Icon.astro'
+interface Props {
+  lang: Lang
+}
+const { lang } = Astro.props
+const to = link(lang)
+const tr = t(lang)
+---
+
+<section class="hero">
+  <div class="wash" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <div class="pitch">
+      <a class="release" href={to('guide/releases')}
+        ><span>Islet {version}</span>{tr('发布说明', 'Release notes')}</a
+      >
+      <h1>{tr('用 Rust 构建', 'Build native UI')}<br /><em>{tr('高性能原生 UI', 'with Rust.')}</em></h1>
+      <p>
+        {
+          tr(
+            'Islet 是面向跨平台应用的 Rust UI 框架。在同一棵组件树里，自由组合交互控件、精细排版和 GPU 材质。',
+            'Islet is a Rust UI framework designed for cross-platform apps. Compose interactive widgets, rich typography and GPU shaders in one tree.',
+          )
+        }
+      </p>
+      <div class="hero-actions">
+        <a class="btn primary" href={to('guide/start')}
+          ><Icon name="book" size={19} />{tr('快速开始', 'Get started')}</a
+        >
+        <a class="btn" href={repo}><Icon name="github" size={20} /> GitHub</a>
+      </div>
+    </div>
+    <div class="art" aria-hidden="true">
+      <div class="dots"></div>
+      <svg class="trail" viewBox="0 0 800 620" fill="none">
+        <defs>
+          <linearGradient id="spline" x1="0" x2="1" y1="0" y2="0">
+            <stop stop-color="#527dff" stop-opacity="0"></stop><stop offset=".22" stop-color="#527dff"></stop>
+            <stop offset=".77" stop-color="#6896ff"></stop><stop
+              offset="1"
+              stop-color="#4bb3ff"
+              stop-opacity="0"></stop>
+          </linearGradient>
+        </defs>
+        {
+          Array.from({ length: 10 }, (_, i) => (
+            <path
+              d={
+                'M-72 ' +
+                (518 + i * 8) +
+                ' C45 ' +
+                (540 + i * 4) +
+                ' ' +
+                (94 - i * 7) +
+                ' ' +
+                (364 + i * 7) +
+                ' 255 ' +
+                (414 + i * 6) +
+                ' S555 ' +
+                (385 - i * 5) +
+                ' 664 ' +
+                (212 - i * 4) +
+                ' Q765 ' +
+                (48 - i * 2) +
+                ' 910 ' +
+                (164 - i * 6)
+              }
+              stroke="url(#spline)"
+              stroke-width="1.2"
+              opacity={i === 0 ? 0.8 : 0.17}
+            />
+          ))
+        }
+        <g stroke="#6690ff" stroke-width="1.35">
+          <path d="M94 364L255 414 416 464" opacity=".88"></path>
+          <circle cx="94" cy="364" r="4.3" fill="var(--paper)"></circle>
+          <circle cx="416" cy="464" r="4.3" fill="var(--paper)"></circle>
+          <rect x="249" y="408" width="12" height="12" fill="var(--paper)" stroke-width="2" rx="1.5"></rect>
+          <path d="m582 342 82-130 74-120" opacity=".88"></path>
+          <circle cx="738" cy="92" r="4.3" fill="var(--paper)"></circle>
+          <rect x="658" y="206" width="12" height="12" fill="var(--paper)" stroke-width="2" rx="1.5"></rect>
+        </g>
+      </svg>
+      <img
+        class="morpho"
+        alt=""
+        src={asset('morpho.webp')}
+        width="1536"
+        height="1024"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </div>
+  </div>
+</section>
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .wash {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background:
+      radial-gradient(ellipse 35% 62% at 81% 38%, #d9efff9c, transparent),
+      radial-gradient(ellipse 25% 45% at 69% 62%, #e5e6ff9c, transparent);
+  }
+  :global([data-theme='dark']) .wash {
+    background:
+      radial-gradient(ellipse 30% 60% at 79% 45%, #13398d63, transparent),
+      radial-gradient(ellipse 25% 43% at 70% 58%, #31207548, transparent);
+  }
+  .hero-inner {
+    position: relative;
+    min-height: clamp(516px, 43vw, 630px);
+    display: flex;
+    align-items: center;
+    padding: 74px 0 84px;
+  }
+  .pitch {
+    width: 54%;
+  }
+  .release {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 540;
+    font-size: 14px;
+    line-height: 24px;
+    color: var(--quiet);
+    border: 1px solid var(--line);
+    border-radius: 30px;
+    padding: 4px 14px 4px 4px;
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+  }
+  .release span {
+    color: var(--blue);
+    font: 700 13px/23px var(--font);
+    border-radius: 22px;
+    padding: 0 10px;
+    background: var(--accent-bg);
+    letter-spacing: -0.012em;
+  }
+  .release:hover {
+    color: var(--blue);
+    border-color: color-mix(in srgb, var(--blue) 38%, var(--line));
+  }
+  h1 {
+    font-size: clamp(56px, 5.7vw, 84px);
+    line-height: 1.075;
+    letter-spacing: -0.064em;
+    margin: 23px 0 21px;
+    font-weight: 800;
+  }
+  h1 em {
+    font-style: normal;
+    color: var(--action);
+    background: linear-gradient(115deg, #175aff 9%, #304bfa 55%, #6345ed);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    padding-right: 0.04em;
+  }
+  :global([data-theme='dark']) h1 em {
+    background-image: linear-gradient(112deg, #68ccff, #8ea4ff 48%, #b295ff);
+  }
+  :global(html[lang='zh-Hans']) h1 {
+    font-size: clamp(50px, 5.25vw, 76px);
+    line-height: 1.195;
+    letter-spacing: -0.035em;
+    margin: 21px 0 19px;
+  }
+  .pitch p {
+    max-width: 514px;
+    width: 91%;
+    font-size: clamp(18px, 1.45vw, 20px);
+    line-height: 1.65;
+    color: var(--quiet);
+    letter-spacing: -0.013em;
+  }
+  :global(html[lang='zh-Hans']) .pitch p {
+    line-height: 1.82;
+    font-size: clamp(17px, 1.39vw, 20px);
+    max-width: 514px;
+    letter-spacing: 0.006em;
+    text-wrap: balance;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    margin-top: 32px;
+  }
+  .art {
+    position: absolute;
+    width: 60.5%;
+    aspect-ratio: 800/620;
+    top: 49%;
+    right: -6.5%;
+    transform: translateY(-50%);
+    z-index: -1;
+    user-select: none;
+    pointer-events: none;
+  }
+  .dots {
+    position: absolute;
+    inset: -14% -28% -8% -22%;
+    background-image: radial-gradient(#95aed7 0.9px, transparent 1.15px);
+    background-size: 21px 21px;
+    mask-image: radial-gradient(ellipse 51% 52% at 52% 45%, #0003 12%, #0008 52%, transparent 96%);
+  }
+  :global([data-theme='dark']) .dots {
+    opacity: 0.55;
+  }
+  .trail {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .morpho {
+    width: 83%;
+    height: auto;
+    position: absolute;
+    left: 8.5%;
+    top: 13.6%;
+    filter: drop-shadow(0 23px 28px #1357ea20);
+  }
+  :global([data-theme='dark']) .morpho {
+    filter: drop-shadow(0 16px 34px #0b6dff2e);
+  }
+  @media (max-width: 1040px) {
+    .hero-inner {
+      padding: 64px 0 72px;
+    }
+    .art {
+      width: 60%;
+      right: -7%;
+    }
+    h1 {
+      font-size: 5.8vw;
+    }
+    :global(html[lang='zh-Hans']) h1 {
+      font-size: 5.6vw;
+    }
+    .pitch p {
+      width: 96%;
+      font-size: 17px;
+    }
+  }
+  @media (max-width: 760px) {
+    .hero-inner {
+      flex-direction: column;
+      min-height: 0;
+      padding: 50px 0 20px;
+    }
+    .pitch {
+      text-align: center;
+      width: 100%;
+    }
+    h1,
+    :global(html[lang='zh-Hans']) h1 {
+      font-size: clamp(44px, 8.5vw, 61px);
+      margin: 20px auto 16px;
+    }
+    .pitch p,
+    :global(html[lang='zh-Hans']) .pitch p {
+      font-size: 17px;
+      max-width: 475px;
+      margin: auto;
+      width: 97%;
+      text-wrap: balance;
+    }
+    .hero-actions {
+      justify-content: center;
+      margin-top: 26px;
+    }
+    .art {
+      position: relative;
+      top: 0;
+      right: 0;
+      transform: none;
+      width: min(107%, 520px);
+      margin: -6px auto -12px;
+    }
+    .wash {
+      background: radial-gradient(ellipse 58% 29% at 55% 80%, #daecffad, transparent);
+    }
+    :global([data-theme='dark']) .wash {
+      background: radial-gradient(ellipse 58% 29% at 55% 80%, #15399d5c, transparent);
+    }
+  }
+  @media (max-width: 480px) {
+    .hero-inner {
+      padding-top: 41px;
+    }
+    h1,
+    :global(html[lang='zh-Hans']) h1 {
+      font-size: clamp(41px, 11.5vw, 55px);
+    }
+    .pitch p,
+    :global(html[lang='zh-Hans']) .pitch p {
+      font-size: 16px;
+      width: 94%;
+      text-wrap: balance;
+    }
+    .art {
+      width: 116%;
+      align-self: center;
+      margin: 0 -8% -10px;
+    }
+    .hero-actions {
+      gap: 12px;
+    }
+    .dots {
+      background-size: 15px 15px;
+    }
+  }
+  @media (forced-colors: active) {
+    h1 em {
+      background: none;
+      -webkit-text-fill-color: currentColor;
+    }
+  }
+</style>

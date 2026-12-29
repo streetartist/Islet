@@ -1,0 +1,402 @@
+{
+  "struct-signal.new": {
+    "zh": "创建一个带初始值的信号。在视图内要跨帧保留状态时，用 Scope::state 管理它。",
+    "en": "Create a signal with an initial value. Inside a view, let Scope::state retain it across builds."
+  },
+  "struct-signal.track": {
+    "zh": "不读取数据，只把当前版本和指定的失效阶段登记到观察者。",
+    "en": "Subscribe to the current revision at a given invalidation phase without reading the value."
+  },
+  "struct-signal.with": {
+    "zh": "在闭包中借用当前值并记录布局依赖。适合读取不便克隆的大对象。",
+    "en": "Borrow the value in a closure and track a layout dependency. Useful for large values that are expensive to clone."
+  },
+  "struct-signal.peek": {
+    "zh": "临时借用值，不让本次读取触发后续订阅。适合在事件处理或诊断代码里取值。",
+    "en": "Borrow the value without subscribing. Useful for inspecting state in an event handler or diagnostic."
+  },
+  "struct-signal.revision": {
+    "zh": "获取版本号。比较操作前后的版本可以判断是否发出了更新。",
+    "en": "Read the revision counter. Compare it before and after an action to see whether the signal published a change."
+  },
+  "struct-signal.touch": {
+    "zh": "保留原值并推进版本。使用内部可变数据时可以手动通知观察者。",
+    "en": "Advance the revision without replacing the value. Use it to publish an interior mutation."
+  },
+  "struct-signal.replace": {
+    "zh": "写入新值并通知观察者，返回旧值。需要保留上一次编辑内容时可用。",
+    "en": "Replace the value, publish the change and return the old value. Useful for retaining an earlier edit."
+  },
+  "struct-signal.update": {
+    "zh": "在闭包里就地修改数据，结束后推进版本，返回闭包的结果。不要在借用期间再次读取同一信号。",
+    "en": "Mutate in place, advance the revision and return the closure result. Avoid reading the same signal while it is mutably borrowed."
+  },
+  "struct-signal.get": {
+    "zh": "克隆当前值并记录布局依赖。只需借用时可以改用 with。",
+    "en": "Clone the value and subscribe at the layout phase. Use with if a borrow is enough."
+  },
+  "struct-signal.read": {
+    "zh": "克隆数值并指定失效阶段。只有布局不受影响时，才在绘制回调里选择 Phase::Paint。",
+    "en": "Clone the value and choose the invalidation phase. Use Phase::Paint inside a paint callback only when geometry stays unchanged."
+  },
+  "struct-signal.set": {
+    "zh": "仅在新旧值不相等时写入和通知。返回值说明这次写入是否生效。",
+    "en": "Write and notify only when the value differs. The return value tells you whether anything changed."
+  },
+  "struct-signal.toggle": {
+    "zh": "翻转布尔信号。可以直接从开关或按钮的回调调用。",
+    "en": "Invert a Boolean signal from a switch or button callback."
+  },
+  "struct-memo.new": {
+    "zh": "保留一个计算闭包。首次读取时计算并追踪它实际读取的信号。",
+    "en": "Store a computation. Its first read evaluates the closure and tracks the signals it actually reads."
+  },
+  "struct-memo.with": {
+    "zh": "借用缓存的结果。若依赖已变，先更新结果并登记最新的依赖集合。",
+    "en": "Borrow the cached result. If a dependency changed, refresh the result and its dependency set first."
+  },
+  "struct-memo.clear": {
+    "zh": "让下次读取重新计算。适用于计算用到了外部数据且该数据已被替换的情况。",
+    "en": "Drop the cached value so the next read recomputes it, for example after replacing untracked external input."
+  },
+  "struct-memo.get": {
+    "zh": "返回派生结果的副本。若返回值很大，可以用 with 在闭包内读取。",
+    "en": "Clone the derived result. Use with to access a large result inside a closure."
+  },
+  "struct-observer.observe": {
+    "zh": "以本次闭包读取的信号替换旧依赖，返回闭包的结果。",
+    "en": "Replace previous dependencies with the signals read by this closure and return its result."
+  },
+  "struct-observer.include": {
+    "zh": "把另一段计算的依赖追加到同一次观察，保留已经记录的读取。",
+    "en": "Add another computation to this observation without discarding previously recorded reads."
+  },
+  "struct-observer.dirty": {
+    "zh": "比较已记录的版本，返回需要更新的阶段。没有变化时为 Phase::Clean。",
+    "en": "Compare recorded revisions and return the phase that needs work, or Phase::Clean if unchanged."
+  },
+  "struct-observer.dependencies": {
+    "zh": "检查本次观察保留的依赖数量，便于排查订阅范围。",
+    "en": "Count the retained dependencies when investigating subscription scope."
+  },
+  "struct-scope.id": {
+    "zh": "获取当前组件的身份。自定义动作或动画可把它与自己的键组合。",
+    "en": "Return this component’s identity. Combine it with a local key for custom actions or motion."
+  },
+  "struct-scope.theme": {
+    "zh": "借用子树当前生效的主题，从中读取颜色、字体和自定义值。",
+    "en": "Borrow the active subtree theme to read colors, fonts or custom values."
+  },
+  "struct-scope.constraints": {
+    "zh": "查看这次构建时可用的尺寸约束。适合决定是否折叠侧栏。",
+    "en": "Inspect the available dimensions for this build, for example to decide when to collapse a sidebar."
+  },
+  "struct-scope.below": {
+    "zh": "判断可用宽度是否小于给定阈值。用它在紧凑布局与宽布局之间切换。",
+    "en": "Test whether the available width is below a breakpoint to switch between compact and wide views."
+  },
+  "struct-scope.previous_bounds": {
+    "zh": "读取上一次完成布局时的矩形。首次构建时要处理没有历史值的情况。",
+    "en": "Read the bounds from the previous completed layout. Handle the absence of a first measurement."
+  },
+  "struct-scope.first_mount": {
+    "zh": "识别组件首次挂载的那次构建。需要清理的订阅交给 effect 管理。",
+    "en": "Identify the initial build of this component. Use effect for subscriptions that need cleanup."
+  },
+  "struct-scope.remember": {
+    "zh": "在当前组件的键下保留一个普通值并可变借用。修改它本身不会请求刷新。",
+    "en": "Retain a plain value under a local key and borrow it mutably. Its mutation alone does not request a redraw."
+  },
+  "struct-scope.state": {
+    "zh": "首次使用键时创建信号，后续构建复用同一份数据。列表里应选记录的稳定标识。",
+    "en": "Create a signal the first time a key is used and reuse it on later builds. Use a stable record ID for list items."
+  },
+  "struct-scope.effect": {
+    "zh": "在挂载和依赖改变时安装效果。旧效果在替换、移除或组件卸载时调用清理闭包。",
+    "en": "Install an effect on mount and on dependency changes. Clean up before replacement, removal or unmount."
+  },
+  "struct-scope.animation_id": {
+    "zh": "为本组件内的一段动效生成稳定标识，避免与同级组件的同名动效冲突。",
+    "en": "Scope an animation key to this component so sibling animations can reuse local names."
+  },
+  "struct-scope.resource": {
+    "zh": "依赖变化时重启后台计算。返回资源状态，完成后订阅它的组件会更新。",
+    "en": "Start background work and restart it when dependencies change. The subscribed component updates on completion."
+  },
+  "struct-scope.handler": {
+    "zh": "创建有稳定键的处理器，接收点击、拖动等完整的 Interaction 事件。",
+    "en": "Create a keyed handler that receives the full Interaction value, including clicks and drags."
+  },
+  "struct-scope.button": {
+    "zh": "从调用位置生成动作身份。一个调用位置在循环中生成多个按钮时请使用 action。",
+    "en": "Derive the action identity from the call site. Use action when one call site emits multiple buttons in a loop."
+  },
+  "struct-scope.action": {
+    "zh": "为带标签的按钮指定显式动作键，让排序前后的同一条记录拥有相同身份。",
+    "en": "Supply an explicit key for a labeled button so an item keeps its action identity after sorting."
+  },
+  "struct-scope.selectable": {
+    "zh": "创建可选择和复制的文字。局部键让选择在重新构建后仍能定位到原目标。",
+    "en": "Create selectable, copyable text. A stable local key keeps the selection attached to the same target after rebuilding."
+  },
+  "struct-scope.input": {
+    "zh": "让单行输入框与字符串信号同步。第一个参数是内容为空时的提示。",
+    "en": "Bind a single-line field to a string signal. The first argument is the placeholder shown while empty."
+  },
+  "struct-scope.entry": {
+    "zh": "在单行编辑的基础上处理提交，把当前字符串交给回调。适用于搜索框。",
+    "en": "Bind an editable line and pass its current text to a submit callback, for example in a search field."
+  },
+  "struct-scope.toggle": {
+    "zh": "把带标签的开关连接到布尔信号。修改信号也能更新开关。",
+    "en": "Bind a labeled switch to a Boolean signal. Updating the same signal also changes the switch."
+  },
+  "struct-scope.list": {
+    "zh": "按固定行高构建虚拟列表，并在组件内部保留滚动位置。",
+    "en": "Build a virtual list with a fixed row height and a scroll offset retained by the component."
+  },
+  "struct-scope.list_at": {
+    "zh": "用外部信号控制虚拟列表的滚动偏移，适合增加跳到开头或末尾的操作。",
+    "en": "Use a separate signal for a virtual list’s scroll offset, useful for jump-to-start and jump-to-end actions."
+  },
+  "struct-scope.scroll": {
+    "zh": "为一个已有子树添加滚动容器。数据量很大时用 list 限制构建的行数。",
+    "en": "Wrap an existing subtree in a scroll container. For large data sets, use list to bound row construction."
+  },
+  "struct-scope.slider": {
+    "zh": "把滑杆绑定到浮点信号，用闭区间和步长限定可选数值。",
+    "en": "Bind a slider to a floating-point signal, an inclusive range and a step."
+  },
+  "struct-scope.checkbox": {
+    "zh": "把一项可独立勾选的设置与布尔信号同步。",
+    "en": "Synchronize an independently checked option with a Boolean signal."
+  },
+  "struct-scope.segments": {
+    "zh": "用一排标签切换选项。选中索引保存在同一个信号中。",
+    "en": "Switch between a row of labels. Store the selected index in a signal."
+  },
+  "struct-scope.select": {
+    "zh": "在可用键盘操作的选择器中展示选项，信号保留当前选中索引。",
+    "en": "Present options in a keyboard-accessible selector with a signal holding the selected index."
+  },
+  "struct-scope.image_resource": {
+    "zh": "在后台解码有限尺寸的缩略图。文件原地改变时更新键，卸载组件会丢弃迟到的结果。",
+    "en": "Decode a bounded thumbnail in the background. Change the key after editing a file in place. Late results are discarded on unmount."
+  },
+  "struct-scope.window": {
+    "zh": "取出当前窗口的句柄，在事件闭包里打开预览、调整标题或关闭窗口。",
+    "en": "Capture a handle to the current window for preview, title and close actions in callbacks."
+  },
+  "struct-shader.new": {
+    "zh": "从程序内的着色器源码创建材质。若已通过构建脚本预编译，优先用 material!。",
+    "en": "Create a material from embedded shader source. Use material! if a build script already compiled it."
+  },
+  "struct-shader.baked": {
+    "zh": "把预编译字节码和对应源码放在一起。保留源码，便于设备无法使用字节码时重新编译。",
+    "en": "Pair precompiled bytecode with its matching source. The source remains available when the device cannot use the bytecode."
+  },
+  "struct-shader.has_bytecode": {
+    "zh": "检查材质是否附带字节码。判断绘制是否成功还要查看帧统计。",
+    "en": "Check whether bytecode is present. Use the frame counters to confirm that a draw succeeded."
+  },
+  "struct-shader.live": {
+    "zh": "请求按指定频率刷新动态材质。仅需指针跟随的高光可以用 interactive。",
+    "en": "Request periodic refreshes at the given rate. A pointer-only highlight can use interactive instead."
+  },
+  "struct-shader.interactive": {
+    "zh": "让框架在指针移动时更新材质的指针参数。",
+    "en": "Update the material’s pointer input as the pointer moves."
+  },
+  "struct-shader.rounded": {
+    "zh": "设置材质的圆角范围。绘制普通控件时可以由元素的圆角统一控制。",
+    "en": "Set the material’s corner radius. For regular controls, let the element supply its radius."
+  },
+  "struct-shader.time": {
+    "zh": "为当前取样提供时间，适合按时间轴定位或导出固定帧。",
+    "en": "Supply a time for this sample, useful when scrubbing a timeline or exporting a fixed frame."
+  },
+  "struct-shader.pointer": {
+    "zh": "显式传入指针位置，便于在离屏测试中复现同一束高光。",
+    "en": "Set an explicit pointer location to reproduce a highlight in offscreen tests."
+  },
+  "struct-shader.uniform": {
+    "zh": "把四个浮点数写入编号为 0 到 3 的参数槽。越界会引发 panic。",
+    "en": "Write four floats into a slot from 0 through 3. An out-of-range index panics."
+  },
+  "struct-shader.resolution": {
+    "zh": "按比例调整材质渲染分辨率，保留元素的布局尺寸。",
+    "en": "Scale the material’s render resolution while leaving the element’s layout size unchanged."
+  },
+  "struct-shader.fallback": {
+    "zh": "指定材质无法绘制时使用的颜色。检查它与前景文字的对比度。",
+    "en": "Choose the color used if the material cannot render. Check it against the foreground text."
+  },
+  "struct-theme.new": {
+    "zh": "用自己的语义色板创建主题。按钮与画布可以从同一主题取色。",
+    "en": "Create a theme from a semantic palette shared by controls and canvases."
+  },
+  "struct-theme.light": {
+    "zh": "取浅色主题作为起点，再单独调整强调色或字体。",
+    "en": "Start with the light defaults before adjusting accents or typography."
+  },
+  "struct-theme.dark": {
+    "zh": "取深色主题作为起点。自绘内容也要读取这套颜色。",
+    "en": "Start with the dark defaults. Read the same palette when painting custom content."
+  },
+  "struct-theme.colors": {
+    "zh": "复制当前色板，便于调整其中几项再交给 palette。",
+    "en": "Get a copy of the current colors to customize before passing them to palette."
+  },
+  "struct-theme.palette": {
+    "zh": "替换整套颜色，同时保留主题中的排版和样式规则。",
+    "en": "Replace the palette while keeping the other typography and style settings."
+  },
+  "struct-theme.corner_radius": {
+    "zh": "给窗口外框和控件设置默认圆角。控件规则或实例显式设置的半径优先。",
+    "en": "Set the default radius for window chrome and controls. A control style or explicit instance radius takes precedence."
+  },
+  "struct-theme.radius_for": {
+    "zh": "根据控件种类求出最终默认圆角，在缺少规则时使用提供的默认值。",
+    "en": "Resolve a radius for a control kind, using the supplied default if no theme rule applies."
+  },
+  "struct-theme.typography": {
+    "zh": "替换主题的字体配置，让各文字角色遵循统一设置。",
+    "en": "Replace the type configuration used to resolve fonts by role."
+  },
+  "struct-theme.type_scale": {
+    "zh": "统一缩放主题中的文字尺寸。增大后应复查换行和控件高度。",
+    "en": "Scale theme text sizes together. Recheck wrapping and control heights at larger settings."
+  },
+  "struct-theme.motion_scale": {
+    "zh": "设置动效速度系数，框架会把它限制在 0 到 5 之间。",
+    "en": "Set the motion speed factor. The value is clamped between 0 and 5."
+  },
+  "struct-theme.font": {
+    "zh": "按角色取出应用了缩放的字体，便于画布和文字控件共用排版。",
+    "en": "Resolve a scaled font by role to match text elements in custom drawing."
+  },
+  "struct-theme.scale": {
+    "zh": "读取当前文字缩放系数。未设置时为 1。",
+    "en": "Read the current type scale. The default is 1."
+  },
+  "struct-theme.style": {
+    "zh": "按控件种类或自定义类名添加规则。给元素设置同名 class 即可应用类规则。",
+    "en": "Add a rule for a kind or custom class. Apply class rules with the matching element class."
+  },
+  "struct-theme.rule": {
+    "zh": "合并指定控件种类与可选类名的规则，供自定义控件使用。",
+    "en": "Resolve a kind and optional class into a combined rule for custom controls."
+  },
+  "struct-theme.provide": {
+    "zh": "按类型保存自定义设计值。例如定义一个 ChartColors 供子树里的图表共享。",
+    "en": "Store a typed design value, such as a ChartColors struct shared by chart components in a subtree."
+  },
+  "struct-theme.get": {
+    "zh": "按 Rust 类型借用自定义值。没有提供该类型时返回 None。",
+    "en": "Borrow a provided value by Rust type. A missing value returns None."
+  },
+  "win-struct-window.on_frame": {
+    "zh": "每次窗口提交时取得帧统计。注册回调不会额外请求刷新。",
+    "en": "Inspect real frame submissions. Attaching the callback does not schedule extra frames."
+  },
+  "win-struct-window.on_close_requested": {
+    "zh": "返回 false 可以推迟关闭，例如等待用户决定是否保存。显式退出应用仍会执行关闭清理。",
+    "en": "Return false to defer closing while the user decides whether to save. Explicit application exit still runs cleanup."
+  },
+  "win-struct-window.close_on_escape": {
+    "zh": "选择是否按 Esc 关闭窗口。菜单、对话框和编辑状态优先处理该按键。",
+    "en": "Choose whether Escape closes the window. Menus, dialogs and active editing consume it first."
+  },
+  "win-struct-window.always_on_top": {
+    "zh": "切换窗口置顶行为，适用于需要持续可见的工具面板。",
+    "en": "Set topmost behavior for a tool window that should remain visible."
+  },
+  "win-struct-window.anchor": {
+    "zh": "指定初始位置的参照点，可按工作区、指针或物理坐标放置。",
+    "en": "Choose initial placement relative to the work area, pointer or physical screen coordinates."
+  },
+  "win-struct-window.on_closed": {
+    "zh": "窗口关闭后执行一次清理。统计打开窗口数时可在这里减一。",
+    "en": "Run cleanup once after closing, for example to decrement an open-window count."
+  },
+  "win-struct-window.size": {
+    "zh": "设置窗口初始逻辑宽高。启用手动缩放时还可以单独设定最小尺寸。",
+    "en": "Set the initial logical width and height. Minimum dimensions are configured separately."
+  },
+  "win-struct-window.resizable": {
+    "zh": "允许从各边和角拖动窗口，并指定最小逻辑宽高。",
+    "en": "Enable edge and corner resizing and set the minimum logical dimensions."
+  },
+  "win-struct-window.theme": {
+    "zh": "指定窗口启动时采用的主题。要随信号更新时使用 bind_theme。",
+    "en": "Set the window’s theme. Use bind_theme to follow changes to a signal."
+  },
+  "win-struct-window.bind_theme": {
+    "zh": "订阅主题信号。把同一句柄交给多个窗口可同步外观。",
+    "en": "Subscribe to a theme signal. Pass one handle to several windows to keep their appearance synchronized."
+  },
+  "win-struct-window.radius": {
+    "zh": "覆盖窗口外框的圆角。内部控件仍可以有自己的样式。",
+    "en": "Override the frame radius independently of the controls inside."
+  },
+  "win-struct-window.title_bar": {
+    "zh": "切换框架提供的标题栏。自绘标题栏需要保留移动和关闭窗口的方式。",
+    "en": "Show or hide the built-in title bar. A custom frame should still offer ways to move and close the window."
+  },
+  "win-struct-window.hardware": {
+    "zh": "在根窗口选择渲染设备。传入 false 可用软件设备对照检查绘制问题。",
+    "en": "Select the root rendering device. Pass false to compare a rendering issue against software output."
+  },
+  "win-struct-window.snapshot": {
+    "zh": "用同一套视图和外框离屏渲染 PNG。传入缩放系数，并在调用前准备好资源。",
+    "en": "Render the same view and frame into a PNG offscreen. Choose a scale and supply loaded resources before the call."
+  },
+  "win-struct-window.run": {
+    "zh": "挂载根视图并运行原生事件循环。已有窗口中新建预览时使用 WindowHandle。",
+    "en": "Mount the root view and run the native event loop. Use WindowHandle to open a preview from an existing window."
+  },
+  "win-struct-windowhandle.id": {
+    "zh": "返回句柄所指窗口的标识，用来区分同一应用里的多个窗口。",
+    "en": "Return the identity of the window addressed by this handle."
+  },
+  "win-struct-windowhandle.open": {
+    "zh": "每次调用都创建一个独立窗口，适合并排打开多份预览。",
+    "en": "Create a fresh window on each call, useful for side-by-side proofs."
+  },
+  "win-struct-windowhandle.open_once": {
+    "zh": "同一个键只打开一扇窗口。再次请求会聚焦已有窗口，关闭后键可以重新使用。",
+    "en": "Reuse and focus the window for this key. Closing it frees the key for a fresh instance."
+  },
+  "win-struct-windowhandle.set_title": {
+    "zh": "更新窗口标题、任务栏说明和辅助技术读到的窗口名称。",
+    "en": "Update the window title, taskbar caption and accessible name."
+  },
+  "win-struct-windowhandle.maximize": {
+    "zh": "让可缩放窗口填满当前显示器工作区，保存原位置和大小。",
+    "en": "Fill the current monitor work area and remember the previous size and position of a resizable window."
+  },
+  "win-struct-windowhandle.restore": {
+    "zh": "从最大化状态恢复此前的窗口位置和尺寸。",
+    "en": "Restore the previous size and position after maximizing."
+  },
+  "win-struct-windowhandle.toggle_maximize": {
+    "zh": "在最大化和还原之间切换，适用于自绘标题栏。",
+    "en": "Toggle between maximized and restored states, for example in a custom title bar."
+  },
+  "win-struct-windowhandle.close": {
+    "zh": "关闭当前句柄对应的窗口。若要在关闭前保存，请先等写入成功。",
+    "en": "Close the addressed window. For a save-and-close action, wait for a successful save first."
+  },
+  "win-struct-windowhandle.focus": {
+    "zh": "请求把输入焦点切到这个窗口。",
+    "en": "Request input focus for this window."
+  },
+  "win-struct-windowhandle.minimize": {
+    "zh": "最小化当前句柄所指的窗口。",
+    "en": "Minimize the window addressed by the handle."
+  },
+  "win-struct-windowhandle.quit": {
+    "zh": "请求退出整个应用。若只需关掉一个预览窗口，使用 close。",
+    "en": "Request application exit. To dismiss a single preview, use close."
+  }
+}

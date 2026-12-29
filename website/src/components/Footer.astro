@@ -1,0 +1,44 @@
+---
+import Brand from './Brand.astro'
+import { nav, repo, t, link, github, type Lang } from '../lib/site'
+interface Props {
+  lang: Lang
+}
+const { lang } = Astro.props
+const tr = t(lang)
+const to = link(lang)
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-row">
+      <section>
+        <Brand {lang} />
+        <p>{tr('用 Rust 构建原生界面。', 'Native UI, built with Rust.')}</p>
+      </section>
+      <nav aria-label={tr('页脚导航', 'Footer navigation')}>
+        <div>
+          <h2>{tr('学习', 'Learn')}</h2>{nav(lang).map((item) => <a href={to(item.path)}>{item.name}</a>)}
+        </div>
+        <div>
+          <h2>{tr('资源', 'Resources')}</h2>
+          <a href={to('guide/platforms')}>{tr('平台支持', 'Platforms')}</a>
+          <a href={to('guide/performance')}>{tr('性能测量', 'Benchmarks')}</a>
+          <a href={to('guide/releases')}>{tr('版本记录', 'Release notes')}</a>
+        </div>
+        <div>
+          <h2>{tr('参与', 'Community')}</h2>
+          <a href={repo}>GitHub</a>
+          <a href={github(lang === 'zh' ? 'CONTRIBUTING.zh-CN.md' : 'CONTRIBUTING.md')}
+            >{tr('贡献指南', 'Contributing')}</a
+          >
+          <a href={repo + '/issues'}>{tr('提交问题', 'Issues')}</a>
+        </div>
+      </nav>
+    </div>
+    <div class="footnote">
+      <span>Islet · <a href={github('LICENSE')}>{tr('MIT 许可证', 'MIT License')}</a></span>
+      <a href={github('islet-ui/NOTICES.txt')}>{tr('第三方声明', 'Third-party notices')}</a>
+    </div>
+  </div>
+</footer>

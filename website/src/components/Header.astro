@@ -1,0 +1,122 @@
+---
+import { asset, t, nav, link, languages, locales, repo, url, type Lang } from '../lib/site'
+import Brand from './Brand.astro'
+import Icon from './Icon.astro'
+interface Props {
+  lang: Lang
+  path: string
+}
+const { lang, path } = Astro.props
+const tr = t(lang)
+const to = link(lang)
+const items = nav(lang)
+const parts = path.split('/')
+const labels = {
+  search: tr('搜索文档', 'Search docs'),
+  main: tr('主导航', 'Main navigation'),
+  toggle: tr('切换明暗主题', 'Toggle color theme'),
+  menu: tr('导航菜单', 'Navigation menu'),
+  language: tr('选择语言', 'Select language'),
+}
+---
+
+<header class="topbar">
+  <div class="wrap nav-row">
+    <Brand {lang} />
+    <nav class="top-links" aria-label={labels.main} id="top-links">
+      {
+        items.map((item) => (
+          <a href={to(item.path)} aria-current={parts[0] === item.group ? 'page' : undefined}>
+            {item.name}
+          </a>
+        ))
+      }
+      <a href={repo} class="mobile-only"><Icon name="github" /> GitHub</a>
+    </nav>
+    <div class="nav-tools">
+      <button
+        class="find"
+        type="button"
+        aria-label={labels.search}
+        aria-haspopup="dialog"
+        aria-keyshortcuts="Control+k Meta+k /"
+        data-search
+      >
+        <Icon name="search" size={18} /><span>{labels.search}</span><kbd data-shortcut>Ctrl K</kbd>
+      </button>
+      <div class="locale">
+        <button
+          type="button"
+          class="locale-toggle icon-btn"
+          title={labels.language}
+          aria-label={labels.language}
+          aria-expanded="false"
+          aria-controls="languages"
+        >
+          <Icon name="language" size={21} /><Icon name="down" size={14} />
+        </button>
+        <div class="language-panel" id="languages" hidden>
+          {
+            locales.map((l) => (
+              <a
+                href={url(l, path)}
+                lang={languages[l].tag}
+                hreflang={languages[l].tag}
+                data-set-lang={l}
+                aria-current={l === lang ? 'true' : undefined}
+              >
+                {languages[l].name}
+                {l === lang && <Icon name="check" size={16} />}
+              </a>
+            ))
+          }
+        </div>
+      </div>
+      <button type="button" class="icon-btn theme-toggle" aria-label={labels.toggle} title={labels.toggle}>
+        <Icon name="sun" class="sun" size={21} /><Icon name="moon" class="moon" size={20} />
+      </button>
+      <a class="icon-btn repo" aria-label="GitHub" href={repo}><Icon name="github" size={22} /></a>
+      <button
+        type="button"
+        class="icon-btn menu-toggle mobile-only"
+        aria-label={labels.menu}
+        aria-expanded="false"
+        aria-controls="top-links"
+      >
+        <Icon name="menu" class="menu-icon" size={23} /><Icon name="close" class="exit-icon" size={22} />
+      </button>
+    </div>
+  </div>
+</header>
+<dialog id="doc-search" aria-label={labels.search} data-index={asset('search-' + lang + '.json')}>
+  <div class="search-row">
+    <Icon name="search" size={22} />
+    <input
+      type="search"
+      autocomplete="off"
+      autocapitalize="off"
+      spellcheck="false"
+      aria-label={labels.search}
+      placeholder={tr('搜索文档、教程和 API', 'Search guides, tutorials and APIs')}
+      aria-controls="results"
+      role="combobox"
+      aria-expanded="true"
+      aria-autocomplete="list"
+    />
+    <form method="dialog">
+      <button aria-label={tr('Esc 关闭搜索', 'Esc Close search')}><kbd>Esc</kbd></button>
+    </form>
+  </div>
+  <div id="search-info" role="status">{tr('常用入口', 'Quick links')}</div>
+  <div id="results" role="listbox" aria-label={tr('搜索结果', 'Search results')}>
+    <a role="option" aria-selected="true" href={to('guide/start')}>{tr('快速开始', 'Quick start')}</a>
+    <a role="option" aria-selected="false" href={to('tutorial/palette')}
+      >{tr('做一个调色台', 'Build a palette editor')}</a
+    >
+    <a role="option" aria-selected="false" href={to('api')}>API</a>
+  </div>
+  <div class="search-hints">
+    <span><kbd>↑</kbd> <kbd>↓</kbd> {tr('选择', 'Move')}</span><span
+      ><kbd>Enter</kbd> {tr('打开', 'Open')}</span>
+  </div>
+</dialog>

@@ -21,9 +21,11 @@ function markdown(dir) {
 try {
   const pages = ['README.md', 'README.zh-CN.md', 'islet-ui/README.md', 'islet-ui/README.zh-CN.md',
     ...markdown(process.env.ISLET_CONTENT || 'website/src/book')]
-  const artifacts = run('cargo', ['build', '--release', '--locked', '-p', 'islet-ui', '--lib', '--message-format=json-render-diagnostics'], true)
+  const messages = run('cargo', ['build', '--release', '--locked', '-p', 'islet-ui', '--lib', '--message-format=json-render-diagnostics'], true)
     .trim().split('\n').map(line => JSON.parse(line))
-    .filter(item => item.reason === 'compiler-artifact')
+  const targetPaths = messages.filter(item => item.reason === 'build-script-executed')
+    .flatMap(item => item.linked_paths).flatMap(path => ['-L', path])
+  const artifacts = messages.filter(item => item.reason === 'compiler-artifact')
     .flatMap(item => item.filenames)
   const library = artifacts.find(path => path.endsWith('libislet_ui.rlib'))
   if (!library) throw new Error('No framework library in Cargo output')
@@ -45,6 +47,13 @@ try {
       if (!/^(?:pub )?(?:async )?fn \w+/m.test(code))
         code = 'fn example() {\n' + code + '\n}'
       code = code.replace(/^#!\[cfg_attr\(windows, windows_subsystem = "windows"\)\]\n/, '')
+      // Run self-contained assertion examples as tests. Never start app entry points.
+      if (/^\s*assert(?:_eq|_ne)?!/m.test(code) && !code.includes('#[test]')) {
+        const functions = [...code.matchAll(/^fn (\w+)\(\) \{/gm)]
+        if (functions.length !== 1 || functions[0][1] === 'main')
+          throw new Error('Mark the assertion example with #[test] in ' + loc)
+        code = code.replace(/^fn \w+\(\) \{/m, '#[test]\n$&')
+      }
       const source = join(work, 'snippet_' + (++count) + '.rs')
       writeFileSync(source, '// ' + loc + '\n' + code + '\n')
       all += 'mod snippet_' + count + ';\n'
@@ -54,8 +63,10 @@ try {
   writeFileSync(main, all)
   if (!count) throw new Error('No examples found')
   try {
-    run('rustc', ['--edition=2021', '--crate-type=lib', '--emit=metadata', ...paths,
-      '--extern', 'islet_ui=' + library, '--out-dir', work, main])
+    const bin = join(work, process.platform === 'win32' ? 'guide.exe' : 'guide')
+    run('rustc', ['--edition=2021', '--test', ...paths, ...targetPaths,
+      '--extern', 'islet_ui=' + library, '-o', bin, main])
+    run(bin, ['--quiet'])
   } catch (error) {
     for (const file of readdirSync(work).filter(f => f.startsWith('snippet_')))
       console.error(file, read(join(work, file)).split('\n')[0])
