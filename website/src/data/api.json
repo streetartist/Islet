@@ -4022,8 +4022,8 @@
     "name": "ResourceStats",
     "kind": "struct",
     "module": "win",
-    "code": "pub struct ResourceStats {\n    pub layout_hits: u64,\n    pub geometry_hits: u64,\n    pub geometries: u64,\n    pub text_layouts: u64,\n    pub image_hits: u64,\n    pub image_uploads: u64,\n    pub image_bytes: u64,\n    pub shader_hits: u64,\n    pub shader_bytes: u64,\n    pub shader_allocations: u64,\n    pub shader_targets: usize,\n    pub shader_evictions: u64,\n    pub vertex_baked: bool,\n    pub baked_shaders: u64,\n    pub runtime_compilations: u64,\n    pub software_shaders: bool,\n    pub surfaces: u64,\n}",
-    "src": "win/cache.rs#L18-L40",
+    "code": "pub struct ResourceStats {\n    pub layout_hits: u64,\n    pub geometry_hits: u64,\n    pub geometries: u64,\n    pub text_layouts: u64,\n    pub image_hits: u64,\n    pub image_uploads: u64,\n    pub image_bytes: u64,\n    pub shader_hits: u64,\n    pub program_address_hits: u64,\n    pub program_content_hits: u64,\n    pub shader_bytes: u64,\n    pub shader_allocations: u64,\n    pub shader_targets: usize,\n    pub shader_evictions: u64,\n    pub vertex_baked: bool,\n    pub baked_shaders: u64,\n    pub runtime_compilations: u64,\n    pub software_shaders: bool,\n    pub surfaces: u64,\n}",
+    "src": "win/cache.rs#L18-L44",
     "members": []
   },
   {
