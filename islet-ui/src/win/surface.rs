@@ -253,7 +253,7 @@ impl Renderer {
         hwnd: sys::HWND,
         scene: &Scene<A>,
         scale: f32,
-        at: sys::POINT,
+        at: Option<sys::POINT>,
     ) -> Result<()> {
         let (w, h) = pixels(scene.bounds, scale)?;
         let drawing = std::time::Instant::now();
@@ -294,7 +294,8 @@ impl Renderer {
             if UpdateLayeredWindow(
                 hwnd,
                 null_mut(),
-                &at,
+                // 已交给系统管理的原生窗口只提交像素，保留系统当前位置。
+                at.as_ref().map_or(null(), std::ptr::from_ref),
                 &sys::SIZE { cx: w, cy: h },
                 dc,
                 &sys::POINT { x: 0, y: 0 },

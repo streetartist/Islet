@@ -1,5 +1,8 @@
 //! Window builder shared by the launcher and multi-window workspaces.
-use super::{run, windows::Workspace, Anchor, Commands, Display, Event, Options, View, WindowSpec};
+use super::{
+    run, windows::Workspace, Anchor, Caption, Commands, Display, Event, Options, View, WindowMode,
+    WindowSpec,
+};
 use crate::{
     column, component, row, text, Handler, Input, Interaction, Retained, Role, Scene, Scope,
     Signal, Theme, Widget,
@@ -7,11 +10,11 @@ use crate::{
 use std::rc::Rc;
 
 pub struct Window {
-    topmost: bool,
+    platform: WindowSpec,
+    passive: bool,
     anchor: Anchor,
     escape: bool,
     close_guard: Option<Box<dyn FnMut() -> bool>>,
-    resize: Option<crate::Point>,
     on_closed: Option<Box<dyn FnOnce()>>,
     inspector: Option<Box<dyn FnMut(super::FrameInfo)>>,
     title: String,
@@ -22,13 +25,14 @@ pub struct Window {
     hardware: bool,
     radius: Option<f32>,
 }
+/// 创建带自绘标题栏的原生窗口，调用 `resizable` 后支持系统缩放与贴靠。
 pub fn window(title: impl Into<String>) -> Window {
     Window {
-        topmost: false,
+        platform: WindowSpec::normal("Islet"),
+        passive: false,
         anchor: Anchor::Center,
         escape: true,
         close_guard: None,
-        resize: None,
         on_closed: None,
         inspector: None,
         title: title.into(),
@@ -40,7 +44,35 @@ pub fn window(title: impl Into<String>) -> Window {
         radius: None,
     }
 }
+/// 创建无标题栏、置顶且不占任务栏的自管窗口，默认仍可接收点击。
+pub fn popup(title: impl Into<String>) -> Window {
+    Window {
+        platform: WindowSpec::popup("Islet"),
+        chrome: false,
+        ..window(title)
+    }
+}
 impl Window {
+    /// 选择几何管理策略，不改变标题栏、任务栏或输入配置。
+    pub fn mode(mut self, mode: WindowMode) -> Self {
+        self.platform.mode = mode;
+        self
+    }
+    /// 独立控制任务栏入口，隐藏入口不会改变窗口管理模式。
+    pub fn taskbar(mut self, visible: bool) -> Self {
+        self.platform.taskbar = visible;
+        self
+    }
+    /// 允许接收指针交互而不主动夺取前台焦点。
+    pub fn passive(mut self, passive: bool) -> Self {
+        self.passive = passive;
+        self
+    }
+    /// 让整个窗口穿透鼠标输入，适合纯展示的悬浮层。
+    pub fn click_through(mut self, enabled: bool) -> Self {
+        self.platform.through = enabled;
+        self
+    }
     /// Observe actual native frame submissions without installing an extra timer.
     pub fn on_frame(mut self, callback: impl FnMut(super::FrameInfo) + 'static) -> Self {
         self.inspector = Some(Box::new(callback));
@@ -58,18 +90,16 @@ impl Window {
         self
     }
     pub fn always_on_top(mut self, enabled: bool) -> Self {
-        self.topmost = enabled;
+        self.platform.topmost = enabled;
         self
     }
+    /// 指定原生窗口的初始位置，或自管窗口布局时使用的定位锚点。
     pub fn anchor(mut self, anchor: Anchor) -> Self {
         self.anchor = anchor;
         self
     }
     pub(super) fn native_spec(&self) -> WindowSpec {
-        WindowSpec {
-            topmost: self.topmost,
-            ..WindowSpec::normal("Islet")
-        }
+        self.platform
     }
     pub fn on_closed(mut self, callback: impl FnOnce() + 'static) -> Self {
         self.on_closed = Some(Box::new(callback));
@@ -80,10 +110,9 @@ impl Window {
         self.height = height;
         self
     }
-    /// Opt into native pointer resizing from all edges. Fixed-size
-    /// windows, HUDs and popovers keep their existing behaviour.
+    /// 允许调整尺寸。原生模式传递给系统，自管模式由框架处理拖动。
     pub fn resizable(mut self, min_width: f32, min_height: f32) -> Self {
-        self.resize = Some(crate::pt(min_width.max(120.), min_height.max(80.)));
+        self.platform.min_size = Some(crate::pt(min_width.max(120.), min_height.max(80.)));
         self
     }
     pub fn theme(mut self, t: impl Into<Theme>) -> Self {
@@ -127,6 +156,7 @@ impl Window {
         view: impl Fn(&mut Scope<'_>) -> Widget + 'static,
     ) -> Result<(), Box<dyn std::error::Error>> {
         let d = Display {
+            native: None,
             work: crate::rect(0., 0., self.width, self.height),
             origin: (0, 0),
             scale,
@@ -186,10 +216,25 @@ impl Pane {
     pub(super) fn native_spec(&self) -> WindowSpec {
         self.spec.native_spec()
     }
-    pub(super) fn maximize(&mut self, on: bool) {
-        if self.spec.resize.is_some() && self.maximized != on {
+    /// 原生模式等待系统确认，自管模式只更新场景，保留还原矩形。
+    pub(super) fn request_zoom(
+        &mut self,
+        id: usize,
+        on: Option<bool>,
+        cmd: &mut Commands<Handler>,
+    ) {
+        if self.spec.platform.min_size.is_none() {
+            return;
+        }
+        if self.spec.platform.mode == WindowMode::Native {
+            cmd.zoom(id, on);
+            return;
+        }
+        let on = on.unwrap_or(!self.maximized);
+        if self.maximized != on {
             self.maximized = on;
             self.tree.invalidate();
+            cmd.invalidate(id);
         }
     }
     fn title_click(&mut self, id: usize, cmd: &mut Commands<Handler>) {
@@ -203,8 +248,7 @@ impl Pane {
                 && (point.x - p.x).abs() < 5.
                 && (point.y - p.y).abs() < 5.
         }) {
-            self.maximize(!self.maximized);
-            cmd.invalidate(id)
+            self.request_zoom(id, None, cmd)
         } else {
             self.last_click = Some((now, point))
         }
@@ -228,16 +272,17 @@ impl Pane {
     ) {
         match event {
             Event::Click(_, h) if h == native(2) => cmd.minimize(id),
-            Event::Click(_, h) if h == native(3) => {
-                self.maximize(!self.maximized);
-                cmd.invalidate(id)
-            }
-            Event::Click(_, h) if h == native(0) && self.spec.resize.is_some() => {
+            Event::Click(_, h) if h == native(3) => self.request_zoom(id, None, cmd),
+            Event::Click(_, h)
+                if h == native(0)
+                    && self.spec.platform.mode == WindowMode::Custom
+                    && self.spec.platform.min_size.is_some() =>
+            {
                 self.title_click(id, cmd)
             }
             Event::Drag { action, delta, .. } if action == native(0) => {
                 self.last_click = None;
-                if !self.maximized {
+                if !self.maximized && self.spec.platform.mode == WindowMode::Custom {
                     cmd.move_by(id, delta)
                 }
             }
@@ -249,7 +294,7 @@ impl Pane {
                 finished,
                 ..
             } => {
-                if let Some((min, edge)) = self.spec.resize.and_then(|m| {
+                if let Some((min, edge)) = self.spec.platform.min_size.and_then(|m| {
                     crate::ResizeEdge::ALL
                         .into_iter()
                         .find(|&e| handle(e) == action)
@@ -287,8 +332,16 @@ impl Pane {
         }
     }
     pub(super) fn view(&mut self, d: Display, input: Input<Handler>) -> Option<View<Handler>> {
-        let min = self.spec.resize.unwrap_or(crate::pt(120., 80.));
-        let (w, h) = if self.maximized {
+        let custom = self.spec.platform.mode == WindowMode::Custom;
+        let min = self.spec.platform.min_size.unwrap_or(crate::pt(1., 1.));
+        let (w, h) = if let Some(bounds) = d.native {
+            // 贴靠可能产生非整数逻辑尺寸，直接沿用系统测量值，避免反复取整。
+            if self.maximized != bounds.maximized {
+                self.maximized = bounds.maximized;
+                self.tree.invalidate();
+            }
+            (bounds.client.w, bounds.client.h)
+        } else if self.maximized {
             (d.work.w, d.work.h)
         } else {
             (
@@ -327,7 +380,7 @@ impl Pane {
                             .secondary()
                             .action(native(k), Role::Button, label)
                     };
-                    let zoom = self.spec.resize.map(|_| {
+                    let zoom = self.spec.platform.min_size.map(|_| {
                         if self.maximized {
                             tool(3, "❐", "还原")
                         } else {
@@ -355,10 +408,25 @@ impl Pane {
         } else {
             mount()
         }
-        if self.spec.resize.is_some() && !self.maximized {
+        if custom && self.spec.platform.min_size.is_some() && !self.maximized {
             scene.resize_edges(handle, 6.);
         }
         let mut view = View::new(scene, self.spec.anchor).rounded(area, radius);
+        view.no_activate = self.spec.passive;
+        if !custom && self.spec.chrome {
+            // 从真实布局取矩形，主题、字体、DPI 改变时不依赖写死的按钮位置。
+            let region = |key| {
+                view.scene
+                    .control(&native(key))
+                    .map(|h| h.bounds.clip(h.clip))
+            };
+            view.caption = Caption {
+                drag: region(0),
+                close: region(1),
+                minimize: region(2),
+                maximize: region(3),
+            };
+        }
         view.maximized = self.maximized;
         Some(view)
     }

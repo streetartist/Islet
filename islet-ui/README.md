@@ -63,6 +63,16 @@ let submit = button(1u8, "Save").class("Primary").radius(3.).theme(theme);
 
 An instance overrides its class, which overrides the control style, then the theme default. The button above uses radius 3. `Window::radius` controls the outside frame. Use `title_bar(false)` for a custom title bar. `Theme::provide` supplies typed tokens to a subtree. Bind a `Signal<Theme>` to more than one window with `bind_theme` to update them together.
 
+## Window management
+
+Run `cargo run --locked -p islet-ui --example window_modes` to try a [native window and a floating strip](examples/window_modes.rs) in one workspace.
+
+* `window("Main")` defaults to `WindowMode::Native`. The anchor determines initial placement. Add `.resizable(320., 240.)` for system resizing, maximizing and snapping with the built-in custom title bar.
+* `.mode(WindowMode::Custom)` gives the framework control of placement and sizing. The `popup("Strip")` preset also hides the title bar and taskbar entry and keeps the window on top.
+* Configure `.title_bar(...)`, `.taskbar(...)` and `.always_on_top(...)` separately. Use `.passive(true)` for clicks without activation or `.click_through(true)` to let clicks pass through the entire window.
+
+Low-level `Application` implementations set `WindowSpec::min_size` for resizable native windows. Choose an initial size, then use the client bounds and maximized state in `Display::native`. Supply custom title bar regions through `View::caption`. Animated top popups can use `WindowSpec::popup` with `View::stable_top`.
+
 ## Multiple windows
 
 Get `let windows = cx.window()` while building the view. Capture the handle in a callback. `windows.open` creates a fresh native window. `open_once("settings", spec, view)` focuses a matching window when one already exists. Reopening after close creates a new identity. Windows have separate component trees, input, animation and focus. Clone a shared signal wherever the data must stay in sync.

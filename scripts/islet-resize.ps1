@@ -33,7 +33,8 @@ public static class IsletResizeProbe {
 '@
 }
 $old=[IsletResizeProbe]::SetThreadDpiAwarenessContext([IntPtr](-4))
-$proc=Start-Process -FilePath $Exe -WindowStyle Hidden -PassThru
+# 此探针只发送客户区鼠标消息，原生非客户区缩放由 window_modes 集成测试验证。
+$proc=Start-Process -FilePath $Exe -ArgumentList '--custom' -WindowStyle Hidden -PassThru
 try{
     for($i=0;$i -lt 130;$i++){
         $proc.Refresh()
