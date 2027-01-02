@@ -24,6 +24,10 @@ pub struct ResourceStats {
     pub image_uploads: u64,
     pub image_bytes: u64,
     pub shader_hits: u64,
+    /// 直接通过静态切片地址命中的程序查找次数，不含纹理内容命中。
+    pub program_address_hits: u64,
+    /// 首次遇到不同地址时，通过完整源码和字节码复用已有程序的次数。
+    pub program_content_hits: u64,
     pub shader_bytes: u64,
     pub shader_allocations: u64,
     /// Material textures still held after the last completed pass.

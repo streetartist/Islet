@@ -102,6 +102,8 @@ Replace `Shader::new(SPOT)` with `islet_ui::material!("highlight", "highlight.hl
 
 The current backend targets D3D11 feature level 11_0 and Shader Model 5. The build helper looks for the Windows SDK’s `fxc.exe`. Set `ISLET_FXC` to choose its path. When the compiler is missing the build retains source for runtime compilation. If the driver rejects bytecode the backend can retry with embedded source. Compile only trusted, application-authored shaders.
 
+Set `ISLET_REQUIRE_PRECOMPILED_SHADERS=1` to require bytecode in release builds. Set `ISLET_RUNTIME_SHADERS=1` separately to test the source path. A pipeline reuses preloaded programs when the source and bytecode match, even at different addresses. Check that `FrameInfo::resources.runtime_compilations` stays unchanged on the first draw.
+
 ## Verify the result
 
 Run this test to compare pixels with and without the highlight, exercise both material creation paths and request hardware and software devices. Look at `baked` in the output to see whether precompiled code was actually used.

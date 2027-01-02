@@ -156,6 +156,10 @@ Write `starter/src/cloud.hlsl` and use `islet_ui::material!("cloud", "cloud.hlsl
 
 The material backend targets D3D11 feature level 11_0 and Shader Model 5. Try WARP for software rendering. Provide a `Shader::fallback` and watch `FrameInfo::shader_failures`. The GPU texture cache retains up to 32 textures and 128 MiB after a submit. The image cache has a separate 32 MiB limit.
 
+For release builds and CI, set `ISLET_REQUIRE_PRECOMPILED_SHADERS=1` to fail the build if the compiler is missing or `ISLET_RUNTIME_SHADERS` is also set. By default, a missing SDK produces a build warning. Use `cargo build -vv` to inspect the compiler path and bytecode sizes.
+
+Use the same source and bytecode for preloading and drawing. Each pipeline shares programs by content while windows keep separate textures. In Studio's `--profile` log and `FrameInfo::resources`, `program_address_hits` counts direct address matches and `program_content_hits` counts matches at new addresses. After preloading, the first draw of the same material should leave `runtime_compilations` unchanged.
+
 ## Diagnostics and limits
 
 Run `cargo test --locked --release -p islet-ui --all-targets` and `cargo doc --locked --no-deps -p islet-ui --open` from the root. Ctrl+Shift+F12 toggles the window inspector. Submission time measures application work, and the monitor may present later. Build examples before using the Windows regression scripts in [scripts](../scripts).
