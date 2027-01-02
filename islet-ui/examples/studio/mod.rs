@@ -219,11 +219,16 @@ impl Application for Studio {
     }
     fn closing(&mut self) {
         let Some(path) = &self.profile else { return };
-        let mut log=String::from("time_ms,build_us,submit_us,layers,gpu,shaders,failures,geometries,geometry_hits,text_layouts,text_hits,regions,pixels,acquire_us,draw_us,release_us,commit_us\n");
+        // 记录管线累计计数，比较首帧与首次材质帧即可判断预加载是否命中。
+        let mut log = String::from(concat!(
+            "time_ms,build_us,submit_us,layers,gpu,shaders,failures,geometries,geometry_hits,",
+            "text_layouts,text_hits,regions,pixels,acquire_us,draw_us,release_us,commit_us,",
+            "runtime_compilations,baked_shaders,program_address_hits,program_content_hits\n"
+        ));
         if let Some(first) = self.frames.first() {
             for v in &self.frames {
                 log.push_str(&format!(
-                    "{:.3},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{}\n",
+                    "{:.3},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{}\n",
                     v.started.duration_since(first.started).as_secs_f64() * 1000.,
                     v.build.as_micros(),
                     v.submit.as_micros(),
@@ -240,7 +245,11 @@ impl Application for Studio {
                     v.stages.acquire.as_micros(),
                     v.stages.draw.as_micros(),
                     v.stages.release.as_micros(),
-                    v.stages.commit.as_micros()
+                    v.stages.commit.as_micros(),
+                    v.resources.runtime_compilations,
+                    v.resources.baked_shaders,
+                    v.resources.program_address_hits,
+                    v.resources.program_content_hits
                 ));
             }
         }

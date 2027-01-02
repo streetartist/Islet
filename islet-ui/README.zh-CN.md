@@ -159,6 +159,10 @@ fn main() {
 
 Windows 材质后端以 D3D11 功能级别 11_0 和 Shader Model 5 为目标。硬件不能运行材质时可尝试 WARP。软件绘制可能更慢。编译或绘制失败时可以设置 `Shader::fallback`，并用 `FrameInfo::shader_failures` 监测失败。GPU 纹理缓存按窗口和尺寸复用，每次提交之后最多保留 32 张、共 128 MiB。普通图像缓存另有 32 MiB 上限。
 
+发布或 CI 构建可设置 `ISLET_REQUIRE_PRECOMPILED_SHADERS=1`。找不到编译器或同时启用 `ISLET_RUNTIME_SHADERS` 时，构建会失败。默认模式允许缺少 SDK，构建时会给出提示。使用 `cargo build -vv` 查看所选编译器和字节码大小。
+
+预加载与绘制应使用相同的源码和字节码。每条渲染管线按内容复用程序，窗口分别保留纹理。Studio 的 `--profile` 日志和 `FrameInfo::resources` 中，`program_address_hits` 表示通过地址直接命中的次数，`program_content_hits` 表示不同地址通过内容去重的次数。预加载成功后，首次使用相同材质时 `runtime_compilations` 应保持不变。
+
 ## 诊断和验证
 
 ```powershell

@@ -3,6 +3,81 @@ use islet_ui::{win::*, *};
 const SAMPLE: &str = r#"
 float4 shade(float2 uv){return float4(uv.x,params[0].y,time,1.0);}
 "#;
+
+/// 提交一个小尺寸离屏材质，返回首像素，避免把大图读回带宽计入测试负载。
+fn render_pixel(renderer: &mut Renderer, shader: Shader) -> [u8; 4] {
+    let mut scene = Scene::<()>::new(4., 4., Input::default());
+    scene.shader(scene.bounds, shader);
+    let (_, _, rgba) = renderer.rgba(&scene, 1.).unwrap();
+    rgba[..4].try_into().unwrap()
+}
+
+/// 动画参数变化需要重画纹理，不能导致每帧重新编译或重新计算源码哈希。
+#[test]
+fn animated_material_reuses_the_program_for_a_thousand_frames() {
+    for hardware in [false, true] {
+        let mut renderer = Renderer::new(hardware).unwrap();
+        for frame in 0..1000 {
+            let time = (frame % 256) as f32 / 255.;
+            let pixel = render_pixel(&mut renderer, Shader::new(SAMPLE).time(time));
+            assert!(pixel[2].abs_diff(frame as u8) <= 1);
+        }
+        let stats = renderer.resources();
+        assert_eq!(
+            stats.runtime_compilations,
+            1 + u64::from(!stats.vertex_baked)
+        );
+        assert_eq!(stats.program_address_hits, 999);
+        assert_eq!(stats.program_content_hits, 0);
+        assert_eq!(stats.shader_allocations, 1);
+        assert_eq!(renderer.shader_stats(), (1000, 0));
+    }
+}
+
+/// 同样的尺寸和参数下切换等长源码，不能误用上一个程序的纹理。
+#[test]
+fn equal_length_sources_preserve_distinct_pixels() {
+    let red = "float4 shade(float2 uv){return float4(1,0,0,1);}";
+    let blue = "float4 shade(float2 uv){return float4(0,0,1,1);}";
+    assert_eq!(red.len(), blue.len());
+    let mut renderer = Renderer::new(false).unwrap();
+    for source in [red, blue, red] {
+        let expected = if source == red {
+            [255, 0, 0, 255]
+        } else {
+            [0, 0, 255, 255]
+        };
+        assert_eq!(render_pixel(&mut renderer, Shader::new(source)), expected);
+    }
+    let stats = renderer.resources();
+    assert_eq!(
+        stats.runtime_compilations,
+        2 + u64::from(!stats.vertex_baked)
+    );
+    assert_eq!(stats.shader_hits, 0);
+}
+
+/// 非法源码按内容缓存失败，每次绘制仍使用本次材质指定的回退色。
+#[test]
+fn invalid_source_is_compiled_only_once_across_copies() {
+    let source = "float4 shade(float2 uv){bogus;}";
+    let copy: &'static str = Box::leak(source.to_owned().into_boxed_str());
+    let mut renderer = Renderer::new(false).unwrap();
+    for (code, color, expected) in [
+        (source, 0xff0000, [255, 0, 0, 255]),
+        (copy, 0x00ff00, [0, 255, 0, 255]),
+    ] {
+        let material = Shader::new(code).fallback(rgb(color));
+        assert_eq!(render_pixel(&mut renderer, material), expected);
+    }
+    let stats = renderer.resources();
+    assert_eq!(
+        stats.runtime_compilations,
+        1 + u64::from(!stats.vertex_baked)
+    );
+    assert_eq!(stats.program_content_hits, 1);
+    assert_eq!(renderer.shader_stats(), (0, 2));
+}
 #[test]
 fn same_baked_lake_runs_on_hardware_and_warp() {
     let shader = material!("lagoon", "../examples/gallery/lagoon.hlsl")

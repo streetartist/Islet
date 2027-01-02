@@ -78,7 +78,8 @@ struct Surface {
     output: ID3D11RenderTargetView,
     read: Option<ID3D11Texture2D>,
     shared: Option<ID2D1Bitmap1>,
-    contents: Option<(usize, usize, [[f32; 4]; 7])>,
+    // 程序身份与绘制参数共同决定像素内容，不能依赖源码所在的内存地址。
+    contents: Option<(ProgramId, [[f32; 4]; 7])>,
 }
 fn required<T>(v: Option<T>) -> Result<T> {
     v.ok_or_else(|| Error::from(E_FAIL))
@@ -167,13 +168,77 @@ impl Surface {
     }
 }
 
+/// 只在当前管线内有效的像素程序索引。切换设备时随管线和纹理一起释放。
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(super) struct ProgramId(usize);
+
+/// 静态切片的地址和长度仅用于快速查找，首次遇到的地址必须再按内容确认。
+#[derive(Clone, Copy, Hash, PartialEq, Eq)]
+struct ProgramAddress {
+    source: (usize, usize),
+    bytecode: (usize, usize),
+}
+
+/// 内容键保留完整切片，让 HashMap 在哈希相同时仍能校验源码和字节码。
+#[derive(Clone, Copy, Hash, PartialEq, Eq)]
+struct ProgramKey {
+    source: &'static str,
+    bytecode: &'static [u8],
+}
+
+/// 按设备隔离程序。不同窗口共享编译结果，各自的纹理仍按窗口和尺寸分配。
+#[derive(Default)]
+struct ProgramCache {
+    aliases: HashMap<ProgramAddress, ProgramId>,
+    identities: HashMap<ProgramKey, ProgramId>,
+    // 编译失败也占一个稳定索引，避免每帧重试同一段非法源码。
+    entries: Vec<Option<ID3D11PixelShader>>,
+    address_hits: u64,
+    content_hits: u64,
+}
+
+impl ProgramCache {
+    /// 仅在首次遇到新内容时调用加载器。设备错误向上传播，供宿主切换 WARP。
+    fn resolve(
+        &mut self,
+        key: ProgramKey,
+        load: impl FnOnce() -> Result<Option<ID3D11PixelShader>>,
+    ) -> Result<ProgramId> {
+        use std::collections::hash_map::Entry;
+        // 两个切片均为不可变的静态数据，生命周期覆盖整条管线，地址不会被重用。
+        let address = ProgramAddress {
+            source: (key.source.as_ptr() as usize, key.source.len()),
+            bytecode: (key.bytecode.as_ptr() as usize, key.bytecode.len()),
+        };
+        if let Some(&id) = self.aliases.get(&address) {
+            self.address_hits += 1;
+            return Ok(id);
+        }
+        let id = match self.identities.entry(key) {
+            Entry::Occupied(entry) => {
+                self.content_hits += 1;
+                *entry.get()
+            }
+            Entry::Vacant(entry) => {
+                let id = ProgramId(self.entries.len());
+                self.entries.push(load()?);
+                entry.insert(id);
+                id
+            }
+        };
+        // 下次遇到同一份源码时，无需再次遍历 HLSL 或预编译字节码。
+        self.aliases.insert(address, id);
+        Ok(id)
+    }
+}
+
 struct Pipeline {
     device: ID3D11Device,
     immediate: ID3D11DeviceContext,
     deferred: ID3D11DeviceContext,
     vs: ID3D11VertexShader,
     constants: ID3D11Buffer,
-    programs: HashMap<(usize, usize), Option<ID3D11PixelShader>>,
+    programs: ProgramCache,
     targets: Vec<Surface>,
     hits: u64,
     allocations: u64,
@@ -231,7 +296,7 @@ impl Pipeline {
             deferred: required(deferred)?,
             vs: required(vs)?,
             constants: required(constants)?,
-            programs: HashMap::new(),
+            programs: ProgramCache::default(),
             targets: vec![],
             hits: 0,
             allocations: 0,
@@ -242,42 +307,44 @@ impl Pipeline {
             software,
         })
     }
-    unsafe fn preload(&mut self, source: &'static str, blob: &[u8]) -> Result<()> {
-        if let std::collections::hash_map::Entry::Vacant(entry) = self
-            .programs
-            .entry((source.as_ptr() as usize, source.len()))
-        {
+    /// 预加载与按需绘制共用同一个查找入口，优先使用已编译的像素程序。
+    unsafe fn preload(&mut self, material: &Shader) -> Result<ProgramId> {
+        let key = ProgramKey {
+            source: material.source,
+            bytecode: material.bytecode,
+        };
+        self.programs.resolve(key, || {
             let mut ps = None;
-            if !blob.is_empty()
+            if !key.bytecode.is_empty()
                 && self
                     .device
-                    .CreatePixelShader(blob, None, Some(&mut ps))
-                    .is_err()
+                    .CreatePixelShader(key.bytecode, None, Some(&mut ps))
+                    .is_ok()
+                && ps.is_some()
             {
-                ps = None;
+                self.baked += 1;
+                return Ok(ps);
             }
-            if ps.is_some() {
-                self.baked += 1
-            } else {
-                self.compiles += 1;
-                if let Ok(program) = pixel(source) {
-                    self.device
-                        .CreatePixelShader(&program, None, Some(&mut ps))?;
-                }
-            }
-            entry.insert(ps);
-        }
-        Ok(())
+            // 区分源码无效与设备创建失败，前者缓存失败结果，后者允许换设备重试。
+            self.compiles += 1;
+            let Ok(program) = pixel(key.source) else {
+                return Ok(None);
+            };
+            self.device
+                .CreatePixelShader(&program, None, Some(&mut ps))?;
+            Ok(Some(required(ps)?))
+        })
     }
+    /// 使用已解析的程序绘制，不重复查表。只有程序和全部常量不变时才复用像素。
     unsafe fn draw(
         &mut self,
         rt: &ID2D1RenderTarget,
         shader: &Shader,
+        id: ProgramId,
         frame: Frame,
         slot: usize,
     ) -> Result<ID2D1Bitmap> {
-        let source = (shader.source.as_ptr() as usize, shader.source.len());
-        let ps = self.programs[&source]
+        let ps = self.programs.entries[id.0]
             .as_ref()
             .ok_or_else(|| Error::from(E_FAIL))?;
         let scale = frame.scale * shader.resolution;
@@ -322,7 +389,7 @@ impl Pipeline {
             shader.params[3],
             [shader.radius, 0., 0., 0.],
         ];
-        let signature = (source.0, source.1, values);
+        let signature = (id, values);
         if surface.contents.as_ref() == Some(&signature) {
             self.hits += 1;
             return surface.bitmap(&self.immediate, rt);
@@ -405,6 +472,8 @@ impl Shaders {
             c.shader_targets = p.targets.len();
             c.shader_evictions = p.evictions;
             c.shader_hits = p.hits;
+            c.program_address_hits = p.programs.address_hits;
+            c.program_content_hits = p.programs.content_hits;
             c.shader_allocations = p.allocations;
             c.vertex_baked = p.vertex_baked;
             c.baked_shaders = p.baked;
@@ -433,17 +502,18 @@ impl Shaders {
         }
         Ok(self.pipeline.as_mut().unwrap())
     }
-    pub unsafe fn preload(&mut self, material: &Shader) -> Result<()> {
+    /// 返回实际执行绘制的设备上的程序索引。回退时不能沿用硬件管线的索引。
+    pub unsafe fn preload(&mut self, material: &Shader) -> Result<ProgramId> {
         let p = self.ensure()?;
-        match p.preload(material.source, material.bytecode) {
+        match p.preload(material) {
             Err(_) if !p.software => {
                 // A driver rejecting otherwise valid bytecode need not
                 // disable drawing in the rest of the Direct2D window.
                 let mut fallback = Pipeline::new(warp()?, true)?;
-                fallback.preload(material.source, material.bytecode)?;
+                let id = fallback.preload(material)?;
                 self.pipeline = Some(fallback);
                 self.slot = 0;
-                Ok(())
+                Ok(id)
             }
             result => result,
         }
@@ -461,17 +531,79 @@ impl Shaders {
             .xx
             .hypot(transform.xy)
             .max(transform.yx.hypot(transform.yy));
-        self.preload(shader)?;
+        let id = self.preload(shader)?;
         let slot = self.slot;
-        let pipeline = self.ensure()?;
+        // preload 已完成设备选择，必须从同一条管线读取刚刚返回的程序索引。
+        let pipeline = self.pipeline.as_mut().unwrap();
         frame.shared &= !pipeline.software;
         let before = pipeline.hits;
-        let result = pipeline.draw(rt, shader, frame, slot);
+        let result = pipeline.draw(rt, shader, id, frame, slot);
         let painted = pipeline.hits == before;
         if result.is_ok() {
             self.slot += 1;
             self.draws += painted as usize
         }
         result
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{ProgramCache, ProgramKey};
+    use crate::{win::Renderer, Input, Scene, Shader};
+
+    /// 字节码也属于程序身份，内容相同的副本可复用，内容不同则必须重新加载。
+    #[test]
+    fn program_identity_includes_bytecode_contents() {
+        let mut cache = ProgramCache::default();
+        let key = ProgramKey {
+            source: "sample",
+            bytecode: b"abc",
+        };
+        let id = cache.resolve(key, || Ok(None)).unwrap();
+        // 用失败记录模拟无效材质，验证失败结果也能跨地址去重。
+        let copy = ProgramKey {
+            bytecode: Box::leak(key.bytecode.to_vec().into_boxed_slice()),
+            ..key
+        };
+        assert_eq!(cache.resolve(copy, || panic!("不应重复加载")).unwrap(), id);
+        let other = ProgramKey {
+            bytecode: b"abd",
+            ..key
+        };
+        assert_ne!(cache.resolve(other, || Ok(None)).unwrap(), id);
+        assert_eq!(cache.entries.len(), 2);
+    }
+
+    /// 即使编译器在不同编译单元复制了源码，首帧也应命中预加载的程序。
+    #[test]
+    fn preload_and_draw_share_a_program_across_source_addresses() {
+        const SOURCE: &str = "float4 shade(float2 uv){return float4(1,0,0,1);}";
+        // 单独分配一份静态文本，避免测试依赖编译器是否合并常量。
+        let copy: &'static str = Box::leak(SOURCE.to_owned().into_boxed_str());
+        assert_ne!(SOURCE.as_ptr(), copy.as_ptr());
+        for hardware in [false, true] {
+            let mut renderer = Renderer::new(hardware).unwrap();
+            // 和窗口启动时使用相同的预加载入口，基线包含顶点程序的编译次数。
+            unsafe {
+                renderer
+                    .paint
+                    .shaders
+                    .preload(&Shader::new(SOURCE))
+                    .unwrap()
+            };
+            let before = renderer.resources().runtime_compilations;
+            for source in [copy, SOURCE] {
+                let mut scene = Scene::<()>::new(8., 8., Input::default());
+                scene.shader(scene.bounds, Shader::new(source));
+                let (_, _, pixels) = renderer.rgba(&scene, 1.).unwrap();
+                assert_eq!(&pixels[..4], &[255, 0, 0, 255]);
+                assert_eq!(renderer.resources().runtime_compilations, before);
+            }
+            assert_eq!(renderer.resources().shader_hits, 1);
+            assert_eq!(renderer.resources().program_content_hits, 1);
+            assert_eq!(renderer.resources().program_address_hits, 1);
+            assert_eq!(renderer.shader_stats(), (1, 0));
+        }
     }
 }

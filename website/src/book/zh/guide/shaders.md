@@ -102,6 +102,8 @@ fn main() {
 
 当前后端的目标是 D3D11 功能级别 11_0 和 Shader Model 5。构建工具寻找 Windows SDK 的 `fxc.exe`，也可设置 `ISLET_FXC` 指定位置。编译脚本缺少编译器时会保留源码路径，驱动拒绝字节码时后端可尝试用内嵌源码重新编译。不要把未经信任的外部输入直接当作着色器编译。
 
+发布时可设置 `ISLET_REQUIRE_PRECOMPILED_SHADERS=1`，确保构建产出预编译字节码。测试源码回退时单独设置 `ISLET_RUNTIME_SHADERS=1`。预加载和绘制使用相同的源码与字节码时，即使内存地址不同，管线也会复用程序。可通过 `FrameInfo::resources.runtime_compilations` 确认首次绘制没有新增编译。
+
 ## 验证材质
 
 运行下面的测试。它比较光点内外的像素，检查两种编译路径，并分别请求硬件和软件设备。看输出中的 `baked` 判断是否实际使用了预编译结果。

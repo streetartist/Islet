@@ -364,6 +364,46 @@ fn pixels(bounds: Rect, scale: f32) -> Result<(i32, i32)> {
 mod tests {
     use super::*;
     use crate::*;
+    /// 模拟两个窗口的绘制批次。共用程序和设备，但同尺寸的纹理不能跨窗口覆盖。
+    #[test]
+    fn window_owners_share_programs_but_keep_separate_textures() {
+        let mut renderer = Renderer::new(false).unwrap();
+        let shader = Shader::new("float4 shade(float2 uv){return float4(uv,0,1);}");
+        unsafe {
+            // 离屏目标避免依赖可见桌面，owner 与实际窗口合成时使用相同的隔离机制。
+            let scene = Scene::<()>::new(8., 8., Input::default());
+            let bitmap = renderer.raster(&scene, 1.).unwrap();
+            let rt = renderer
+                .paint
+                .factory
+                .CreateWicBitmapRenderTarget(
+                    &bitmap,
+                    &D2D1_RENDER_TARGET_PROPERTIES {
+                        r#type: D2D1_RENDER_TARGET_TYPE_SOFTWARE,
+                        pixelFormat: pixel_format(),
+                        ..Default::default()
+                    },
+                )
+                .unwrap();
+            let shaders = &mut renderer.paint.shaders;
+            for owner in [1, 2, 1, 2] {
+                shaders.begin(1., false, owner);
+                shaders
+                    .bitmap(&rt, scene.bounds, &shader, Transform::IDENTITY)
+                    .unwrap();
+                shaders.finish();
+            }
+        }
+        let stats = renderer.resources();
+        assert_eq!(
+            stats.runtime_compilations,
+            1 + u64::from(!stats.vertex_baked)
+        );
+        assert_eq!(stats.program_address_hits, 3);
+        assert_eq!(stats.shader_allocations, 2);
+        assert_eq!(stats.shader_hits, 2);
+    }
+
     #[test]
     fn transparent_bg_and_opaque_text_surface_at_fractional_dpi() {
         let mut renderer = Renderer::new(false).unwrap();
