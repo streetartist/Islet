@@ -384,7 +384,12 @@ pub fn start() -> AnyResult<()> {
             args.iter().any(|v| v == "--movie"),
         );
     }
-    let mut options = Options::new("IsletStudio", vec![WindowSpec::normal("Islet Studio")]);
+    // Studio 通过自绘手柄移动整块画布，保留场景对窗口坐标的控制。
+    let spec = WindowSpec {
+        mode: WindowMode::Custom,
+        ..WindowSpec::normal("Islet Studio")
+    };
+    let mut options = Options::new("IsletStudio", vec![spec]);
     options.hardware = !args.iter().any(|v| v == "--software");
     run(&mut state, options)?;
     Ok(())

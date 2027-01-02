@@ -1,4 +1,4 @@
-use super::api::Display;
+use super::{api::Display, native};
 use crate::{pt, rect, Color, Rect};
 use std::{
     cell::RefCell,
@@ -55,6 +55,7 @@ pub(super) unsafe fn display(at: (i32, i32)) -> Display {
         0,
     );
     Display {
+        native: None,
         origin: (r.left, r.top),
         scale: s,
         work: rect(
@@ -103,6 +104,7 @@ pub(super) unsafe fn gutter(hwnd: HWND, region: Option<(i32, i32)>) -> bool {
     true
 }
 pub(super) fn forget_window(hwnd: HWND) {
+    native::remove(hwnd);
     EVENTS.with(|events| events.borrow_mut().retain(|raw| raw.0 != hwnd));
 }
 pub(super) fn clear() {
@@ -118,15 +120,74 @@ unsafe fn push(hwnd: HWND, msg: u32, w: WPARAM, l: LPARAM) {
         q.push_back((hwnd, msg, w, l));
     });
 }
-/// Win32 can call this procedure recursively during activation or capture.
-/// Queue inert values instead of re-entering application code through a pointer.
+/// 激活与捕获会同步重入窗口过程。常规事件只排队，原生缩放另有受限的同步绘制入口。
 pub(super) unsafe extern "system" fn wnd_proc(
     hwnd: HWND,
     msg: u32,
     w: WPARAM,
     l: LPARAM,
 ) -> LRESULT {
+    if let Some(frame) = native::frame(hwnd) {
+        match msg {
+            // 保留可贴靠的原生样式，但不让系统再绘制一层标题栏。
+            WM_NCCALCSIZE | WM_NCPAINT => return 0,
+            WM_NCACTIVATE => return DefWindowProcW(hwnd, msg, w, -1),
+            WM_GETMINMAXINFO if l != 0 => {
+                // 消息参数指向系统借出的结构，只在本次回调内修改。
+                frame.limits(hwnd, &mut *(l as *mut MINMAXINFO));
+                return 0;
+            }
+            WM_DPICHANGED if l != 0 => {
+                // 建议矩形的指针不能排队到下一帧，必须在返回前消费。
+                let r = *(l as *const RECT);
+                SetWindowPos(
+                    hwnd,
+                    null_mut(),
+                    r.left,
+                    r.top,
+                    r.right - r.left,
+                    r.bottom - r.top,
+                    SWP_NOACTIVATE | SWP_NOZORDER,
+                );
+                push(hwnd, msg, w, 0);
+                return 0;
+            }
+            WM_MOVE => push(hwnd, msg, w, 0),
+            WM_SIZE if w != SIZE_MINIMIZED as usize => native::resize_now(hwnd),
+            WM_NCMOUSEMOVE if w as u32 == HTMAXBUTTON => {
+                // 让系统继续处理贴靠悬停，同时给自绘按钮同步悬停颜色。
+                let mut track = TRACKMOUSEEVENT {
+                    cbSize: size_of::<TRACKMOUSEEVENT>() as u32,
+                    dwFlags: TME_LEAVE | TME_NONCLIENT,
+                    hwndTrack: hwnd,
+                    dwHoverTime: 0,
+                };
+                TrackMouseEvent(&mut track);
+                push(hwnd, msg, w, l);
+            }
+            WM_NCMOUSELEAVE => push(hwnd, WM_MOUSELEAVE, 0, 0),
+            WM_NCMOUSEMOVE => push(hwnd, WM_MOUSELEAVE, 0, 0),
+            WM_NCLBUTTONDOWN | WM_NCLBUTTONDBLCLK if w as u32 == HTMAXBUTTON => {
+                // 复用客户区捕获和松开检测，避免系统与自绘按钮各切换一次。
+                let (x, y) = coords(l);
+                let (left, top) = origin(hwnd);
+                let client = ((y - top) << 16) | ((x - left) & 0xffff);
+                push(hwnd, WM_LBUTTONDOWN, 1, client as isize);
+                return 0;
+            }
+            _ => {}
+        }
+    }
     match msg {
+        // 被动悬浮层仍可处理点击，但不切走用户正在输入的前台窗口。
+        WM_MOUSEACTIVATE if GetWindowLongW(hwnd, GWL_EXSTYLE) as u32 & WS_EX_NOACTIVATE != 0 => {
+            return MA_NOACTIVATE as isize;
+        }
+        // CS_DBLCLKS 让 Windows 处理标题栏双击；客户区仍需要完整的第二次按下。
+        WM_LBUTTONDBLCLK => {
+            push(hwnd, WM_LBUTTONDOWN, w, l);
+            return 0;
+        }
         WM_CLOSE | WM_HOTKEY | TRAY | WM_RBUTTONUP | WM_LBUTTONDOWN | WM_LBUTTONUP
         | WM_MOUSEWHEEL | WM_MOUSELEAVE | WM_DISPLAYCHANGE | WM_DPICHANGED | WM_SETTINGCHANGE
         | WM_CAPTURECHANGED | WM_KEYDOWN | WM_COMMAND => {
@@ -153,6 +214,12 @@ pub(super) unsafe extern "system" fn wnd_proc(
         WM_NCHITTEST => {
             let (x, y) = coords(l);
             let (left, top) = origin(hwnd);
+            if let Some(frame) = native::frame(hwnd) {
+                let hit = frame.hit(hwnd, x - left, y - top);
+                if hit != HTCLIENT {
+                    return hit as isize;
+                }
+            }
             let ok = MASKS.with(|list| {
                 list.borrow().get(&hwnd).is_none_or(|(r, radius, scale)| {
                     r.inside_rounded(

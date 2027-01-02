@@ -12,7 +12,7 @@ fn main() {}
 #[cfg(windows)]
 mod desk {
     use islet_ui::{
-        win::{window, Window},
+        win::{window, Window, WindowMode},
         *,
     };
     use std::path::PathBuf;
@@ -278,7 +278,14 @@ mod desk {
             return Ok(());
         }
         let data = Document::new(args.iter().any(|s| s == "--square"));
+        // 旧的指针对齐探针直接注入客户区拖动，仅在自管模式下有意义。
+        let mode = if args.iter().any(|s| s == "--custom") {
+            WindowMode::Custom
+        } else {
+            WindowMode::Native
+        };
         data.window("Islet Desk")
+            .mode(mode)
             .size(768., 500.)
             .resizable(414., 435.)
             .run(move |cx| data.main(cx))?;

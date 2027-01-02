@@ -1,6 +1,7 @@
 use super::{
     access::{Access, Request},
     api::*,
+    native,
     platform::*,
     surface::{Renderer, Target},
 };
@@ -135,12 +136,7 @@ impl<A: Clone + PartialEq> Window<A> {
         } else {
             WS_EX_LAYERED
         };
-        let style = WS_POPUP
-            | if spec.taskbar {
-                WS_SYSMENU | WS_MINIMIZEBOX
-            } else {
-                0
-            };
+        let style = native::style(spec);
         let hwnd = CreateWindowExW(
             ex,
             class.as_ptr(),
@@ -157,6 +153,9 @@ impl<A: Clone + PartialEq> Window<A> {
         );
         if hwnd.is_null() {
             return Err(Error::from_thread());
+        }
+        if spec.mode == WindowMode::Native {
+            native::install(hwnd, spec.min_size);
         }
         let editor = Editor::new(hwnd);
         let target = if gpu {
@@ -237,6 +236,10 @@ impl<A: Clone + PartialEq> Window<A> {
             self.input.editing = None;
         }
         if let (Some(text), Some(action)) = (field, id.as_ref()) {
+            // 被动窗口的隐藏 EDIT 控件也不能夺取键盘焦点。
+            if GetWindowLongW(self.hwnd, GWL_EXSTYLE) as u32 & WS_EX_NOACTIVATE != 0 {
+                return;
+            }
             if self.input.editing.is_none() {
                 self.editor.begin(&text);
                 let (first, last) = self.editor.selection();
@@ -268,6 +271,7 @@ impl<A: Clone + PartialEq> Window<A> {
         self.input = Input::default();
         self.position = None;
         self.anchor = None;
+        self.display.native = None;
         self.start = None;
         self.sizing = None;
         self.dragged = false;
@@ -280,6 +284,19 @@ impl<A: Clone + PartialEq> Window<A> {
         let s = self.display.scale;
         let nx = x + (by.x * s).round() as i32;
         let ny = y + (by.y * s).round() as i32;
+        if self.spec.mode == WindowMode::Native {
+            // 显式移动请求只提交一次，实际位置由后续系统消息确认。
+            SetWindowPos(
+                self.hwnd,
+                null_mut(),
+                nx,
+                ny,
+                0,
+                0,
+                SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE,
+            );
+            return;
+        }
         let d = display((nx + (scene.bounds.w * s * 0.5) as i32, ny + 16));
         if d.scale != s || d.origin != self.display.origin {
             self.display = d;
@@ -301,6 +318,16 @@ impl<A: Clone + PartialEq> Window<A> {
         renderer: &mut Renderer,
     ) -> Result<()> {
         self.dirty = false;
+        let native = self.spec.mode == WindowMode::Native;
+        // 原生窗口仅在首次挂载时使用场景尺寸。再次绘制时读取系统结果，
+        // 避免贴靠、最大化或跨屏移动后用旧场景把窗口拉回原位。
+        let place_native = native && self.anchor.is_none();
+        if native && self.scene.is_some() {
+            if let Some(origin) = native::measure(self.hwnd, &mut self.display) {
+                // 显式 reposition() 会清空锚点，只有这时才重新计算位置。
+                self.position = (!place_native).then_some(origin);
+            }
+        }
         if let Some((_, sel)) = &mut self.input.editing {
             (sel.first, sel.last) = self.editor.selection();
         }
@@ -325,7 +352,7 @@ impl<A: Clone + PartialEq> Window<A> {
             SetWindowTextW(self.hwnd, wide(title).as_ptr());
             title_changed = true;
         }
-        if first || self.anchor != Some(view.anchor) {
+        if first || (!native && self.anchor != Some(view.anchor)) {
             let monitor = match view.anchor {
                 Anchor::Pointer => cursor(),
                 Anchor::Physical(x, y) => (x, y),
@@ -345,6 +372,10 @@ impl<A: Clone + PartialEq> Window<A> {
         }
         self.anchor = Some(view.anchor);
         let mut scene = view.scene;
+        if let Some(bounds) = self.display.native {
+            // 低层 Application 即使仍按旧尺寸绘制，软件合成也不应改变 HWND 的尺寸。
+            scene.bounds = bounds.client;
+        }
         let old_depth = self.scene.as_ref().map_or(0, Scene::modal_depth);
         if scene.overlay.is_some() {
             if let Some(old) = self.scene.as_ref() {
@@ -355,6 +386,17 @@ impl<A: Clone + PartialEq> Window<A> {
             app.finish_view(id, &mut scene);
         }
         let depth = scene.modal_depth();
+        if native {
+            // 模态弹层打开时禁止命中被遮挡的标题栏按钮。
+            native::update(
+                self.hwnd,
+                if depth == 0 {
+                    view.caption
+                } else {
+                    Caption::default()
+                },
+            );
+        }
         if depth > old_depth {
             self.restore_focus.resize(depth, self.input.focus.clone());
         }
@@ -367,7 +409,9 @@ impl<A: Clone + PartialEq> Window<A> {
         let area = scene.bounds;
         let w = (area.w * scale).round().max(1.) as i32;
         let h = (area.h * scale).round().max(1.) as i32;
-        let (x, y) = if view.maximized {
+        let (x, y) = if native && !place_native {
+            self.position.unwrap_or_else(|| origin(self.hwnd))
+        } else if view.maximized {
             // Leave the restore rectangle untouched while occupying the
             // monitor's working area. This also preserves negative origins.
             self.display.origin
@@ -397,7 +441,7 @@ impl<A: Clone + PartialEq> Window<A> {
         }
         let stage = view
             .top_stage
-            .filter(|_| self.target.is_some())
+            .filter(|_| !native && self.target.is_some())
             .map(|(max_width, goal)| {
                 let stage_width = max_width.min(self.display.work.w).max(area.w);
                 let frame = crate::rect(0., 0., stage_width, area.h);
@@ -432,7 +476,8 @@ impl<A: Clone + PartialEq> Window<A> {
                     }
                 }
                 if self.target.is_none() {
-                    renderer.layered(self.hwnd, &scene, scale, POINT { x, y })?;
+                    let at = (!native || place_native).then_some(POINT { x, y });
+                    renderer.layered(self.hwnd, &scene, scale, at)?;
                     repaint = (1, w as u64 * h as u64);
                 }
             }
@@ -468,7 +513,7 @@ impl<A: Clone + PartialEq> Window<A> {
                 actual.right - actual.left,
                 actual.bottom - actual.top,
             ) != (x - margin, y, outer_w, outer_h);
-            if moved || first {
+            if first || ((!native || place_native) && moved) {
                 let flags = SWP_NOACTIVATE
                     | SWP_NOOWNERZORDER
                     | if self.spec.topmost { 0 } else { SWP_NOZORDER };
@@ -723,6 +768,12 @@ impl<A: Clone + PartialEq> Window<A> {
     ) -> Option<Event<A, M>> {
         let (hwnd, msg, w, l) = raw;
         match msg {
+            WM_MOVE | WM_SIZE if self.spec.mode == WindowMode::Native && IsIconic(hwnd) == 0 => {
+                // WM_WINDOWPOSCHANGED 由 DefWindowProc 拆成这两条消息。
+                // 只请求下一帧，避免在同步窗口回调中重入组件树。
+                self.dirty |= self.scene.is_some();
+                return None;
+            }
             WM_HOTKEY => return Some(Event::Hotkey),
             TRAY if matches!(l as u32, WM_RBUTTONUP | WM_LBUTTONUP) => {
                 return Some(Event::Tray {
@@ -758,10 +809,15 @@ impl<A: Clone + PartialEq> Window<A> {
         let scale = self.display.scale;
         let (mut x, mut y) = coords(l);
         let (left, top) = origin(hwnd);
-        if msg == WM_MOUSEWHEEL {
+        if msg == WM_MOUSEWHEEL || msg == WM_NCMOUSEMOVE {
             x -= left;
             y -= top;
         }
+        let msg = if msg == WM_NCMOUSEMOVE {
+            WM_MOUSEMOVE
+        } else {
+            msg
+        };
         let point = pt((x - self.margin) as f32 / scale, y as f32 / scale);
         if matches!(
             msg,
@@ -1142,6 +1198,12 @@ impl<T: Application> System<'_, T> {
         }
         for w in &mut self.window {
             let id = w.id;
+            if w.spec.mode == WindowMode::Native && w.spec.min_size.is_some() {
+                for (_, state) in cmd.zoom.iter().filter(|(target, _)| *target == id) {
+                    let zoom = state.unwrap_or_else(|| IsZoomed(w.hwnd) == 0);
+                    ShowWindow(w.hwnd, if zoom { SW_MAXIMIZE } else { SW_RESTORE });
+                }
+            }
             if cmd.minimize == Some(id) {
                 ShowWindow(w.hwnd, SW_MINIMIZE);
             }
@@ -1166,7 +1228,9 @@ impl<T: Application> System<'_, T> {
                 .filter(|_| self.options.foreground)
                 .and_then(|id| self.window.iter().find(|w| w.id == id))
             {
-                if w.scene.is_some() {
+                if w.scene.is_some()
+                    && GetWindowLongW(w.hwnd, GWL_EXSTYLE) as u32 & WS_EX_NOACTIVATE == 0
+                {
                     if IsIconic(w.hwnd) != 0 {
                         ShowWindow(w.hwnd, SW_RESTORE);
                     }
@@ -1242,7 +1306,27 @@ impl<T: Application> System<'_, T> {
                 }
                 if !self.window.iter_mut().any(|w| w.process_editor(&msg)) {
                     TranslateMessage(&msg);
-                    DispatchMessageW(&msg);
+                    // 原生尺寸调整期间 DefWindowProc 会接管消息泵，不能等松开鼠标才重排。
+                    let sizing = msg.message == WM_NCLBUTTONDOWN
+                        || (msg.message == WM_SYSCOMMAND && msg.wParam as u32 & 0xfff0 == SC_SIZE);
+                    let resizing = sizing
+                        .then(|| {
+                            self.window
+                                .iter_mut()
+                                .find(|w| w.hwnd == msg.hwnd && w.spec.mode == WindowMode::Native)
+                        })
+                        .flatten();
+                    if let Some(w) = resizing {
+                        let mut result = Ok(());
+                        native::dispatch_resize(&msg, || {
+                            if result.is_ok() && w.scene.is_some() {
+                                result = w.render(w.id, self.app, &mut self.renderer);
+                            }
+                        });
+                        result?;
+                    } else {
+                        DispatchMessageW(&msg);
+                    }
                 }
                 self.dispatch()?;
                 if self.quit {
@@ -1388,6 +1472,7 @@ pub fn run<T: Application>(app: &mut T, options: Options) -> Result<()> {
             icon = LoadIconW(null_mut(), IDI_APPLICATION);
         }
         let wc = WNDCLASSW {
+            style: CS_DBLCLKS,
             lpfnWndProc: Some(wnd_proc),
             hInstance: instance,
             hIcon: icon,

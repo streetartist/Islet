@@ -3,6 +3,35 @@ use crate::{Input, Point, Rect, Scene};
 use std::{sync::mpsc, time::Instant};
 use windows_sys::Win32::UI::WindowsAndMessaging::PostThreadMessageW;
 pub type WindowId = usize;
+
+/// 每个窗口独立选择几何管理策略，标题栏外观和置顶策略与此选择无关。
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum WindowMode {
+    /// 首次按场景定位，此后由 Windows 管理移动、贴靠、最大化和还原。
+    #[default]
+    Native,
+    /// 逐帧按场景和锚点确定位置、尺寸，适合灵动岛和悬浮面板。
+    Custom,
+}
+
+/// 系统已应用的客户区几何信息。尺寸使用逻辑像素，原点始终为零。
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct NativeBounds {
+    pub client: Rect,
+    pub maximized: bool,
+}
+
+/// 自绘标题栏的逻辑坐标，供窗口过程同步判断鼠标所在的系统区域。
+#[derive(Clone, Copy, Debug, Default)]
+pub struct Caption {
+    /// 可拖动区域，可覆盖下方的按钮矩形，按钮优先。
+    pub drag: Option<Rect>,
+    /// 最大化或还原按钮，Windows 11 用它触发贴靠布局。
+    pub maximize: Option<Rect>,
+    /// 仍交由应用处理的最小化、关闭按钮。
+    pub minimize: Option<Rect>,
+    pub close: Option<Rect>,
+}
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Anchor {
     Top,
@@ -14,6 +43,8 @@ pub enum Anchor {
 }
 #[derive(Clone, Copy, Debug)]
 pub struct Display {
+    /// 原生窗口首次显示后，应用应按此客户区构建场景。自管窗口始终为 None。
+    pub native: Option<NativeBounds>,
     /// Available logical space of the work area, relative to its origin.
     pub work: Rect,
     pub origin: (i32, i32),
@@ -43,6 +74,8 @@ impl Display {
     }
 }
 pub struct View<A> {
+    /// 仅原生模式使用；不指定时整个内容区域都由应用处理。
+    pub caption: Caption,
     pub scene: Scene<A>,
     pub anchor: Anchor,
     pub no_activate: bool,
@@ -54,6 +87,7 @@ pub struct View<A> {
 impl<A> View<A> {
     pub fn new(scene: Scene<A>, anchor: Anchor) -> Self {
         Self {
+            caption: Caption::default(),
             scene,
             anchor,
             no_activate: false,
@@ -83,6 +117,10 @@ impl<A> View<A> {
 }
 #[derive(Clone, Copy)]
 pub struct WindowSpec {
+    /// 决定窗口矩形由系统还是场景维护。
+    pub mode: WindowMode,
+    /// 原生模式下，指定最小逻辑尺寸即允许系统缩放和最大化。
+    pub min_size: Option<Point>,
     pub title: &'static str,
     pub taskbar: bool,
     pub topmost: bool,
@@ -91,6 +129,8 @@ pub struct WindowSpec {
 impl WindowSpec {
     pub const fn popup(title: &'static str) -> Self {
         Self {
+            mode: WindowMode::Custom,
+            min_size: None,
             title,
             taskbar: false,
             topmost: true,
@@ -99,6 +139,8 @@ impl WindowSpec {
     }
     pub const fn normal(title: &'static str) -> Self {
         Self {
+            mode: WindowMode::Native,
+            min_size: None,
             title,
             taskbar: true,
             topmost: false,
@@ -198,6 +240,8 @@ pub struct Commands<A> {
     pub(super) redraw: Vec<WindowId>,
     pub(super) activate: Option<WindowId>,
     pub(super) minimize: Option<WindowId>,
+    // 同一轮消息可能同时操作多个窗口，按请求顺序执行。
+    pub(super) zoom: Vec<(WindowId, Option<bool>)>,
     pub(super) focus: Option<(WindowId, Option<A>)>,
     pub(super) quit: bool,
     pub(super) move_window: Option<(WindowId, Point)>,
@@ -214,6 +258,7 @@ impl<A> Default for Commands<A> {
             selective: false,
             redraw: vec![],
             minimize: None,
+            zoom: Vec::new(),
             focus: None,
             quit: false,
             move_window: None,
@@ -261,6 +306,10 @@ impl<A> Commands<A> {
     }
     pub fn minimize(&mut self, id: WindowId) {
         self.minimize = Some(id)
+    }
+    /// 请求原生窗口最大化或还原，传入 None 时根据系统实时状态切换。
+    pub fn zoom(&mut self, id: WindowId, maximized: Option<bool>) {
+        self.zoom.push((id, maximized));
     }
     pub fn focus(&mut self, id: WindowId, action: A) {
         self.focus = Some((id, Some(action)))
@@ -386,6 +435,7 @@ mod tests {
     #[test]
     fn docking_stays_on_the_same_edge_on_secondary_monitors() {
         let d = Display {
+            native: None,
             work: rect(0., 0., 1280., 692.),
             origin: (-1920, 42),
             scale: 1.5,

@@ -64,6 +64,24 @@ let submit = button(1u8, "保存").class("Primary").radius(3.).theme(theme);
 
 默认圆角可以全局关闭。优先顺序从高到低依次为实例、样式类、控件类型、主题默认值。`Window::radius` 控制外框，`title_bar(false)` 允许自绘标题栏。`Theme::provide` 存放类型化的设计参数，子树可以覆盖。主题可通过 `Signal<Theme>` 和 `Window::bind_theme` 共享。路径和自定义画布保留作者给出的形状。
 
+## 窗口管理模式
+
+每扇窗口独立选择管理方式。运行 [双模式示例](examples/window_modes.rs)，点击「显示悬浮条」，再拖动主窗口到屏幕边缘。顶部悬浮条保持居中，主窗输入的文字会同步到悬浮条。
+
+```powershell
+cargo run --locked -p islet-ui --example window_modes
+```
+
+| 入口 | 窗口行为 |
+| --- | --- |
+| `window("主窗口")` | 默认 `WindowMode::Native`。首次显示按锚点定位，之后跟随 Windows 给出的客户区。加上 `.resizable(320., 240.)` 启用系统缩放与最大化，保留自绘标题栏。 |
+| `window("面板").mode(WindowMode::Custom)` | 框架按场景管理几何，保留框架拖动、调整大小和最大化逻辑。 |
+| `popup("悬浮条")` | 自管模式预设，无标题栏、置顶、隐藏任务栏入口。可加 `.anchor(Anchor::Top)`。 |
+
+`.mode(...)` 只选择谁管理位置和尺寸。`.title_bar(false)` 隐藏内置标题栏，也会移除内置拖动区和最大化按钮。`.taskbar(false)` 隐藏任务栏入口。`.passive(true)` 保留点击且不主动激活窗口，`.click_through(true)` 则让鼠标穿透整个窗口。固定尺寸窗口默认没有系统缩放和最大化能力。
+
+实现 `win::Application` 时，原生窗口通过 `WindowSpec::min_size` 声明缩放能力。首次布局自行选择尺寸，之后按 `Display::native` 中的 `client` 和 `maximized` 绘制。自绘标题栏通过 `View::caption` 提供逻辑坐标。动态顶部浮层用 `WindowSpec::popup` 和 `View::stable_top` 保持展开和收起时的中心位置。
+
 ## 多窗口
 
 在视图构建时取 `let windows = cx.window()`，把这个轻量句柄移入回调。`windows.open` 每次创建一个原生窗口，`windows.open_once("settings", spec, view)` 复用指定键的窗口。关闭后再开会得到新身份。不同窗口的焦点、输入、动画和组件树独立。需要同步的内容显式克隆同一个 `Signal`。详情见 [Desk](examples/desk.rs)。

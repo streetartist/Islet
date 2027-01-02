@@ -150,8 +150,7 @@ impl Workspace {
                 }
                 Request::Zoom(id, on) => {
                     if let Some(pane) = self.panes.get_mut(&id) {
-                        pane.maximize(on.unwrap_or(!pane.maximized));
-                        cmd.invalidate(id);
+                        pane.request_zoom(id, on, cmd);
                     }
                 }
                 Request::Rename(id, title) => {
@@ -332,6 +331,7 @@ mod transitions {
         let allow = Rc::new(Cell::new(false));
         let enabled = allow.clone();
         let main = window("draft")
+            .mode(crate::win::WindowMode::Custom)
             .size(368., 270.)
             .resizable(200., 200.)
             .close_on_escape(false)
@@ -347,6 +347,7 @@ mod transitions {
             queue: Rc::downgrade(&app.queue),
         };
         let d = Display {
+            native: None,
             work: rect(0., 0., 1080., 740.),
             origin: (-1080, 0),
             scale: 1.,
